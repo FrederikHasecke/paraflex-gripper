@@ -1,0 +1,530 @@
+[
+  {
+    "repository": "norma-core/norma-core",
+    "source": "hardware/pgripper",
+    "branch": "main",
+    "commit": "0d17bb300d712eeb5437d41ddb95ce380b5384e6",
+    "destination": "norma-core/pgripper",
+    "files": [
+      {
+        "path": "norma-core/pgripper/Gripper_ElRobot.pdf",
+        "git_blob_sha": "36113d69d382995b4046a080e5d12fb38a37db0e",
+        "size": 550902
+      },
+      {
+        "path": "norma-core/pgripper/LICENSE",
+        "git_blob_sha": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+        "size": 11357
+      },
+      {
+        "path": "norma-core/pgripper/README.md",
+        "git_blob_sha": "19048bfc06e94d1d9fe34c1900b88937503f50f8",
+        "size": 3302
+      },
+      {
+        "path": "norma-core/pgripper/STEP/Gripper.stp",
+        "git_blob_sha": "6785498fb5797131f16d3747a604f058fa9d9e68",
+        "size": 3458538
+      },
+      {
+        "path": "norma-core/pgripper/STEP/camera_mounts/CameraMount_regular.stp",
+        "git_blob_sha": "d3954134b81f7fc72a018b907693841cc4852e54",
+        "size": 115009
+      },
+      {
+        "path": "norma-core/pgripper/STEP/camera_mounts/CameraMount_square_27mm.stp",
+        "git_blob_sha": "c8fceb36e6fa35620753e06352211f2672e6677b",
+        "size": 119650
+      },
+      {
+        "path": "norma-core/pgripper/STEP/camera_mounts/CameraMount_square_34mm.stp",
+        "git_blob_sha": "30ffe2d9a705c64363d1149af44e76323cf35d08",
+        "size": 165834
+      },
+      {
+        "path": "norma-core/pgripper/STEP/individual/Gripper_Base.stp",
+        "git_blob_sha": "3da3c3641e12efa2d5d4106a41215796ef71bf0f",
+        "size": 303376
+      },
+      {
+        "path": "norma-core/pgripper/STEP/individual/Gripper_Base_Shield.stp",
+        "git_blob_sha": "2876f1bbf0edd65c14317a1fc7abc0ba8734f4a9",
+        "size": 122416
+      },
+      {
+        "path": "norma-core/pgripper/STEP/individual/Gripper_Gear.stp",
+        "git_blob_sha": "ff553a25646dffc2954e13e7cbd473b2ef7ff555",
+        "size": 198132
+      },
+      {
+        "path": "norma-core/pgripper/STEP/individual/Gripper_Jaw.stp",
+        "git_blob_sha": "faf98f6ac63b4d46d3e9fc593ae9994f0725fee2",
+        "size": 395356
+      },
+      {
+        "path": "norma-core/pgripper/STEP/individual/Wiring_bracket.stp",
+        "git_blob_sha": "73f79d0311b61e46825d855ab8b5a876a80db7bc",
+        "size": 69441
+      },
+      {
+        "path": "norma-core/pgripper/STL/camera_mounts/CameraMount_regular.stl",
+        "git_blob_sha": "5bda39efaaae7bfa2d2af1887ad1e0236eec0c61",
+        "size": 78084
+      },
+      {
+        "path": "norma-core/pgripper/STL/camera_mounts/CameraMount_square_27mm.stl",
+        "git_blob_sha": "3d4ff6a05b186dbae90a3bef964d3b607f308f0d",
+        "size": 126984
+      },
+      {
+        "path": "norma-core/pgripper/STL/camera_mounts/CameraMount_square_34mm.stl",
+        "git_blob_sha": "c89a1c74e19c80a8715c86634778444bc92c874a",
+        "size": 161784
+      },
+      {
+        "path": "norma-core/pgripper/STL/individual/Gripper Base Shield.stl",
+        "git_blob_sha": "fe5ce13d549f81ff36f5fb09cb9b11ab72ccdadf",
+        "size": 70884
+      },
+      {
+        "path": "norma-core/pgripper/STL/individual/Gripper_Base.stl",
+        "git_blob_sha": "42a88fb62e2ec2d8000129d38aa87d056e12afb9",
+        "size": 219284
+      },
+      {
+        "path": "norma-core/pgripper/STL/individual/Gripper_Gear.stl",
+        "git_blob_sha": "6a8e5ef7174e417eaabcef578235cc0aeacbd4f4",
+        "size": 157884
+      },
+      {
+        "path": "norma-core/pgripper/STL/individual/Gripper_Jaw.stl",
+        "git_blob_sha": "469146d5dd7257bac95f92e31bde098a92fb1cbf",
+        "size": 115784
+      },
+      {
+        "path": "norma-core/pgripper/STL/individual/Wiring_bracket.stl",
+        "git_blob_sha": "3bac27348bf45fe069d664d1f929dfbe1d0ffa2b",
+        "size": 21984
+      },
+      {
+        "path": "norma-core/pgripper/STL/print/ams.3mf",
+        "git_blob_sha": "88bd2ec0c6764de7a0c4dd1ca3b9fa49a2f4b044",
+        "size": 311378
+      },
+      {
+        "path": "norma-core/pgripper/STL/print/basic.3mf",
+        "git_blob_sha": "d5d3b6f36b21994f647862b16094ed05a2949d38",
+        "size": 311040
+      },
+      {
+        "path": "norma-core/pgripper/STL/print/gripper_27mm_camera_mount.stl",
+        "git_blob_sha": "b044d126774c58c01614448dc593e0aa7b33c335",
+        "size": 898884
+      },
+      {
+        "path": "norma-core/pgripper/STL/print/gripper_34mm_camera_mount.stl",
+        "git_blob_sha": "f31ffaf8f399b3d2691f4bd6986a15d20d570fea",
+        "size": 933684
+      },
+      {
+        "path": "norma-core/pgripper/STL/print/gripper_generic_camera_mount.stl",
+        "git_blob_sha": "f36ee71624f921d1c9befcd5c5dcd0487878cb00",
+        "size": 849984
+      },
+      {
+        "path": "norma-core/pgripper/STL/print/gripper_no_camera_mount.stl",
+        "git_blob_sha": "5a6d46a19f880c9e942a5d3f1d9ac35cb4244650",
+        "size": 771984
+      },
+      {
+        "path": "norma-core/pgripper/images/action.jpg",
+        "git_blob_sha": "f5182321a98f48d681469dc93b0d4d3a2e4abfe3",
+        "size": 23089
+      },
+      {
+        "path": "norma-core/pgripper/images/cameras/generic.png",
+        "git_blob_sha": "c3b88d51721e2e47382243d2d8e3c50da31e215e",
+        "size": 449298
+      },
+      {
+        "path": "norma-core/pgripper/images/cameras/nv.png",
+        "git_blob_sha": "74d34567b6e763f3026061f3c164175706664344",
+        "size": 662905
+      },
+      {
+        "path": "norma-core/pgripper/images/cameras/u20.png",
+        "git_blob_sha": "3a6a1f73ea07c959c3421a158e9b9d548318300e",
+        "size": 640270
+      },
+      {
+        "path": "norma-core/pgripper/images/gripper.gif",
+        "git_blob_sha": "fe810445633678910dfcb863edf90a04f7423f12",
+        "size": 672740
+      },
+      {
+        "path": "norma-core/pgripper/images/logi.jpg",
+        "git_blob_sha": "5571574f61c7d6ef956e0cac207f921afa7f61a3",
+        "size": 23600
+      }
+    ]
+  },
+  {
+    "repository": "Vector-Wangel/XLeRobot",
+    "source": "hardware",
+    "branch": "main",
+    "commit": "b017b5e6354bd9f61f4247a920c72622ca0aade0",
+    "destination": "XLeRobot/hardware",
+    "files": [
+      {
+        "path": "XLeRobot/hardware/Brushlessmotor connector.stl",
+        "git_blob_sha": "97c02bd524bcf3a8b7f666166489f20c80334329",
+        "size": 844584
+      },
+      {
+        "path": "XLeRobot/hardware/Ender_Follower_SO101.stl",
+        "git_blob_sha": "091c51bcdbca96c6a337b1dd701c15b64e918e38",
+        "size": 24823670
+      },
+      {
+        "path": "XLeRobot/hardware/SO101_soft_fin.stl",
+        "git_blob_sha": "bdb48cae3dbf46b60f0015611e1d89cbbfbb9e86",
+        "size": 3094284
+      },
+      {
+        "path": "XLeRobot/hardware/XLeRobot 0-3-0 new wheel connector.stl",
+        "git_blob_sha": "b1316dcee85dd9ed89500f1e56112f1971866c8f",
+        "size": 7343384
+      },
+      {
+        "path": "XLeRobot/hardware/XLeRobot_0_3_0.3mf",
+        "git_blob_sha": "9f1612981cd0266dc059aeff7110aad111182737",
+        "size": 10442695
+      },
+      {
+        "path": "XLeRobot/hardware/XLeRobot_0_4_0_extra.stl",
+        "git_blob_sha": "5a938708be35442bee0b86060f67177bc9fe8e5a",
+        "size": 10905084
+      },
+      {
+        "path": "XLeRobot/hardware/camera_connector/Gimbal_mesh_all_d435.stl",
+        "git_blob_sha": "efbf09f522fbf611b40fcd599ab213f683108c4c",
+        "size": 2549984
+      },
+      {
+        "path": "XLeRobot/hardware/camera_connector/Gimbal_mesh_all_d455.stl",
+        "git_blob_sha": "bb2a1353751e9cbf7a277b09437bf671195b91df",
+        "size": 2583384
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/Panthera_lib.zip",
+        "git_blob_sha": "b031aca89cb926a55a96c653703d71478e213ad5",
+        "size": 89755
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/ht_board_holder_corner.step",
+        "git_blob_sha": "3eb934844fd1e53f3ff50ef81496a2a77645eee6",
+        "size": 36780
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/ht_gripper_cam_connector_original.SLDPRT",
+        "git_blob_sha": "cab2d7dbd7b1fa2d756f4be44d07a157782d756e",
+        "size": 333880
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/ht_gripper_cam_holder.step",
+        "git_blob_sha": "55ce9cfb64178a7c32b1490d421e9c435a9cff4a",
+        "size": 90291
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/ht_holder_single.step",
+        "git_blob_sha": "764572969cf7bdccd961f2c9b042b163d5584d0f",
+        "size": 178582
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/ht_holder_single_bottom.step",
+        "git_blob_sha": "d170bcca3d787a82254ae021e70fe5b3d4e20753",
+        "size": 139423
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/media/base_mount.png",
+        "git_blob_sha": "0fbd3309af2ed024119681992814f1c1b286f1a0",
+        "size": 7371025
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/media/base_mount_cad.png",
+        "git_blob_sha": "80795b16cbf63558d529686dc8eed27ecfb220f4",
+        "size": 1256098
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/media/board_mount.png",
+        "git_blob_sha": "86c9d7a792f9296a1ec81ba5823b4c18f8305dfa",
+        "size": 2528970
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/media/board_mount_cad.png",
+        "git_blob_sha": "c9fa03e08eb0d849c59d24026a42c9a775274f5e",
+        "size": 237523
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/media/mounted_board.png",
+        "git_blob_sha": "d43ef09b9172990116b1de2e8d494c40ea1ed248",
+        "size": 15761171
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/media/panthera.png",
+        "git_blob_sha": "b7f3bfbd8073b13b5e0ba9aa371b016db7a7926b",
+        "size": 2848772
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/robot_param.zip",
+        "git_blob_sha": "1e5033c6d8649a07499dd22dd983f15f989c9fd7",
+        "size": 5938
+      },
+      {
+        "path": "XLeRobot/hardware/high_torque_robotics/xlerobot-HT_description.zip",
+        "git_blob_sha": "7ccce32c834983452af7f3c30e7b845d35a5ee05",
+        "size": 3279056
+      },
+      {
+        "path": "XLeRobot/hardware/mecanum/mecanum_wheel_motor_coupling.step",
+        "git_blob_sha": "fbd85bd4243a3a382e373a83f59e7109d2b7d676",
+        "size": 167009
+      },
+      {
+        "path": "XLeRobot/hardware/mecanum/mecanum_wheel_motor_coupling.stl",
+        "git_blob_sha": "1df9d7dc5dbe2ae9796f1d09b9b654329e02a03c",
+        "size": 135184
+      },
+      {
+        "path": "XLeRobot/hardware/misc/cam_base_holder.step",
+        "git_blob_sha": "7f0f612719bcec5fe0ec0c396e065c7516438fb7",
+        "size": 50151
+      },
+      {
+        "path": "XLeRobot/hardware/misc/cam_wedge_10.step",
+        "git_blob_sha": "67602d264a7d9b66ddc876dd0f5470330db7c846",
+        "size": 63018
+      },
+      {
+        "path": "XLeRobot/hardware/misc/cam_wedge_15.step",
+        "git_blob_sha": "b48ddb6adb486e623f88c3895e2697a2eb511f4b",
+        "size": 58408
+      },
+      {
+        "path": "XLeRobot/hardware/misc/cam_wedge_20.step",
+        "git_blob_sha": "3ae3e537a2173409a411850b19cd3fe39c44b324",
+        "size": 63017
+      },
+      {
+        "path": "XLeRobot/hardware/misc/front_back_hub.step",
+        "git_blob_sha": "f9024f0bd8d08e83a190da0d70337c1587b439c6",
+        "size": 99538
+      },
+      {
+        "path": "XLeRobot/hardware/misc/realsense_adapter.step",
+        "git_blob_sha": "c20c20eb4887b99a481365ce644967e3459b4237",
+        "size": 26545
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/PCB_v3.2.step",
+        "git_blob_sha": "fc86726d781211f63064639e4d90ee55b6f30a71",
+        "size": 3054262
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/README.md",
+        "git_blob_sha": "b51d37c3ac59df0553088bf040c0161cdb1d4749",
+        "size": 130
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/assembled.png",
+        "git_blob_sha": "c612faea56fb8f6e3eaf32d0b755d896c67377b3",
+        "size": 4480191
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/board.png",
+        "git_blob_sha": "a3d257505a7b93181e0779ec674ad0d337ae7fbe",
+        "size": 4168935
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/board_case_holes.png",
+        "git_blob_sha": "f76ef278c903a2db819dbda63403d5e9f6c5e900",
+        "size": 276145
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/board_w_case.png",
+        "git_blob_sha": "4aa246899883e7e4eeebdd64b8118a934120d105",
+        "size": 7287423
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/full_assembly.png",
+        "git_blob_sha": "beb1aa95e7cf4865de173668cc1dea3b39929d60",
+        "size": 5302559
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/hub.png",
+        "git_blob_sha": "a0d36c8f1fe1b0749489afc05fa42cb068de10d0",
+        "size": 2583146
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/realsense_mount.png",
+        "git_blob_sha": "0286adfc90a261923393be8ee8c0848afc774b73",
+        "size": 2800928
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/webcam_mount.png",
+        "git_blob_sha": "447783deb79bd567fdc14a2c502cd133dccd2e1c",
+        "size": 1016524
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/wheel_holder.png",
+        "git_blob_sha": "d2ec2a585cff1e342f515127e644cfb4f446432b",
+        "size": 481382
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/media/wheels.png",
+        "git_blob_sha": "e6faba4da2f32b5a15c8d39505d9009fc947ebf7",
+        "size": 4295690
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/odrive_cap.step",
+        "git_blob_sha": "846cd0d60f5543db8f1d420cc2316ab18a88d415",
+        "size": 189803
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/odrive_housing.step",
+        "git_blob_sha": "265e0aec1f76104f4bc4e03521418495f7e345e7",
+        "size": 55372
+      },
+      {
+        "path": "XLeRobot/hardware/odrive/odrive_motor_holder.step",
+        "git_blob_sha": "8744f6e04e31939985ce38a6880bccc8a3887f94",
+        "size": 162169
+      },
+      {
+        "path": "XLeRobot/hardware/ongoing_upgrades/035wheel.stl",
+        "git_blob_sha": "4e5c2fd67ee14bba70e97d984968d47d58a6517d",
+        "size": 2214084
+      },
+      {
+        "path": "XLeRobot/hardware/ongoing_upgrades/XLeRobot 035 armbase.stl",
+        "git_blob_sha": "4b94e569adae15487cfad701fed0f44dc5ee2f1f",
+        "size": 1973784
+      },
+      {
+        "path": "XLeRobot/hardware/ongoing_upgrades/XLeRobot 035 wheels.step",
+        "git_blob_sha": "2547dd148713ea53a60b4cf6e41ad0f957a67c35",
+        "size": 297445
+      },
+      {
+        "path": "XLeRobot/hardware/ongoing_upgrades/readme.md",
+        "git_blob_sha": "3fe1fc7741df6c0ae199daa68d6771fde5c90d15",
+        "size": 384
+      },
+      {
+        "path": "XLeRobot/hardware/readme.md",
+        "git_blob_sha": "24d81bda79a658eca057871a88661d3a25040306",
+        "size": 1726
+      },
+      {
+        "path": "XLeRobot/hardware/step/Archiv/Headmount.step",
+        "git_blob_sha": "a55c8bc16ce85f57195bc5f95f07cb2e4e29ae59",
+        "size": 1106242
+      },
+      {
+        "path": "XLeRobot/hardware/step/Archiv/Neck.step",
+        "git_blob_sha": "049af6fb9f5f65df7ad9ff9fd1510cb35ea1f39b",
+        "size": 1133875
+      },
+      {
+        "path": "XLeRobot/hardware/step/Drive_Motor_Mount_upgraded.step",
+        "git_blob_sha": "7812dcef266996ba24d197485b696b18fe9c8fb1",
+        "size": 1237951
+      },
+      {
+        "path": "XLeRobot/hardware/step/RGBD_Gimbal/Assembly_RGBD_Gimbal.step",
+        "git_blob_sha": "c6817211f47133695ca863632971438b435cfe33",
+        "size": 9164146
+      },
+      {
+        "path": "XLeRobot/hardware/step/RGBD_Gimbal/Explosion_Nimbal_Parts.png",
+        "git_blob_sha": "1adb041731ba72b8499b7755a516cca9113bef9d",
+        "size": 201453
+      },
+      {
+        "path": "XLeRobot/hardware/step/RGBD_Gimbal/Gimbal_Base.step",
+        "git_blob_sha": "5db7df0487e380d89e00fd8259fbd8933721b6d8",
+        "size": 1179241
+      },
+      {
+        "path": "XLeRobot/hardware/step/RGBD_Gimbal/Gimbal_Neck.step",
+        "git_blob_sha": "e1108bc629270c3b924ce00e76d86e917938acc7",
+        "size": 755012
+      },
+      {
+        "path": "XLeRobot/hardware/step/RGBD_Gimbal/Gimbal_Pitch_Holder_d435_d415.step",
+        "git_blob_sha": "35f456aaefb1a164e844d0c7fd1b0e4de9cd34cb",
+        "size": 1091584
+      },
+      {
+        "path": "XLeRobot/hardware/step/RGBD_Gimbal/Gimbal_Pitch_Holder_d455.step",
+        "git_blob_sha": "22fe826c75d15cf2c4a924bb7564450521fbf86c",
+        "size": 1134822
+      },
+      {
+        "path": "XLeRobot/hardware/step/RGBD_Gimbal/Gimbal_Yaw.step",
+        "git_blob_sha": "bbd33f7b525911e39f4df9aea2b00361554c86f3",
+        "size": 1051061
+      },
+      {
+        "path": "XLeRobot/hardware/step/XLeRobot_040/XLeRobot040_armbase.step",
+        "git_blob_sha": "f9c0d4f6866ecc61caef0396f3f6db16b27a3068",
+        "size": 12936542
+      },
+      {
+        "path": "XLeRobot/hardware/step/XLeRobot_040/XLeRobot040_dualwheelbase.step",
+        "git_blob_sha": "6fb0ad38eee394a5b25f3c0565e771492010fce2",
+        "size": 1085863
+      },
+      {
+        "path": "XLeRobot/hardware/step/XLeRobot_040/XLeRobot040_dualwheelbasebrushless-thin.step",
+        "git_blob_sha": "8744f6e04e31939985ce38a6880bccc8a3887f94",
+        "size": 162169
+      },
+      {
+        "path": "XLeRobot/hardware/step/XLeRobot_040/XLeRobot040_neck_refined.step",
+        "git_blob_sha": "a21e33f3bbb879a2c39c79403ecc1675344d2b35",
+        "size": 3356039
+      },
+      {
+        "path": "XLeRobot/hardware/step/brushless_motor_base_holder.step",
+        "git_blob_sha": "0e9c6c3080cd24305e39435e1e845297c0064043",
+        "size": 130157
+      },
+      {
+        "path": "XLeRobot/hardware/step/readme.md",
+        "git_blob_sha": "d31d107359a678aee57faeb1fde6dc3ce649b15f",
+        "size": 297
+      },
+      {
+        "path": "XLeRobot/hardware/step/soft_gripper_finger.step",
+        "git_blob_sha": "5774eb2c8d15219a36158f9db11a47036e7f79c7",
+        "size": 114580
+      },
+      {
+        "path": "XLeRobot/hardware/thor/media/thor.png",
+        "git_blob_sha": "b6b020e30514e47e0ce5c18ec0e24be89b1b2a88",
+        "size": 5290113
+      },
+      {
+        "path": "XLeRobot/hardware/thor/thor_holder_corner.step",
+        "git_blob_sha": "0f5af0ea1b5fe1cbabe17d6da64c0fa1bd8d2532",
+        "size": 36873
+      },
+      {
+        "path": "XLeRobot/hardware/thor/thor_holder_edge.step",
+        "git_blob_sha": "df732c51b6b86a31583854ccbb84183ff449080f",
+        "size": 27832
+      }
+    ]
+  }
+]

@@ -1,0 +1,32 @@
+# Downloaded upstream references stay local. Attribution lives in docs/.
+/references/
+
+# CAD and Blender backup / recovery files
+*.FCStd1
+*.FCStd[0-9]
+*.FCBak
+*.blend[0-9]
+*.bak
+*.autosave
+*~
+
+# Editor and OS files
+.idea/
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Local tooling and temporary output
+.serena/
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+/tmp/
+
+# Local credentials
+.env
+.env.*
+!.env.example
