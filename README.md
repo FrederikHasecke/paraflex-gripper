@@ -272,8 +272,16 @@ Recorded a dataset with ParaFlex? Tag it `paraflex` on the Hub and open a PR to 
 
 ### Simulation
 
-URDF/MJCF models are not available yet; see the [roadmap](#roadmap).
-<!-- FILL: link simulation/ once the models exist -->
+<div align="center">
+<img src="media/images/sim-raspberry.gif" alt="MuJoCo simulation: SO-101 with ParaFlex picking up a soft raspberry and placing it on another plate, wrist-camera view inset" width="480">
+<br><sub>MuJoCo: the Fin Ray fins bend around a soft raspberry in a gentle 30 % grasp (about 1.5 N per fin), with the wrist-camera view inset. <a href="media/videos/sim-raspberry.webm">WebM</a></sub>
+</div>
+
+[`simulation/`](simulation/) has first-draft MJCF and URDF models of the
+SO-101 with ParaFlex: rack-and-pinion jaws calibrated to the LeRobot
+follower, the measured grip force, Fin Ray fins that bend and wrap, and
+the wrist camera at the lens. Its [README](simulation/README.md) covers
+how to build, check and tune them, and how to make this clip.
 
 ---
 
@@ -325,7 +333,7 @@ URDF/MJCF models are not available yet; see the [roadmap](#roadmap).
 - [ ] Run the grasp benchmark against the stock and rigid parallel grippers
 - [ ] STEP exports for remixing in other CAD tools
 - [x] Wrist camera mount (SO-101 32 × 32 mm UVC mount)
-- [ ] URDF / MJCF model for simulation
+- [x] URDF / MJCF model for simulation ([first draft](simulation/))
 - [ ] Publish a LeRobot dataset and policy recorded with ParaFlex
 - [ ] Slicer projects (.3mf) with saved settings
 

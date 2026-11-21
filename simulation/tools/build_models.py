@@ -30,6 +30,8 @@ from pathlib import Path
 import mujoco
 import numpy as np
 
+import fin_ray
+
 ROOT = Path(__file__).resolve().parents[2]
 SIM = ROOT / "simulation"
 SO101_REV = "a758567c3978dfeefe282ede0500085a48fe8f78"
@@ -44,6 +46,7 @@ PARAMS = dict(
     # stock SO-101 gripper, whose jaws open up/down. Computed from the upstream
     # model by mount_rotation(); set a 3x3 matrix here to override it.
     mount_R=None,
+    camera=None,             # filled in by camera_pose()
     # Centre of the rear mounting boss (wrist-roll horn face) in the assembly
     # frame, measured from body-paraflex.stl, and where it lands in
     # gripper_link: on the roll axis, at the face of the stock
@@ -59,9 +62,8 @@ PARAMS = dict(
     # ~/.cache/huggingface/lerobot/calibration/robots/so_follower/
     # my_follower_arm.json (2026-11-21). Update with --calibration PATH.
     gripper_range_ticks=[1279, 2780],
-    # ESTIMATE: which end of the calibrated range is open. LeRobot reports the
-    # gripper as 0..100 % of this range; True = 100 % is open, like the stock
-    # gripper.
+    # Which end of the calibrated range is open. LeRobot reports the gripper as
+    # 0..100 % of this range; True = 100 % is open (confirmed 2026-11-21).
     open_at_range_max=True,
     # Fin-tip gap at 100 %, measured on the printed gripper (2026-11-21).
     # The meshes are exported at 45.84 mm, slightly short of fully open.
@@ -81,14 +83,35 @@ PARAMS = dict(
     mass_carrier=0.012,       # PLA finger carrier
     mass_fin=0.012,           # TPU 95A fin, 100 % infill
     mass_pinion=0.002,
+    mass_camera_mount=0.020,  # upstream SO-101 camera model values
+    mass_camera=0.015,
     # Servo body: approximated as a box on the pinion axis behind the gear.
     # ESTIMATE: centre and size (mm) in the assembly frame.
     servo_box_center_mm=[-5.0, 0.0103, 35.191],
     servo_box_half_mm=[22.5, 12.0, 17.5],
     # --- Contact ----------------------------------------------------------------
-    fin_friction=[1.2, 0.02, 0.001],   # TPU on most objects; ESTIMATE
-    fin_solref=[0.01, 1.0],            # softer than default; Fin Ray proxy
-    fin_solimp=[0.9, 0.95, 0.002, 0.5, 2.0],
+    # Maximum squeeze force between the fins [N], measured by closing the
+    # gripper on a kitchen scale: 600-900 g = 5.9-8.8 N (2026-11-21). Far below
+    # what the STS3215 could push (~290 N here): the compliant fins and the
+    # gripper current limit cap it. The actuator torque is limited to match.
+    grip_force_n=7.4,
+    # ESTIMATE. No upstream model has soft-fin values: XLeRobot's MuJoCo model
+    # uses 1.0 on rigid jaws, its ManiSkill model 2.0 (tuned for grasp success).
+    fin_friction=[1.0, 0.02, 0.001],
+    # Fin compliance: a Fin Ray linkage built from soft_fin.stl by fin_ray.py
+    # (front and back wall as sprung hinge chains, ribs as pinned links). The
+    # root is clamped up to the holder exit; every fin_rib_stride-th rib is
+    # modelled and carries the stiffness of the ribs it stands for.
+    fin_holder_x_mm=44.0,
+    fin_rib_stride=2,
+    # Effective Young's modulus of the printed TPU 95A walls [MPa]. ESTIMATE,
+    # calibrated so that the holders reach ~1-2 % on a 30 mm object at
+    # grip_force_n, as on the real gripper. Datasheet TPU 95A: ~25-60 MPa.
+    fin_E_mpa=10.0,
+    fin_damping_time=0.004,   # s, joint damping = stiffness x this
+    fin_dt_ref=0.002,         # s, largest timestep the fin hinges must handle
+    fin_solref=[0.005, 1.0],
+    fin_solimp=[0.95, 0.99, 0.001, 0.5, 2.0],
 )
 
 SO101_MESHES = [
@@ -100,7 +123,23 @@ SO101_MESHES = [
 ]
 # Stock parts that ParaFlex replaces.
 REMOVED_MESHES = ["wrist_roll_follower_so101_v1", "moving_jaw_so101_v1"]
-PARAFLEX_MESHES = ["body", "pinion", "finger_carrier", "soft_fin"]
+PARAFLEX_MESHES = ["body", "pinion", "finger_carrier", "soft_fin", "camera_mount"]
+# Colours of the printed parts, as printed: white PLA, orange TPU fins.
+PLA_RGBA = (0.93, 0.93, 0.91, 1.0)
+TPU_RGBA = (1.0, 0.42, 0.05, 1.0)
+CAMERA_MESH = "wrist_camera_so101_v1"   # 32x32 UVC module, upstream, metres
+# --- Wrist camera -------------------------------------------------------------
+# The lens pose comes from simulation/assets/paraflex/camera.json if it exists
+# (exported from the Blender camera 'paraflex_wrist_camera', or edited by hand).
+# Otherwise the upstream camera is placed on the mount as in
+# so101_new_calib_camera.xml, using camera_mount_pose.json from the exporter.
+CAMERA_DEFAULTS = dict(
+    fovy_deg=70.0,            # ESTIMATE: vertical field of view of your lens
+    resolution=[640, 480],
+    # Front of the lens in the camera-module mesh frame (OpenCV-style:
+    # z = optical axis, x = image right, y = image down), measured on the mesh.
+    lens_in_module_mm=[0.0, 0.0, 26.3],
+)
 
 
 # ----------------------------------------------------------------------------- math
@@ -149,6 +188,57 @@ def derived_pitch_radius(p=PARAMS) -> float:
     return (q1 - q0) / servo_range(p)
 
 
+SERVO_FRICTIONLOSS = 0.052  # N*m, STS3215 value from the upstream SO-101 model
+
+
+def grip_torque_limit(p=PARAMS) -> float:
+    """Servo torque cap [N*m] that gives grip_force_n between the fins.
+
+    The pinion drives both racks, so torque = r * (F_left + F_right) = 2 r F.
+    """
+    return 2 * derived_pitch_radius(p) * p["grip_force_n"]
+
+
+def module_rotation(forward, up) -> np.ndarray:
+    """Camera-module (OpenCV) frame from a viewing direction and image up."""
+    z = np.asarray(forward, float)
+    z /= np.linalg.norm(z)
+    y = -(np.asarray(up, float) - np.dot(up, z) * z)
+    y /= np.linalg.norm(y)
+    return np.column_stack([np.cross(y, z), y, z])
+
+
+def camera_pose(so101_dir: Path) -> dict:
+    """Lens pose in the assembly frame (mm) plus field of view and resolution."""
+    cam = dict(CAMERA_DEFAULTS)
+    lens_off = np.array(cam["lens_in_module_mm"])
+    override = SIM / "assets/paraflex/camera.json"
+    if override.exists():
+        j = json.loads(override.read_text())
+        Rm = module_rotation(j["forward"], j["up"])
+        lens = np.array(j["pos_mm"], float)
+        cam.update(fovy_deg=j.get("fovy_deg", cam["fovy_deg"]),
+                   resolution=j.get("resolution", cam["resolution"]),
+                   source=str(override.relative_to(SIM.parent)))
+    else:
+        mp = json.loads((SIM / "assets/paraflex/camera_mount_pose.json").read_text())
+        Rb, tb = np.array(mp["R"]), np.array(mp["t_mm"])
+        m = mujoco.MjModel.from_xml_path(str(so101_dir / "so101_new_calib_camera.xml"))
+        b = m.body("wrist_camera")
+        assert m.body_parentid[b.id] == m.body("wrist_camera_mount").id
+        Rmc = np.zeros(9)
+        mujoco.mju_quat2Mat(Rmc, m.body_quat[b.id])
+        Rm = Rb @ Rmc.reshape(3, 3)
+        lens = Rb @ (m.body_pos[b.id] / MM) + tb + Rm @ lens_off
+        cam["source"] = "upstream camera on the mount (so101_new_calib_camera.xml)"
+    cam["lens_mm"] = lens
+    cam["module_R"] = Rm
+    cam["module_pos_mm"] = lens - Rm @ lens_off
+    # MuJoCo camera: looks along -Z, image up = +Y, image right = +X.
+    cam["mj_R"] = np.column_stack([Rm[:, 0], -Rm[:, 1], -Rm[:, 2]])
+    return cam
+
+
 def mount_rotation(so101_xml: Path) -> np.ndarray:
     """mount_R that makes the assembly frame world-aligned at the home pose."""
     m = mujoco.MjModel.from_xml_path(str(so101_xml))
@@ -177,6 +267,13 @@ def frames(p=PARAMS):
 
 
 # ----------------------------------------------------------------------------- MJCF
+def fin_params(p=PARAMS) -> fin_ray.FinParams:
+    return fin_ray.FinParams(
+        E=p["fin_E_mpa"] * 1e6, mass=p["mass_fin"], damping_time=p["fin_damping_time"],
+        dt_ref=p["fin_dt_ref"], friction=tuple(p["fin_friction"]),
+        solref=tuple(p["fin_solref"]), solimp=tuple(p["fin_solimp"]))
+
+
 def add_paraflex(spec: mujoco.MjSpec, parent: mujoco.MjsBody, pos, R, p=PARAMS,
                  prefix: str = "") -> None:
     """Add the ParaFlex geoms to *parent* (rigidly) and the two jaw bodies."""
@@ -219,6 +316,34 @@ def add_paraflex(spec: mujoco.MjSpec, parent: mujoco.MjsBody, pos, R, p=PARAMS,
     servo.mass = p["mass_servo"]
     servo.rgba = (0.1, 0.1, 0.1, 0.5)
 
+    # Wrist camera: mount, camera module and the MuJoCo camera at the lens.
+    mesh_geom(parent, "camera_mount", pos_=pos, quat=q_base, visual=True,
+              material="paraflex_pla")
+    mesh_geom(parent, "camera_mount", pos_=pos, quat=q_base, visual=False,
+              mass=p["mass_camera_mount"], material="paraflex_pla",
+              name="paraflex_camera_mount_collision")
+    cam = p["camera"]
+    mod_pos = np.asarray(pos) + R @ (cam["module_pos_mm"] * MM)
+    mod_quat = mat2quat(R @ cam["module_R"])
+    for visual in (True, False):
+        g = parent.add_geom()
+        g.type = mujoco.mjtGeom.mjGEOM_MESH
+        g.meshname = "paraflex_camera_module"
+        g.pos, g.quat = mod_pos, mod_quat
+        g.material = "paraflex_dark"
+        if visual:
+            g.contype = g.conaffinity = 0
+            g.group, g.density = 2, 0
+        else:
+            g.name = prefix + "paraflex_camera_module_collision"
+            g.group, g.mass = 3, p["mass_camera"]
+    c = parent.add_camera()
+    c.name = prefix + "wrist_cam"
+    c.pos = np.asarray(pos) + R @ (cam["lens_mm"] * MM)
+    c.quat = mat2quat(R @ cam["mj_R"])
+    c.fovy = cam["fovy_deg"]
+    c.resolution = cam["resolution"]
+
     site = parent.add_site()
     site.name = prefix + "gripperframe"
     site.pos = np.asarray(pos) + R @ (np.array(p["tcp_mm"]) * MM)
@@ -242,21 +367,21 @@ def add_paraflex(spec: mujoco.MjSpec, parent: mujoco.MjsBody, pos, R, p=PARAMS,
         if side == "left":
             # STS3215 joint properties reflected through the pinion (q = r * theta).
             j.armature = 0.028 / r**2
-            j.damping[0] = 0.60 / r**2
-            j.frictionloss = 0.052 / r
+            # Damping scaled with the torque cap so the no-load speed stays the
+            # servo's (3.35 / 0.60 = 5.6 rad/s): the current limit caps the
+            # squeeze force, not how fast the jaws move.
+            j.damping[0] = 0.60 * grip_torque_limit(p) / 3.35 / r**2
+            j.frictionloss = SERVO_FRICTIONLOSS / r
         else:
             j.armature = 0.01
             j.damping[0] = 0.1
         mesh_geom(body, "finger_carrier", visual=True, material="paraflex_pla")
-        mesh_geom(body, "finger_carrier", visual=False, mass=p["mass_carrier"],
-                  material="paraflex_pla", name=f"paraflex_{side}_carrier_collision")
-        mesh_geom(body, "soft_fin", visual=True, material="paraflex_tpu")
-        fin = mesh_geom(body, "soft_fin", visual=False, mass=p["mass_fin"],
-                        material="paraflex_tpu", name=f"paraflex_{side}_fin_collision")
-        fin.friction = p["fin_friction"]
-        fin.solref = p["fin_solref"]
-        fin.solimp = p["fin_solimp"]
-        fin.condim = 4
+        g = mesh_geom(body, "finger_carrier", visual=False, mass=p["mass_carrier"],
+                      material="paraflex_pla", name=f"paraflex_{side}_carrier_collision")
+        g.contype, g.conaffinity = fin_ray.CARRIER_BITS
+        # Soft fin: Fin Ray linkage, skinned with the fin mesh.
+        lay, skin = fin_model(p)
+        fin_ray.add_fin(spec, body, side, prefix, lay, fin_params(p), "paraflex_tpu", skin[:3])
 
     eq = spec.add_equality()
     eq.name = prefix + "paraflex_jaw_coupling"
@@ -266,13 +391,13 @@ def add_paraflex(spec: mujoco.MjSpec, parent: mujoco.MjsBody, pos, R, p=PARAMS,
     eq.data[:5] = (0, 1, 0, 0, 0)
     eq.solref = (0.002, 1.0)
 
-    ex = spec.add_exclude()
-    ex.bodyname1 = f"{prefix}paraflex_left_jaw"
-    ex.bodyname2 = f"{prefix}paraflex_right_jaw"
-    ex.name = prefix + "paraflex_jaws"
+    # Collision filtering (contype/conaffinity bits, see fin_ray.py): carriers
+    # never touch each other or the opposite fin; the fins do touch each other
+    # (they press together at 0 % with nothing in between).
 
     # Position actuator in servo radians measured from the closed end of the
     # calibrated range: ctrl = (q - q_lo) / r. Force on the jaw = torque / r.
+    # Its torque is capped so the squeeze force matches grip_force_n.
     kp = 998.22
     a = spec.add_actuator()
     a.name = prefix + "gripper"
@@ -282,19 +407,41 @@ def add_paraflex(spec: mujoco.MjSpec, parent: mujoco.MjsBody, pos, R, p=PARAMS,
     a.set_to_position(kp=kp, kv=2.731)
     a.biasprm[0] = kp * q_lo / r
     a.forcelimited = mujoco.mjtLimited.mjLIMITED_TRUE
-    a.forcerange = (-3.35, 3.35)
+    tau = grip_torque_limit(p)
+    a.forcerange = (-tau, tau)
     a.ctrllimited = mujoco.mjtLimited.mjLIMITED_TRUE
     a.ctrlrange = (0.0, servo_range(p))
 
 
+_FIN = {}
+
+
+def fin_model(p=PARAMS):
+    """Fin Ray layout and skin binding from soft_fin.stl (computed once)."""
+    key = (p["fin_holder_x_mm"], p["fin_rib_stride"])
+    if key not in _FIN:
+        stl = SIM / "assets/paraflex/soft_fin.stl"
+        lay = fin_ray.layout(stl, p["pinion_axis_mm"][1], *key)
+        _FIN[key] = (lay, fin_ray.skin_binding(lay, stl))
+    return _FIN[key]
+
+
 def add_paraflex_assets(spec: mujoco.MjSpec) -> None:
+    lay, skin = fin_model()
+    fin_ray.add_fin_assets(spec, lay, skin[3])
     for m in PARAFLEX_MESHES:
+        if m == "soft_fin":   # MJCF: the fin is a skin on the Fin Ray linkage
+            continue
         mesh = spec.add_mesh()
         mesh.name = "paraflex_" + m
         mesh.file = f"paraflex/{m}.stl"
         mesh.scale = (MM, MM, MM)
-    for name, rgba in (("paraflex_pla", (0.85, 0.85, 0.85, 1)),
-                       ("paraflex_tpu", (0.15, 0.55, 0.85, 1))):
+    mesh = spec.add_mesh()
+    mesh.name = "paraflex_camera_module"
+    mesh.file = f"so101/{CAMERA_MESH}.stl"    # already in metres
+    for name, rgba in (("paraflex_pla", PLA_RGBA),
+                       ("paraflex_tpu", TPU_RGBA),
+                       ("paraflex_dark", (0.1, 0.1, 0.1, 1))):
         mat = spec.add_material()
         mat.name = name
         mat.rgba = rgba
@@ -476,13 +623,29 @@ def build_urdf(so101_dir: Path, out: Path, p=PARAMS) -> None:
     # gripper_link: replace inertial with the ParaFlex base (body + pinion + servo).
     old = glink.find("inertial")
     glink.remove(old)
-    m_base = p["mass_body"] + p["mass_pinion"] + p["mass_servo"]
+    m_base = (p["mass_body"] + p["mass_pinion"] + p["mass_servo"]
+              + p["mass_camera_mount"] + p["mass_camera"])
     com = t + R @ (np.array([0.0, *p["pinion_axis_mm"]]) * MM)
     inertial(glink, m_base, com, [0.03, 0.03, 0.03])
     rpy = mat2rpy(R)
-    for mesh in ("body", "pinion"):
+    for mesh in ("body", "pinion", "camera_mount"):
         mesh_el(glink, "visual", mesh, t, rpy, "paraflex_pla")
         mesh_el(glink, "collision", mesh, t, rpy)
+    cam = p["camera"]
+    for kind in ("visual", "collision"):
+        e = ET.SubElement(glink, kind)
+        ET.SubElement(e, "origin", xyz=fmt(t + R @ (cam["module_pos_mm"] * MM)),
+                      rpy=fmt(mat2rpy(R @ cam["module_R"])))
+        ET.SubElement(ET.SubElement(e, "geometry"), "mesh",
+                      filename=f"assets/so101/{CAMERA_MESH}.stl")
+    # Optical frame at the lens front, OpenCV / ROS optical convention:
+    # z = viewing direction, x = image right, y = image down.
+    ET.SubElement(robot, "link", name="paraflex_wrist_camera_optical_frame")
+    cj = ET.SubElement(robot, "joint", name="paraflex_wrist_camera_joint", type="fixed")
+    ET.SubElement(cj, "origin", xyz=fmt(t + R @ (cam["lens_mm"] * MM)),
+                  rpy=fmt(mat2rpy(R @ cam["module_R"])))
+    ET.SubElement(cj, "parent", link="gripper_link")
+    ET.SubElement(cj, "child", link="paraflex_wrist_camera_optical_frame")
 
     for side in ("left", "right"):
         jpos, jR = f[side]
@@ -497,9 +660,11 @@ def build_urdf(so101_dir: Path, out: Path, p=PARAMS) -> None:
         ET.SubElement(j, "parent", link="gripper_link")
         ET.SubElement(j, "child", link=f"paraflex_{side}_jaw_link")
         ET.SubElement(j, "axis", xyz="0 1 0")
-        # Effort: servo torque limit used by the MJCF actuator / pitch radius.
+        # Effort: the MJCF torque cap / radius = 2 x grip_force_n.
+        # Velocity: servo no-load speed (3.35 / 0.60 rad/s) x radius.
         ET.SubElement(j, "limit", lower=f"{q_lo:.6g}", upper=f"{q_hi:.6g}",
-                      effort=f"{3.35 / r:.4g}", velocity=f"{0.5:.3g}")
+                      effort=f"{grip_torque_limit(p) / r:.4g}",
+                      velocity=f"{3.35 / 0.60 * r:.3g}")
         if side == "right":
             ET.SubElement(j, "mimic", joint="paraflex_left_jaw", multiplier="1", offset="0")
 
@@ -507,7 +672,7 @@ def build_urdf(so101_dir: Path, out: Path, p=PARAMS) -> None:
     fj.find("origin").set("xyz", fmt(t + R @ (np.array(p["tcp_mm"]) * MM)))
     fj.find("origin").set("rpy", fmt(mat2rpy(R @ np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], float))))
 
-    for name, rgba in (("paraflex_pla", "0.85 0.85 0.85 1"), ("paraflex_tpu", "0.15 0.55 0.85 1")):
+    for name, rgba in (("paraflex_pla", fmt(PLA_RGBA)), ("paraflex_tpu", fmt(TPU_RGBA))):
         mat = ET.SubElement(robot, "material", name=name)
         ET.SubElement(mat, "color", rgba=rgba)
 
@@ -535,16 +700,33 @@ def main() -> None:
         PARAMS["gripper_range_ticks"] = [g["range_min"], g["range_max"]]
     if PARAMS["mount_R"] is None:
         PARAMS["mount_R"] = mount_rotation(args.so101 / "so101_new_calib.xml")
+    cam = PARAMS["camera"] = camera_pose(args.so101)
+    # Template for camera.json / starting pose for add_blender_camera.py.
+    (SIM / "assets/paraflex/camera_default.json").write_text(json.dumps({
+        "_comment": "Generated by build_models.py: the camera pose in use, in the "
+                    "assembly frame (mm). Copy to camera.json to edit by hand.",
+        "pos_mm": np.round(cam["lens_mm"], 4).tolist(),
+        "forward": np.round(cam["module_R"][:, 2], 6).tolist(),
+        "up": np.round(-cam["module_R"][:, 1], 6).tolist(),
+        "fovy_deg": cam["fovy_deg"],
+        "resolution": cam["resolution"],
+    }, indent=2) + "\n")
+    fwd = cam["module_R"][:, 2]
+    print(f"wrist camera: lens at {np.round(cam['lens_mm'], 2)} mm, looking "
+          f"{math.degrees(math.asin(-fwd[2])):.1f} deg below the finger axis, fovy "
+          f"{cam['fovy_deg']:.1f} deg, {cam['resolution'][0]}x{cam['resolution'][1]}; "
+          f"from {cam['source']}")
     q_lo, q_hi = jaw_limits()
     print(f"gripper: servo {servo_range():.3f} rad ({PARAMS['gripper_range_ticks']} ticks), "
           f"jaw {q_lo*1e3:.2f}..{q_hi*1e3:.2f} mm, effective pinion radius "
           f"{derived_pitch_radius()*1e3:.2f} mm (gear: "
           f"{PARAMS['pinion_pitch_radius']*1e3:.2f} mm), fin-tip gap "
-          f"{2*q_lo*1e3:.1f}..{2*q_hi*1e3:.1f} mm")
+          f"{2*q_lo*1e3:.1f}..{2*q_hi*1e3:.1f} mm, grip force "
+          f"{PARAMS['grip_force_n']:.1f} N (torque cap {grip_torque_limit():.3f} N*m)")
 
     dst = SIM / "assets/so101"
     dst.mkdir(parents=True, exist_ok=True)
-    for m in SO101_MESHES:
+    for m in [*SO101_MESHES, CAMERA_MESH]:
         shutil.copy2(args.so101 / "assets" / f"{m}.stl", dst / f"{m}.stl")
     shutil.copy2(args.so101.parents[1] / "LICENSE", dst / "LICENSE")
 
