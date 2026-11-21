@@ -10,6 +10,9 @@
 *.autosave
 *~
 
+# WIP and temporary files
+scratchbook/
+
 # Editor and OS files
 .idea/
 .vscode/
