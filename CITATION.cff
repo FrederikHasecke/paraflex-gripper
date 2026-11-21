@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use ParaFlex Gripper in your work, please cite it as below and credit the upstream projects listed in the README."
+title: "ParaFlex Gripper: A Parallel, Compliant Gripper for the SO-101 Arm"
+type: software
+authors:
+  - family-names: Hasecke
+    given-names: Frederik
+repository-code: "https://github.com/FrederikHasecke/paraflex-gripper"
+license: Apache-2.0
+keywords:
+  - robotics
+  - gripper
+  - parallel gripper
+  - soft robotics
+  - fin ray
+  - compliant gripper
+  - SO-101
+  - LeRobot
+  - open hardware
+  - 3D printing
