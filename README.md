@@ -19,9 +19,6 @@
 [![Arm: SO-101](https://img.shields.io/badge/Arm-SO--101-6f42c1.svg)](https://github.com/TheRobotStudio/SO-ARM100)
 [![LeRobot](https://img.shields.io/badge/Software-LeRobot-yellow.svg)](https://github.com/huggingface/lerobot)
 [![Print: PLA + TPU](https://img.shields.io/badge/Print-PLA%20%2B%20TPU%2095A-green.svg)](#printing)
-<!-- FILL: update the cost and assembly-time badges once measured -->
-[![Cost](https://img.shields.io/badge/Cost-~%24TBD-lightgrey.svg)](#bill-of-materials)
-[![Assembly](https://img.shields.io/badge/Assembly-TBD%20min-lightgrey.svg)](#assembly)
 
 **[Demo](#demo)** · **[Use cases](#use-cases)** · **[Specs](#specifications)** · **[Build it](#build-it)** · **[LeRobot setup](#software-setup-lerobot)** · **[Cite](#citation)**
 
@@ -35,19 +32,19 @@ Grippers for the SO-101 are usually either **parallel and rigid** or
 **compliant and angular**. ParaFlex is both: two jaws that stay parallel,
 fitted with soft Fin Ray fingers that conform to the object.
 
-| Gripper for SO-101 | Jaw motion | Contact | Stroke | Force | Servo |
-|---|---|---|---|---|---|
-| [Stock SO-101 gripper](https://github.com/TheRobotStudio/SO-ARM100) | Angular (one moving jaw) | Rigid | — | — | STS3215 |
-| [XLeRobot soft fins](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware) | Angular (one moving jaw) | **Compliant** (TPU Fin Ray) | — | — | STS3215 |
-| [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper) | **Parallel** | Rigid | 54 mm | ≥ 4 kg | STS3215 |
-| [Robonine parallel gripper](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) | **Parallel** | Rigid | 84 mm | 120 N | STS3215 |
-| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | TBD <!-- FILL: measured stroke --> | TBD <!-- FILL: measured grip force --> | STS3215 |
+| Gripper for SO-101 | Jaw motion | Contact | Stroke | Force |
+|---|---|---|---|---|
+| [Stock SO-101 gripper](https://github.com/TheRobotStudio/SO-ARM100) | Angular (one moving jaw) | Rigid | — | — |
+| [XLeRobot soft fins](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware) | Angular (one moving jaw) | **Compliant** (TPU Fin Ray) | — | — |
+| [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper) | **Parallel** | Rigid | 54 mm | ≥ 4 kg |
+| [Robonine parallel gripper](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) | **Parallel** | Rigid | 84 mm | 120 N |
+| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 45 mm| TBD <!-- FILL: measured grip force --> |
 
 <sub>The upstream values come from each project's README. Blank cells mean the project does not publish the value.</sub>
 
 **Parallel jaws:**
 
-- The grasp center does not move as the gripper closes, so the TCP is predictable for IK, scripted grasps and learned policies.
+- The grasp center does not move as the gripper closes, so the Tool Center Point (TCP) is predictable for IK, scripted grasps and learned policies.
 - Both fingers reach the object at once, so it is not shoved sideways.
 - Flat, thin and box-shaped objects are easier to pick off a table.
 
@@ -59,9 +56,9 @@ fitted with soft Fin Ray fingers that conform to the object.
 
 **Trade-offs** (be honest with yourself before printing):
 
-- Small or very thin items (< TBD mm <!-- FILL -->) are less precise than with rigid fingertips.
+- Small or very thin items are less precise than with rigid fingertips.
 - Holding force on heavy, rigid objects is lower than with rigid parallel jaws, because the fins deflect.
-- TPU fins wear and are a consumable. Expect to reprint them.
+- TPU fins wear and are a consumable. Expect to reprint them after extensive use.
 
 ---
 
@@ -142,23 +139,23 @@ Every clip is teleoperated (leader → follower) unless it says *policy*.
 Status is *confirmed* (measured or fixed by design) or *target* (not yet measured).
 <!-- FILL: one row at a time; change "target" to "confirmed" once measured, and give the method under "Test method" -->
 
-| Parameter | Value | Status |
-|---|---|:-:|
-| Jaw motion | Parallel, symmetric | confirmed |
-| Full stroke (fins open, tip to tip) | TBD mm | target |
-| Minimum graspable width | TBD mm | target |
-| Maximum graspable width | TBD mm | target |
-| Finger length / width | TBD / TBD mm | target |
-| Grip force at stall, 12 V | TBD N | target |
-| Maximum payload (rigid cylinder, ⌀ TBD mm) | TBD g | target |
-| Open → close time, full stroke | TBD s | target |
-| Mass, without servo | TBD g | target |
-| Mass, with servo | TBD g | target |
-| Envelope (W × D × H) | TBD × TBD × TBD mm | target |
-| Fin material | TPU 95A | confirmed |
-| Body material | PLA / PETG <!-- FILL: confirm --> | target |
-| Actuator | Feetech STS3215, 7.4 V or 12 V | confirmed |
-| Wrist camera mount | TBD <!-- FILL: compatible with the SO-101 wrist camera mount? --> | target |
+| Parameter | Value |
+|---|---|
+| Jaw motion | Parallel, symmetric |
+| Full stroke (fins open, tip to tip) | 45 mm |
+| Minimum graspable width | TBD mm |
+| Maximum graspable width | TBD mm |
+| Finger length / width | TBD / TBD mm |
+| Grip force at stall, 12 V | TBD N |
+| Maximum payload (rigid cylinder, ⌀ TBD mm) | TBD g |
+| Open → close time, full stroke | TBD s |
+| Mass, without servo | TBD g |
+| Mass, with servo | TBD g |
+| Envelope (W × D × H) | TBD × TBD × TBD mm |
+| Fin material | TPU 95A |
+| Body material | PLA / PETG |
+| Actuator | Feetech STS3215 |
+| Wrist camera mount | [compatible with the SO-101 wrist camera mount](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module) | 
 
 <details>
 <summary><b>Test method</b> (for comparable numbers)</summary>
@@ -170,36 +167,6 @@ Status is *confirmed* (measured or fixed by design) or *target* (not yet measure
 - **Speed:** time from fully open to fully closed at the servo's default speed, averaged over 10 cycles.
 
 </details>
-
-### Grasp benchmark
-
-Success rate over *N* teleoperated (or policy) grasps per object.
-<!-- FILL: run it and fill in the table. YCB-style objects make it comparable to published results. -->
-
-| Object | Stock SO-101 | XLeRobot fins | Rigid parallel | **ParaFlex** |
-|---|:-:|:-:|:-:|:-:|
-| Egg | TBD | TBD | TBD | TBD |
-| Strawberry | TBD | TBD | TBD | TBD |
-| Tennis ball | TBD | TBD | TBD | TBD |
-| Coffee mug (body) | TBD | TBD | TBD | TBD |
-| Credit card, flat on the table | TBD | TBD | TBD | TBD |
-| Folded T-shirt | TBD | TBD | TBD | TBD |
-| Marker pen | TBD | TBD | TBD | TBD |
-
----
-
-## Compatibility
-
-| Platform | Status | Notes |
-|---|---|---|
-| SO-101 follower | In testing <!-- FILL: "Tested" once tested --> | Replaces the stock gripper. Uses the gripper servo (ID 6). |
-| SO-100 follower | Untested | <!-- FILL --> |
-| [XLeRobot](https://github.com/Vector-Wangel/XLeRobot) | Untested | Uses SO-101 arms, so it should fit. <!-- FILL --> |
-| [LeKiwi](https://github.com/SIGRobotics-UIUC/LeKiwi) | Untested | Uses an SO-101 arm, so it should fit. <!-- FILL --> |
-| [ElRobot](https://github.com/norma-core/norma-core) | Untested | The pgripper fits ElRobot; the ParaFlex body has not been checked. <!-- FILL --> |
-| SO-ARM102 | Untested | <!-- FILL --> |
-
-Built ParaFlex for another arm? [Open a build report](https://github.com/FrederikHasecke/paraflex-gripper/issues/new?template=build-report.yml) with a photo and we'll add it.
 
 ---
 
@@ -214,31 +181,34 @@ Built ParaFlex for another arm? [Open a build report](https://github.com/Frederi
 | Qty | Part | Notes | Est. cost |
 |:-:|---|---|--:|
 | 1 | Feetech STS3215 servo | Stock SO-101 gripper servo; reuse yours | (reused) |
-| 1 | Printed gripper body | [`STL/body-paraflex.stl`](STL/body-paraflex.stl), PLA/PETG | TBD |
-| TBD <!-- FILL --> | Printed finger carrier | [`STL/finger-paraflex.stl`](STL/finger-paraflex.stl), PLA/PETG | TBD |
-| 2 | Printed soft fin | `STL/TBD.stl` <!-- FILL: add the fin STL -->, TPU 95A | TBD |
-| TBD | Screws M? × ? | <!-- FILL: list fasteners --> | TBD |
-| TBD | Other hardware | <!-- FILL: bearings, rods, inserts? --> | TBD |
+| 1 | Printed gripper body | [`STL/paraflex-body.stl`](STL/paraflex-body.stl), PLA/PETG | TBD |
+| 1 | Printed drive gear | [`STL/Gripper_Gear.stl`](STL/Gripper_Gear.stl) (unmodified pgripper part), PLA/PETG <!-- FILL: confirm the gear quantity --> | TBD |
+| 2 | Printed fin holder | [`STL/paraflex-fin_holder.stl`](STL/paraflex-fin_holder.stl), PLA/PETG | TBD |
+| 2 | Printed soft fin | [`STL/soft_fin.stl`](STL/soft_fin.stl), TPU 95A | TBD |
+| 4 | Screws M3 × 30 mm | For mounting the fins |  |
+| 4 | Nuts M3 | For mounting the fins | |
+| 1 | Camera mount | Optional, [`STL/SO-ARM101_camera_wrist_mount.stl`](STL/SO-ARM101_camera_wrist_mount.stl) (unmodified SO-101 part, 32 × 32 mm UVC module), PLA/PETG | TBD |
+| 2 | Screws M3 × 8 mm | Optional, For Camera Mount | |
+| 2 | Nuts M3 | Optional, For Camera Mount | |
 | | **Total (excluding servo)** | | **TBD** |
 
-**Tools:** TBD <!-- FILL: e.g. PH1 screwdriver, 2 mm hex key -->
 
 <img src="media/images/bom-flatlay.jpg" alt="All ParaFlex parts and hardware laid out" width="640">
 
 ### Printing
 
-| Part | Material | Qty | Orientation | Layer | Walls | Infill | Supports | Time |
-|---|---|:-:|---|:-:|:-:|:-:|:-:|:-:|
-| Body | PLA / PETG | 1 | TBD | 0.2 mm | 4 | TBD % | TBD | TBD h |
-| Finger carrier | PLA / PETG | TBD | TBD | 0.2 mm | 4 | TBD % | TBD | TBD h |
-| Soft fin | **TPU 95A** | 2 | TBD (flat) | TBD mm | TBD | TBD % | No | TBD h |
-<!-- FILL: confirm every setting from a successful print -->
+| Part | Material | Qty | Layer | Walls | Infill | Supports |
+|---|---|:-:|---|:-:|:-:|:-:|
+| Body | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | >=55° |
+| Fin holder | PLA / PETG | 2 | 0.2 mm | 2 | 20 % | No |
+| Drive gear | PLA / PETG | 1 | TBD | TBD | TBD | TBD |
+| Camera mount (optional) | PLA / PETG | 1 | TBD | TBD | TBD | TBD |
+| Soft fin | **TPU 95A** | 2 | 0.2 mm | 2 | 100 % | No |
 
 **Tips for the TPU fins**
 
-- Print slowly (TBD mm/s) and turn retraction down or off. Direct-drive extruders work best.
+- Print slowly and turn retraction down or off. Direct-drive extruders work best.
 - Ribs need to bend without delaminating. If they crack, raise the nozzle temperature.
-- The wall count and rib thickness set the stiffness. <!-- FILL: describe the effect of 95A versus 85A, if you tested it -->
 
 <img src="media/images/print-orientation.png" alt="Slicer screenshot showing the print orientation of every part" width="640">
 
@@ -247,18 +217,17 @@ Built ParaFlex for another arm? [Open a build report](https://github.com/Frederi
 > [!IMPORTANT]
 > Before mounting the fingers, move the gripper servo to a known position (for
 > example with the Feetech software or `lerobot-setup-motors`), so the jaws
-> mesh symmetrically. <!-- FILL: confirm the procedure and the open/closed position -->
+> mesh symmetrically. Else your grippers will be off-center.
 
 | Step | | |
 |:-:|---|---|
-| 1 | <img src="media/images/assembly-01.jpg" width="320" alt="Assembly step 1"> | TBD <!-- FILL: e.g. attach the servo horn and gear --> |
-| 2 | <img src="media/images/assembly-02.jpg" width="320" alt="Assembly step 2"> | TBD <!-- FILL --> |
-| 3 | <img src="media/images/assembly-03.jpg" width="320" alt="Assembly step 3"> | TBD <!-- FILL --> |
-| 4 | <img src="media/images/assembly-04.jpg" width="320" alt="Assembly step 4"> | TBD <!-- FILL: slide on the fins --> |
-| 5 | <img src="media/images/assembly-05.jpg" width="320" alt="Assembly step 5"> | TBD <!-- FILL: test the full stroke by hand --> |
-| 6 | <img src="media/images/mount-so101.jpg" width="320" alt="Gripper mounted on an SO-101 wrist"> | Mount on the SO-101 wrist. <!-- FILL: screws and orientation --> |
-
-Assembly video: TBD <!-- FILL: YouTube link, or delete this line -->
+| 1 | <img src="media/images/assembly-01.jpg" width="320" alt="Assembly step 1"> | Mount Body on the SO-101 wrist. |
+| 2 | <img src="media/images/assembly-02.jpg" width="320" alt="Assembly step 2"> | Optional but recommended: Add M3 nuts for camera mount. |
+| 3 | <img src="media/images/assembly-03.jpg" width="320" alt="Assembly step 3"> | Attach the servo. |
+| 4 | <img src="media/images/assembly-04.jpg" width="320" alt="Assembly step 4"> | Slide on the fin holder and the gear. |
+| 5 | <img src="media/images/assembly-05.jpg" width="320" alt="Assembly step 5"> | Attach the gear (see note above!). |
+| 6 | <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 6"> | Attach the fins. |
+| 67| <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 7"> | Route the cable. |
 
 ---
 
@@ -266,7 +235,7 @@ Assembly video: TBD <!-- FILL: YouTube link, or delete this line -->
 
 ParaFlex reuses the SO-101 gripper servo, so the standard `so101_follower`
 robot type should drive it without code changes. <!-- FILL: confirm once tested on hardware -->
-**Recalibrate**, because the gripper's range differs from the stock gripper:
+**Recalibrate**, because the gripper's range differs from the stock gripper in range and orientation!
 
 ```bash
 lerobot-calibrate \
@@ -286,10 +255,6 @@ lerobot-teleoperate \
   --teleop.port=/dev/ttyACM1 \
   --teleop.id=my_leader
 ```
-
-During calibration, move the gripper from **fully open to fully closed with
-the fins just touching**. Closing past contact squeezes the fins at every grasp
-and heats the servo. <!-- FILL: recommended torque limit, if any -->
 
 > [!NOTE]
 > **Datasets and policies:** the gripper's geometry and the meaning of its
@@ -353,13 +318,13 @@ URDF/MJCF models are not available yet; see the [roadmap](#roadmap).
 ## Roadmap
 
 - [x] Combine the pgripper parallel mechanism with the XLeRobot soft fins (first CAD)
-- [ ] Add the soft-fin STL and a matching finger carrier
+- [x] Add the soft-fin STL and a matching fin holder
 - [ ] First print and fit check on an SO-101
 - [ ] Measure the specifications (stroke, force, payload, mass)
 - [ ] Assembly guide with photos
 - [ ] Run the grasp benchmark against the stock and rigid parallel grippers
 - [ ] STEP exports for remixing in other CAD tools
-- [ ] Wrist camera mount
+- [x] Wrist camera mount (SO-101 32 × 32 mm UVC mount)
 - [ ] URDF / MJCF model for simulation
 - [ ] Publish a LeRobot dataset and policy recorded with ParaFlex
 - [ ] Slicer projects (.3mf) with saved settings

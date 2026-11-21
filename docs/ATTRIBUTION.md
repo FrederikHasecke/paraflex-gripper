@@ -9,10 +9,13 @@ authors and contributors.
 - Project: [Standard Open SO-100 & SO-101 Arms](https://github.com/TheRobotStudio/SO-ARM100).
 - Authors: The Robot Studio and upstream contributors; the upstream README
   credits collaboration with Hugging Face.
-- Role: robot-arm platform and mounting reference.
-- License: [Apache-2.0](https://github.com/TheRobotStudio/SO-ARM100/blob/main/LICENSE).
-- No SO-101 source files are included in the initial scaffold. Pin a revision
-  and record the relevant paths here if files are incorporated later.
+- Role: robot-arm platform, mounting reference and optional wrist camera mount.
+- Included file (unmodified):
+  [SO-ARM101_camera_wrist_mount.stl](https://github.com/TheRobotStudio/SO-ARM100/blob/a758567c3978dfeefe282ede0500085a48fe8f78/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module/stl/SO-ARM101_camera_wrist_mount.stl),
+  copied to `STL/SO-ARM101_camera_wrist_mount.stl`.
+- Revision: `a758567c3978dfeefe282ede0500085a48fe8f78`.
+- Local reference: `references/SO-ARM100/` (ignored by Git).
+- License: [Apache-2.0](https://github.com/TheRobotStudio/SO-ARM100/blob/a758567c3978dfeefe282ede0500085a48fe8f78/LICENSE).
 
 ## Norma Core parallel-jaw gripper
 
