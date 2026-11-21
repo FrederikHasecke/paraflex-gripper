@@ -1,0 +1,41 @@
+name: Problem
+description: Something does not print, fit, assemble or move as described.
+title: "[Problem] "
+labels: ["problem"]
+body:
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      options:
+        - Printing
+        - Fit and tolerances
+        - Assembly
+        - Mounting on the arm
+        - Servo, calibration or LeRobot
+        - Documentation
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: ParaFlex version
+      description: Commit hash or release.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened
+      description: What you expected and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: setup
+    attributes:
+      label: Setup
+      description: Arm, printer, materials, servo voltage and anything else relevant.
+  - type: textarea
+    id: media
+    attributes:
+      label: Photos or logs
+      description: Drag images here, or paste error output.

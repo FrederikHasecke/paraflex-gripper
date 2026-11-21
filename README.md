@@ -199,7 +199,7 @@ Success rate over *N* teleoperated (or policy) grasps per object.
 | [ElRobot](https://github.com/norma-core/norma-core) | Untested | The pgripper fits ElRobot; the ParaFlex body has not been checked. <!-- FILL --> |
 | SO-ARM102 | Untested | <!-- FILL --> |
 
-Built ParaFlex for another arm? [Open an issue](https://github.com/FrederikHasecke/paraflex-gripper/issues) with a photo and we'll add it.
+Built ParaFlex for another arm? [Open a build report](https://github.com/FrederikHasecke/paraflex-gripper/issues/new?template=build-report.yml) with a photo and we'll add it.
 
 ---
 
