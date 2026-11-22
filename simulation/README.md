@@ -12,14 +12,16 @@ still need to be measured on a real gripper.
 | `scene_raspberry.xml` | The arm with two plates and a soft raspberry; written by `make_video.py` |
 | `so101_paraflex.urdf` | URDF of the same robot, for Isaac, PyBullet, ROS or ManiSkill |
 | `assets/paraflex/` | ParaFlex meshes in the assembly frame (mm), exported from the `.blend`; each has a `<file>.changes.md` notice |
-| `assets/paraflex/soft_fin_root.stl` | The rigid root of the fin (the part in the holder), cut from `soft_fin.stl` by the build |
+| `assets/paraflex/soft_fin_root.stl` | The rigid root of the fin (the part in the holder), cut by hand from `soft_fin.stl`; visual only, committed, not generated |
 | `assets/paraflex/camera_mount_pose.json` | Where the camera mount sits on the body, fitted by the exporter |
 | `assets/paraflex/camera.json` | Optional: your wrist-camera lens pose and field of view (see [Wrist camera](#wrist-camera)) |
 | `assets/paraflex/camera_default.json` | The camera pose currently in use, written by the build; a template for `camera.json` |
 | `assets/so101/` | SO-101 meshes and the camera module, copied unchanged from upstream (Apache-2.0, `LICENSE`; sources in [`SOURCE.md`](assets/so101/SOURCE.md)) |
 
-Everything except `assets/paraflex/` is generated, and so is
-`assets/paraflex/soft_fin_root.stl`. Change the tools, not the output.
+Everything except `assets/paraflex/` is generated. Change the tools, not the
+output. `assets/paraflex/soft_fin_root.stl` is the exception inside
+`assets/paraflex/`: it is made by hand and the build only reads it. If you
+change `fin_holder_x_mm`, cut it again so it still meets the fin skin.
 
 ```bash
 blender -b BLEND/paraflex-gripper.blend --python simulation/tools/export_meshes.py
