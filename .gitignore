@@ -39,3 +39,6 @@ __pycache__/
 /simulation/render*/
 *.pc2
 __pycache__/
+
+# Python virtualenv
+.venv/
