@@ -15,14 +15,22 @@ MuJoCo's motion (one keyframe per exported frame), with the mesh as its child:
 * primitives (plates, desk, raspberry core and drupelets) get a primitive mesh.
   Swap the raspberry for your own berry the same way, or keep the drupelets
   and add your berry to the ``mj_raspberry_core`` Empty;
-* the two soft fins are meshes at the origin with a Mesh Cache modifier that
-  replays MuJoCo's deformed vertices from the .pc2 files, so they bend like
-  the simulation. Give them any shader; do not move or parent them.
+* each soft fin is the whole, watertight soft_fin.stl (root included) on an
+  armature ``mj_<fin>_rig``. Its bones are the Fin Ray bodies of the MuJoCo
+  skin, keyed every frame, and its vertex groups hold the skin's weights, so
+  the Armature modifier bends the fin exactly like the simulation. The .blend
+  needs no external files. Give the fin any shader, UVs or modifiers after the
+  Armature one (a Subdivision Surface, for instance); keep its vertices where
+  they are. To use your own fin mesh, put it in the same place, parent it to
+  the rig and copy the weights over with a Data Transfer modifier (Vertex
+  Data > Vertex Groups) or bind it to the fin with Surface Deform;
 * the wrist camera is ``mj_wrist_cam``, with MuJoCo's field of view.
 
-Materials are plain placeholders named after the MuJoCo materials: replace
-them. Everything lands in the collection ``MuJoCo``; re-running the import
-removes and rebuilds that collection, so keep your own objects outside it.
+Materials are plain placeholders named after the MuJoCo materials. Edit them
+freely: a re-import reuses an existing material of the same name, so your
+shaders survive it. Everything else lands in the collection ``MuJoCo``;
+re-running the import removes and rebuilds that collection, so keep your own
+objects outside it.
 """
 import json
 import math
@@ -50,6 +58,8 @@ def parse_argv():
 
 def get_material(cache, name, rgba):
     key = name or tuple(round(c, 3) for c in rgba)
+    if key not in cache and name and name in bpy.data.materials:
+        cache[key] = bpy.data.materials[name]   # keep the user's shader
     if key not in cache:
         mat = bpy.data.materials.new(name or "mj_%.2f_%.2f_%.2f" % tuple(rgba[:3]))
         mat.diffuse_color = rgba
@@ -89,6 +99,66 @@ def primitive_scale(kind, size):
     if kind in ("cylinder", "capsule"):
         return (size[0], size[0], size[1])
     return tuple(size[:3])   # ellipsoid, box
+
+
+def continuous(q):
+    """Flip quaternion signs along the time axis (axis 0) so consecutive
+    keys stay in one hemisphere and interpolate (motion blur) the short way."""
+    q = q.copy()
+    flip = np.cumsum(np.sum(q[1:] * q[:-1], axis=-1) < 0, axis=0) % 2 == 1
+    q[1:][flip] *= -1
+    return q
+
+
+def fin_rig(col, mats, s, anim, frames):
+    """Armature with one bone per skin body, and the full fin skinned to it.
+
+    A bone's rest pose is MuJoCo's bindpos with no rotation, so its pose is
+    location = xpos - bindpos and rotation = the body's rotation; the
+    Armature modifier (linear blend) then gives MuJoCo's skin vertices.
+    """
+    name = s["name"]
+    arm = bpy.data.armatures.new(name + "_rig")
+    arm.display_type = "STICK"
+    rig = bpy.data.objects.new("mj_" + name + "_rig", arm)
+    col.objects.link(rig)
+    view_layer = bpy.context.view_layer
+    view_layer.objects.active = rig
+    bpy.ops.object.mode_set(mode="EDIT")
+    for b in s["bones"]:
+        eb = arm.edit_bones.new(b["name"])
+        eb.head = b["bindpos"]
+        eb.tail = np.add(b["bindpos"], (0.0, 0.004, 0.0))   # +Y, roll 0: no rest rotation
+        eb.roll = 0.0
+    bpy.ops.object.mode_set(mode="OBJECT")
+    bind = np.array([b["bindpos"] for b in s["bones"]])
+    pos, quat = anim[name + "_bone_pos"], continuous(anim[name + "_bone_quat"])
+    channels = {}
+    for k, b in enumerate(s["bones"]):
+        pb = rig.pose.bones[b["name"]]
+        pb.rotation_mode = "QUATERNION"
+        path = f'pose.bones["{b["name"]}"]'
+        channels[path + ".location"] = pos[:, k] - bind[k]
+        channels[path + ".rotation_quaternion"] = quat[:, k]
+    animate(rig, frames, channels)
+
+    me = bpy.data.meshes.new(name)
+    me.from_pydata(anim[name + "_rest"].tolist(), [], anim[name + "_rest_faces"].tolist())
+    me.update()
+    me.shade_smooth()
+    me.set_sharp_from_angle(angle=math.radians(35))
+    me.materials.append(get_material(mats, s["material"], s["rgba"]))
+    ob = bpy.data.objects.new(name, me)
+    col.objects.link(ob)
+    ob.parent = rig
+    weights = anim[name + "_weights"]
+    for k, b in enumerate(s["bones"]):
+        vg = ob.vertex_groups.new(name=b["name"])
+        for w in np.unique(weights[:, k][weights[:, k] > 0]):
+            vg.add(np.flatnonzero(weights[:, k] == w).tolist(), float(w), "REPLACE")
+    mod = ob.modifiers.new("MuJoCo fin", "ARMATURE")
+    mod.object = rig
+    mod.use_vertex_groups, mod.use_bone_envelopes = True, False
 
 
 def animate(obj, frames, channels):
@@ -149,7 +219,8 @@ def main():
         if np.ptp(pos[:, i], axis=0).max() < 1e-9 and np.ptp(quat[:, i], axis=0).max() < 1e-9:
             empty.location, empty.rotation_quaternion = pos[0, i], quat[0, i]
         else:
-            animate(empty, frames, {"location": pos[:, i], "rotation_quaternion": quat[:, i]})
+            animate(empty, frames, {"location": pos[:, i],
+                                    "rotation_quaternion": continuous(quat[:, i])})
 
         mat = get_material(mats, g["material"], g["rgba"])
         if g["type"] == "mesh":
@@ -177,25 +248,9 @@ def main():
         col.objects.link(child)
 
     for s in man["skins"]:
-        faces = anim[s["faces"]]
-        pc2 = EXPORT_DIR / s["pc2"]
-        raw = np.fromfile(pc2, dtype="<f4", offset=12 + 4 * 5).reshape(nf, s["points"], 3)
-        me = bpy.data.meshes.new(s["name"])
-        me.from_pydata(raw[0].tolist(), [], faces.tolist())
-        me.update()
-        for p in me.polygons:
-            p.use_smooth = True
-        ob = bpy.data.objects.new(s["name"], me)
-        ob.data.materials.append(get_material(mats, s["material"], s["rgba"]))
-        col.objects.link(ob)
-        mod = ob.modifiers.new("MuJoCo deformation", "MESH_CACHE")
-        mod.cache_format = "PC2"
-        mod.filepath = str(pc2)
-        mod.time_mode = "FRAME"
-        mod.play_mode = "SCENE"
-        mod.frame_start = 1.0
-        mod.deform_mode = "OVERWRITE"
-        mod.interpolation = "LINEAR"
+        if "bones" not in s:
+            raise SystemExit("export has no fin rig; rerun export_animation.py")
+        fin_rig(col, mats, s, anim, frames)
 
     cam_d = bpy.data.cameras.new("mj_wrist_cam")
     cam_d.sensor_fit = "VERTICAL"
@@ -204,7 +259,8 @@ def main():
     cam = bpy.data.objects.new("mj_wrist_cam", cam_d)
     cam.rotation_mode = "QUATERNION"
     col.objects.link(cam)
-    animate(cam, frames, {"location": anim["cam_pos"], "rotation_quaternion": anim["cam_quat"]})
+    animate(cam, frames, {"location": anim["cam_pos"],
+                          "rotation_quaternion": continuous(anim["cam_quat"])})
     res = man["camera"]["resolution"]
     scene.render.resolution_x, scene.render.resolution_y = res
 
