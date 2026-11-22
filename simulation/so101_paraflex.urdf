@@ -226,57 +226,70 @@
   </link>
   <link name="gripper_link">
     <inertial>
-      <origin xyz="2.08167e-17 -2.1684e-19 -0.028775" rpy="0 0 0" />
+      <origin xyz="2.77556e-17 1.0842e-18 -0.028775" rpy="0 0 0" />
       <mass value="0.142" />
       <inertia ixx="8.52e-05" ixy="0" ixz="0" iyy="8.52e-05" iyz="0" izz="8.52e-05" />
     </inertial>
     <visual>
-      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0486795 1.5708 0" />
+      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0110245 1.5708 0.0404354" />
       <geometry>
         <mesh filename="assets/paraflex/body.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="paraflex_pla" />
     </visual>
     <collision>
-      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0486795 1.5708 0" />
+      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0110245 1.5708 0.0404354" />
       <geometry>
         <mesh filename="assets/paraflex/body.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
     <visual>
-      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0486795 1.5708 0" />
+      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0110245 1.5708 0.0404354" />
       <geometry>
         <mesh filename="assets/paraflex/pinion.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="paraflex_pla" />
     </visual>
     <collision>
-      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0486795 1.5708 0" />
+      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0110245 1.5708 0.0404354" />
       <geometry>
         <mesh filename="assets/paraflex/pinion.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
     <visual>
-      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0486795 1.5708 0" />
+      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0110245 1.5708 0.0404354" />
       <geometry>
         <mesh filename="assets/paraflex/camera_mount.stl" scale="0.001 0.001 0.001" />
       </geometry>
       <material name="paraflex_pla" />
     </visual>
     <collision>
-      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0486795 1.5708 0" />
+      <origin xyz="-0.0351488 -0.00172269 -0.028775" rpy="-0.0110245 1.5708 0.0404354" />
       <geometry>
         <mesh filename="assets/paraflex/camera_mount.stl" scale="0.001 0.001 0.001" />
       </geometry>
     </collision>
     <visual>
-      <origin xyz="0.072838 0.00355233 -0.0081016" rpy="2.70479 3.32832e-06 -1.52212" />
+      <origin xyz="-0.0125799 -0.000623179 -0.0271319" rpy="3.14159 -9.44069e-16 0.0486795" />
+      <geometry>
+        <mesh filename="assets/so101/sts3215_03a_v1.stl" />
+      </geometry>
+      <material name="paraflex_dark" />
+    </visual>
+    <collision>
+      <origin xyz="-0.0125799 -0.000623179 -0.0271319" rpy="3.14159 -9.44069e-16 0.0486795" />
+      <geometry>
+        <mesh filename="assets/so101/sts3215_03a_v1.stl" />
+      </geometry>
+    </collision>
+    <visual>
+      <origin xyz="0.0729147 0.00354635 -0.0080584" rpy="2.70479 3.32832e-06 -1.52212" />
       <geometry>
         <mesh filename="assets/so101/wrist_camera_so101_v1.stl" />
       </geometry>
     </visual>
     <collision>
-      <origin xyz="0.072838 0.00355233 -0.0081016" rpy="2.70479 3.32832e-06 -1.52212" />
+      <origin xyz="0.0729147 0.00354635 -0.0080584" rpy="2.70479 3.32832e-06 -1.52212" />
       <geometry>
         <mesh filename="assets/so101/wrist_camera_so101_v1.stl" />
       </geometry>
@@ -291,7 +304,7 @@
     </inertial>
   </link>
   <joint name="gripper_frame_joint" type="fixed">
-    <origin xyz="7.63278e-17 -4.33681e-19 -0.118775" rpy="-3.14159 6.08671e-16 -3.09291" />
+    <origin xyz="1.11022e-16 4.55365e-18 -0.118775" rpy="-3.14159 9.44069e-16 -3.09291" />
     <parent link="gripper_link" />
     <child link="gripper_frame_link" />
     <axis xyz="0 0 0" />
@@ -383,7 +396,7 @@
   </transmission>
   <link name="paraflex_wrist_camera_optical_frame" />
   <joint name="paraflex_wrist_camera_joint" type="fixed">
-    <origin xyz="0.0617251 0.00301103 -0.0319323" rpy="2.70479 3.32832e-06 -1.52212" />
+    <origin xyz="0.0618018 0.00300505 -0.0318891" rpy="2.70479 3.32832e-06 -1.52212" />
     <parent link="gripper_link" />
     <child link="paraflex_wrist_camera_optical_frame" />
   </joint>
@@ -421,7 +434,7 @@
     </collision>
   </link>
   <joint name="paraflex_left_jaw" type="prismatic">
-    <origin xyz="-0.0340335 -0.0246155 -0.028775" rpy="-0.0486795 1.5708 0" />
+    <origin xyz="-0.0340335 -0.0246155 -0.028775" rpy="-0.0110245 1.5708 0.0404354" />
     <parent link="gripper_link" />
     <child link="paraflex_left_jaw_link" />
     <axis xyz="0 1 0" />
@@ -461,7 +474,7 @@
     </collision>
   </link>
   <joint name="paraflex_right_jaw" type="prismatic">
-    <origin xyz="0.0340335 0.0246155 -0.028775" rpy="3.09291 1.5708 0" />
+    <origin xyz="0.0340335 0.0246155 -0.028775" rpy="3.13057 1.5708 0.0404354" />
     <parent link="gripper_link" />
     <child link="paraflex_right_jaw_link" />
     <axis xyz="0 1 0" />
@@ -473,5 +486,8 @@
   </material>
   <material name="paraflex_tpu">
     <color rgba="1 0.42 0.05 1" />
+  </material>
+  <material name="paraflex_dark">
+    <color rgba="0.1 0.1 0.1 1" />
   </material>
 </robot>

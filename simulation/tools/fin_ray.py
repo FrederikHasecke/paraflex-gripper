@@ -54,6 +54,11 @@ STIFF_SOLIMP = (0.99, 0.999, 0.001, 0.5, 2.0)
 
 
 # ----------------------------------------------------------------------------- mesh
+def cross2(a, b) -> float:
+    """z of the cross product of two 2D vectors (np.cross needs 3D in NumPy 2)."""
+    return float(a[0] * b[1] - a[1] * b[0])
+
+
 def load_stl(path: Path) -> np.ndarray:
     """Triangles (n, 3, 3) of a binary STL, in file units."""
     b = Path(path).read_bytes()
@@ -107,7 +112,7 @@ def _simplify(p: np.ndarray, tol: float = 0.01) -> np.ndarray:
         a = keep[-1]
         ac = c - a
         n = np.linalg.norm(ac)
-        if run and n > 1e-9 and max(abs(np.cross(ac, q - a)) / n for q in run) > tol:
+        if run and n > 1e-9 and max(abs(cross2(ac, q - a)) / n for q in run) > tol:
             keep.append(run[-1])
             run = []
         run.append(c)
@@ -224,7 +229,7 @@ def layout(stl: Path, zc: float, holder_x: float, rib_stride: int) -> Layout:
 
     def line_dist(p, a, b):
         d = b - a
-        return abs(np.cross(d, p - a)) / np.linalg.norm(d)
+        return abs(cross2(d, p - a)) / np.linalg.norm(d)
 
     ribs = []
     for (BL0, BR0, TL0, TR0), (BL1, BR1, TL1, TR1) in zip(corners, corners[1:]):
@@ -274,7 +279,7 @@ def _u_of(lay: Layout, p) -> tuple[float, float]:
 
     def side(i):   # > 0 if p is tip-side of rib line i
         d = H[i] - F[i]
-        return np.cross(d, p - F[i]) * -1
+        return cross2(d, p - F[i]) * -1
 
     if side(0) < 0:
         return -1.0, 0.0
@@ -286,7 +291,7 @@ def _u_of(lay: Layout, p) -> tuple[float, float]:
                 s = (lo + hi) / 2
                 a = F[i] + s * (F[i + 1] - F[i])
                 b = H[i] + s * (H[i + 1] - H[i])
-                if np.cross(b - a, p - a) * -1 > 0:
+                if cross2(b - a, p - a) * -1 > 0:
                     lo = s
                 else:
                     hi = s
@@ -356,7 +361,7 @@ def regions(lay: Layout) -> dict[str, np.ndarray]:
     # Root block outside / around the holder (rigid with the jaw).
     r0 = ribs[lay.i_root]
     nf, nb0 = _nearest_on(lay.front, r0.foot_in), _nearest_on(lay.back, r0.head_in)
-    root = [p for p in lay.outer if np.cross(r0.H - r0.F, p - r0.F) > 0]
+    root = [p for p in lay.outer if cross2(r0.H - r0.F, p - r0.F) > 0]
     out["root"] = np.vstack([root, nf, nb0])
     return out
 
@@ -448,7 +453,7 @@ def _bind_point(lay, p, fj, bj, u_tip_front, u_last, snap):
     for i, w in snap.items():                     # on a modelled rib
         r = lay.ribs[i]
         d = r.H - r.F
-        if abs(np.cross(d, p - r.F)) / np.linalg.norm(d) < w:
+        if abs(cross2(d, p - r.F)) / np.linalg.norm(d) < w:
             u = float(i)
     t = float(np.clip(t, 0.0, 1.0))
     if u >= u_tip_front:
@@ -671,8 +676,8 @@ def _hull2d(pts: np.ndarray) -> np.ndarray:
     def half(seq):
         h = []
         for p in seq:
-            while len(h) >= 2 and np.cross(np.subtract(h[-1], h[-2]),
-                                           np.subtract(p, h[-2])) <= 0:
+            while len(h) >= 2 and cross2(np.subtract(h[-1], h[-2]),
+                                         np.subtract(p, h[-2])) <= 0:
                 h.pop()
             h.append(p)
         return h

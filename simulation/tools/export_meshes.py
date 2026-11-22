@@ -30,9 +30,19 @@ PARTS = {
 # Optional Blender camera placed at the wrist-camera lens (see
 # simulation/tools/add_blender_camera.py). Exported to camera.json.
 CAMERA_OBJECT = "paraflex_wrist_camera"
-# Upstream mount STL, used to find where the mount sits in the assembly frame.
-MOUNT_OBJECT = "SO-ARM101_camera_wrist_mount"
-MOUNT_RAW_STL = "STL/SO-ARM101_camera_wrist_mount.stl"
+# Rigid copies of upstream STLs placed in the scene. Their pose in the assembly
+# frame is fitted against the raw file and written to <json>, where
+# build_models.py picks it up:
+#   Blender object -> (raw STL, raw STL unit in mm, output json)
+POSES = {
+    # Where the camera mount sits; places the upstream wrist camera on it.
+    "SO-ARM101_camera_wrist_mount": (
+        "STL/SO-ARM101_camera_wrist_mount.stl", 1.0, "camera_mount_pose.json"),
+    # The gripper servo: upstream STS3215 mesh (in metres), imported at x1000
+    # and moved into place. Only move and rotate it; do not edit the mesh.
+    "sts3215_03a_v1": (
+        "simulation/assets/so101/sts3215_03a_v1.stl", 1000.0, "servo_pose.json"),
+}
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 OUT = os.path.join(ROOT, "simulation", "assets", "paraflex")
@@ -63,32 +73,32 @@ def export(obj_name, filename):
     print(f"EXPORTED {obj_name} -> {os.path.relpath(path, ROOT)}")
 
 
-def read_stl_vertices(path):
-    """Unique vertices of a binary STL, in first-seen order (like Blender's import)."""
+def read_stl_vertices(path, scale=1.0):
+    """Unique vertices of a binary STL in mm, in first-seen order (like Blender's import)."""
     import struct
     import numpy as np
     with open(path, "rb") as f:
         b = f.read()
     n = struct.unpack("<I", b[80:84])[0]
     tri = np.frombuffer(b[84:84 + 50 * n], dtype=np.dtype(
-        [("n", "<3f4"), ("v", "<9f4"), ("a", "<u2")]))["v"].reshape(-1, 3).astype(float)
+        [("n", "<3f4"), ("v", "<9f4"), ("a", "<u2")]))["v"].reshape(-1, 3).astype(float) * scale
     _, idx = np.unique(tri.round(5), axis=0, return_index=True)
     return tri[np.sort(idx)]
 
 
-def export_mount_pose():
-    """Rigid transform raw mount STL -> assembly frame (mm), by Kabsch fit.
-
-    build_models.py uses it to put the upstream wrist camera on the mount.
-    """
+def export_pose(obj_name, raw_stl, scale, json_name):
+    """Rigid transform raw STL -> assembly frame (mm), by Kabsch fit."""
     import json
     import numpy as np
-    o = bpy.data.objects[MOUNT_OBJECT]
+    o = bpy.data.objects.get(obj_name)
+    if o is None:
+        print(f"WARNING no object '{obj_name}': {json_name} not updated")
+        return
     B = np.array([tuple(o.matrix_world @ v.co) for v in o.data.vertices])
-    A = read_stl_vertices(os.path.join(ROOT, MOUNT_RAW_STL))
+    A = read_stl_vertices(os.path.join(ROOT, raw_stl), scale)
     if len(A) != len(B):
-        print(f"WARNING {MOUNT_OBJECT}: vertex count differs from {MOUNT_RAW_STL}; "
-              "camera_mount_pose.json not updated")
+        print(f"WARNING {obj_name}: vertex count differs from {raw_stl}; "
+              f"{json_name} not updated")
         return
     ca, cb = A.mean(0), B.mean(0)
     U, _, Vt = np.linalg.svd((A - ca).T @ (B - cb))
@@ -97,14 +107,15 @@ def export_mount_pose():
     t = cb - R @ ca
     err = np.abs(A @ R.T + t - B).max()
     if err > 0.01:
-        print(f"WARNING {MOUNT_OBJECT}: fit error {err:.3f} mm; not a rigid copy of "
-              f"{MOUNT_RAW_STL}? camera_mount_pose.json not updated")
+        print(f"WARNING {obj_name}: fit error {err:.3f} mm; not a rigid copy of "
+              f"{raw_stl}? {json_name} not updated")
         return
-    path = os.path.join(OUT, "camera_mount_pose.json")
+    p_raw = "p_raw" if scale == 1.0 else f"(p_raw x {scale:g})"
+    path = os.path.join(OUT, json_name)
     with open(path, "w") as f:
-        json.dump({"_comment": f"p_assembly = R @ p_raw + t (mm); raw = {MOUNT_RAW_STL}",
-                   "R": R.round(6).tolist(), "t_mm": t.round(4).tolist()}, f, indent=2)
-    print(f"EXPORTED mount pose (fit error {err:.5f} mm) -> {os.path.relpath(path, ROOT)}")
+        json.dump({"_comment": f"p_assembly = R @ {p_raw} + t (mm); raw = {raw_stl}",
+                   "R": (R.round(6) + 0.0).tolist(), "t_mm": (t.round(4) + 0.0).tolist()}, f, indent=2)
+    print(f"EXPORTED {obj_name} pose (fit error {err:.5f} mm) -> {os.path.relpath(path, ROOT)}")
 
 
 def export_camera():
@@ -145,5 +156,6 @@ def export_camera():
 os.makedirs(OUT, exist_ok=True)
 for name, fn in PARTS.items():
     export(name, fn)
-export_mount_pose()
+for name, args in POSES.items():
+    export_pose(name, *args)
 export_camera()

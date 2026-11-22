@@ -85,10 +85,6 @@ PARAMS = dict(
     mass_pinion=0.002,
     mass_camera_mount=0.020,  # upstream SO-101 camera model values
     mass_camera=0.015,
-    # Servo body: approximated as a box on the pinion axis behind the gear.
-    # ESTIMATE: centre and size (mm) in the assembly frame.
-    servo_box_center_mm=[-5.0, 0.0103, 35.191],
-    servo_box_half_mm=[22.5, 12.0, 17.5],
     # --- Contact ----------------------------------------------------------------
     # Maximum squeeze force between the fins [N], measured by closing the
     # gripper on a kitchen scale: 600-900 g = 5.9-8.8 N (2026-11-21). Far below
@@ -128,6 +124,14 @@ PARAFLEX_MESHES = ["body", "pinion", "finger_carrier", "soft_fin", "camera_mount
 PLA_RGBA = (0.93, 0.93, 0.91, 1.0)
 TPU_RGBA = (1.0, 0.42, 0.05, 1.0)
 CAMERA_MESH = "wrist_camera_so101_v1"   # 32x32 UVC module, upstream, metres
+# --- Gripper servo ------------------------------------------------------------
+# The upstream STS3215 mesh (metres), placed by servo_pose.json, which
+# export_meshes.py fits from the Blender object 'sts3215_03a_v1'.
+SERVO_MESH = "sts3215_03a_v1"
+# Output shaft in the servo mesh frame (mm): point on the horn face and axis.
+# From the upstream model: the shoulder_pan joint sits 12.5 mm along x and
+# 18.7 mm along z from the base servo's mesh origin.
+SERVO_SHAFT_MM = ([12.5, 0.0, 18.7], [0.0, 0.0, 1.0])
 # --- Wrist camera -------------------------------------------------------------
 # The lens pose comes from simulation/assets/paraflex/camera.json if it exists
 # (exported from the Blender camera 'paraflex_wrist_camera', or edited by hand).
@@ -239,6 +243,28 @@ def camera_pose(so101_dir: Path) -> dict:
     return cam
 
 
+def servo_pose() -> tuple[np.ndarray, np.ndarray]:
+    """(R, t_mm): servo mesh frame (mm) -> assembly frame, from servo_pose.json."""
+    j = json.loads((SIM / "assets/paraflex/servo_pose.json").read_text())
+    return np.array(j["R"], float), np.array(j["t_mm"], float)
+
+
+def servo_shaft() -> tuple[np.ndarray, np.ndarray]:
+    """Servo horn face centre (mm) and shaft direction in the assembly frame."""
+    R, t = servo_pose()
+    point, axis = (np.array(v, float) for v in SERVO_SHAFT_MM)
+    return R @ point + t, R @ axis
+
+
+def servo_alignment(p=PARAMS) -> tuple[float, float]:
+    """Distance (mm) and angle (deg) of the servo shaft from the pinion axis."""
+    point, axis = servo_shaft()
+    c = np.array([0.0, *p["pinion_axis_mm"]])
+    d = point - c
+    off = np.linalg.norm(d - d[0] * np.array([1.0, 0, 0]))
+    return float(off), math.degrees(math.acos(min(1.0, abs(axis[0]))))
+
+
 def mount_rotation(so101_xml: Path) -> np.ndarray:
     """mount_R that makes the assembly frame world-aligned at the home pose."""
     m = mujoco.MjModel.from_xml_path(str(so101_xml))
@@ -300,21 +326,17 @@ def add_paraflex(spec: mujoco.MjSpec, parent: mujoco.MjsBody, pos, R, p=PARAMS,
             g.mass = mass
         return g
 
-    # Base: body + pinion (static visual) + servo mass, fixed to the parent.
+    # Base: body + pinion (static visual) + servo, fixed to the parent.
     for mesh, mass in (("body", p["mass_body"]), ("pinion", p["mass_pinion"])):
         mesh_geom(parent, mesh, pos_=pos, quat=q_base, visual=True, material="paraflex_pla")
         mesh_geom(parent, mesh, pos_=pos, quat=q_base, visual=False, mass=mass,
                   material="paraflex_pla", name=f"paraflex_{mesh}_collision")
-    servo = parent.add_geom()
-    servo.name = prefix + "paraflex_servo_mass"
-    servo.type = mujoco.mjtGeom.mjGEOM_BOX
-    servo.size = np.array(p["servo_box_half_mm"]) * MM
-    servo.pos = np.asarray(pos) + R @ (np.array(p["servo_box_center_mm"]) * MM)
-    servo.quat = q_base
-    servo.contype = servo.conaffinity = 0
-    servo.group = 4
-    servo.mass = p["mass_servo"]
-    servo.rgba = (0.1, 0.1, 0.1, 0.5)
+    Rs, ts = servo_pose()
+    for visual in (True, False):
+        g = mesh_geom(parent, "servo", pos_=np.asarray(pos) + R @ (ts * MM),
+                      quat=mat2quat(R @ Rs), visual=visual, mass=p["mass_servo"],
+                      material="paraflex_dark",
+                      name=None if visual else "paraflex_servo_collision")
 
     # Wrist camera: mount, camera module and the MuJoCo camera at the lens.
     mesh_geom(parent, "camera_mount", pos_=pos, quat=q_base, visual=True,
@@ -436,9 +458,10 @@ def add_paraflex_assets(spec: mujoco.MjSpec) -> None:
         mesh.name = "paraflex_" + m
         mesh.file = f"paraflex/{m}.stl"
         mesh.scale = (MM, MM, MM)
-    mesh = spec.add_mesh()
-    mesh.name = "paraflex_camera_module"
-    mesh.file = f"so101/{CAMERA_MESH}.stl"    # already in metres
+    for name, stl in (("camera_module", CAMERA_MESH), ("servo", SERVO_MESH)):
+        mesh = spec.add_mesh()
+        mesh.name = "paraflex_" + name
+        mesh.file = f"so101/{stl}.stl"    # already in metres
     for name, rgba in (("paraflex_pla", PLA_RGBA),
                        ("paraflex_tpu", TPU_RGBA),
                        ("paraflex_dark", (0.1, 0.1, 0.1, 1))):
@@ -490,7 +513,7 @@ def build_arm_mjcf(so101_dir: Path) -> mujoco.MjSpec:
             j.armature = 0.0
         j.classname = paraflex_class
     # gripper_link keeps an explicit <inertial>; replace the stock values with
-    # those of the ParaFlex base geoms (body + pinion + servo box).
+    # those of the ParaFlex base geoms (body + pinion + servo + camera).
     mass, ipos, iquat, inertia = base_inertia(t, R)
     grip.mass, grip.ipos, grip.iquat, grip.inertia = mass, ipos, iquat, inertia
     grip.fullinertia = np.full(6, np.nan)  # upstream sets fullinertia; unset it
@@ -648,6 +671,14 @@ def build_urdf(so101_dir: Path, out: Path, p=PARAMS) -> None:
     for mesh in ("body", "pinion", "camera_mount"):
         mesh_el(glink, "visual", mesh, t, rpy, "paraflex_pla")
         mesh_el(glink, "collision", mesh, t, rpy)
+    Rs, ts = servo_pose()
+    for kind in ("visual", "collision"):
+        e = ET.SubElement(glink, kind)
+        ET.SubElement(e, "origin", xyz=fmt(t + R @ (ts * MM)), rpy=fmt(mat2rpy(R @ Rs)))
+        ET.SubElement(ET.SubElement(e, "geometry"), "mesh",
+                      filename=f"assets/so101/{SERVO_MESH}.stl")
+        if kind == "visual":
+            ET.SubElement(e, "material", name="paraflex_dark")
     cam = p["camera"]
     for kind in ("visual", "collision"):
         e = ET.SubElement(glink, kind)
@@ -689,7 +720,8 @@ def build_urdf(so101_dir: Path, out: Path, p=PARAMS) -> None:
     fj.find("origin").set("xyz", fmt(t + R @ (np.array(p["tcp_mm"]) * MM)))
     fj.find("origin").set("rpy", fmt(mat2rpy(R @ np.array([[0, 0, 1], [0, 1, 0], [-1, 0, 0]], float))))
 
-    for name, rgba in (("paraflex_pla", fmt(PLA_RGBA)), ("paraflex_tpu", fmt(TPU_RGBA))):
+    for name, rgba in (("paraflex_pla", fmt(PLA_RGBA)), ("paraflex_tpu", fmt(TPU_RGBA)),
+                       ("paraflex_dark", fmt((0.1, 0.1, 0.1, 1)))):
         mat = ET.SubElement(robot, "material", name=name)
         ET.SubElement(mat, "color", rgba=rgba)
 
@@ -733,6 +765,11 @@ def main() -> None:
           f"{math.degrees(math.asin(-fwd[2])):.1f} deg below the finger axis, fovy "
           f"{cam['fovy_deg']:.1f} deg, {cam['resolution'][0]}x{cam['resolution'][1]}; "
           f"from {cam['source']}")
+    off, ang = servo_alignment()
+    horn, _ = servo_shaft()
+    print(f"servo: shaft {off:.2f} mm / {ang:.2f} deg from the pinion axis, horn face "
+          f"at x = {horn[0]:.2f} mm" + ("  WARNING: check the servo in the .blend"
+                                         if off > 0.5 or ang > 1.0 else ""))
     q_lo, q_hi = jaw_limits()
     print(f"gripper: servo {servo_range():.3f} rad ({PARAMS['gripper_range_ticks']} ticks), "
           f"jaw {q_lo*1e3:.2f}..{q_hi*1e3:.2f} mm, effective pinion radius "
