@@ -38,7 +38,7 @@ fitted with soft Fin Ray fingers that conform to the object.
 | [XLeRobot soft fins](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware) | Angular (one moving jaw) | **Compliant** (TPU Fin Ray) | — | — |
 | [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper) | **Parallel** | Rigid | 54 mm | ≥ 4 kg |
 | [Robonine parallel gripper](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) | **Parallel** | Rigid | 84 mm | 120 N |
-| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 45 mm| [TBD](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) <!-- FILL: measured grip force --> |
+| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 50 mm| [~800g](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) <!-- FILL: measured grip force --> |
 
 <sub>The upstream values come from each project's README. Blank cells mean the project does not publish the value.</sub>
 
@@ -289,11 +289,10 @@ how to build, check and tune them, and how to make this clip.
 
 - [x] Combine the pgripper parallel mechanism with the XLeRobot soft fins (first CAD)
 - [x] Add the soft-fin STL and a matching fin holder
-- [ ] First print and fit check on an SO-101
+- [x] First print and fit check on an SO-101
 - [ ] Measure the specifications (stroke, force, payload, mass)
 - [ ] Assembly guide with photos
-- [ ] Run the grasp benchmark against the stock and rigid parallel grippers
-- [ ] STEP exports for remixing in other CAD tools
+- [ ] Rebuilt files as STEP files for remixing in other CAD tools
 - [x] Wrist camera mount (SO-101 32 × 32 mm UVC mount)
 - [x] URDF / MJCF model for simulation ([first draft](simulation/))
 - [ ] Publish a LeRobot dataset and policy recorded with ParaFlex
