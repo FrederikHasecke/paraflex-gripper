@@ -1,0 +1,48 @@
+name: Build report
+description: You printed and assembled ParaFlex. Tell us how it went.
+title: "[Build] "
+labels: ["build report"]
+body:
+  - type: input
+    id: arm
+    attributes:
+      label: Arm
+      description: Which arm is the gripper mounted on?
+      placeholder: SO-101 follower, SO-100, XLeRobot, LeKiwi, ...
+    validations:
+      required: true
+  - type: input
+    id: commit
+    attributes:
+      label: ParaFlex version
+      description: Commit hash or release you printed from.
+    validations:
+      required: true
+  - type: textarea
+    id: printing
+    attributes:
+      label: Printing
+      description: Printer, materials (body and fins) and slicer settings.
+      placeholder: |
+        Printer: 
+        Body: PLA, 0.2 mm, 4 walls, 20 % infill
+        Fins: TPU 95A, ...
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Result
+      description: What worked, what did not fit, what you had to change.
+    validations:
+      required: true
+  - type: textarea
+    id: measurements
+    attributes:
+      label: Measurements (optional)
+      description: Stroke, grip force, payload, mass. Say how you measured them.
+  - type: textarea
+    id: media
+    attributes:
+      label: Photos or videos
+      description: Drag images or a short clip here.

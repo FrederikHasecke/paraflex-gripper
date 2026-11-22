@@ -10,6 +10,9 @@
 *.autosave
 *~
 
+# WIP and temporary files
+scratchbook/
+
 # Editor and OS files
 .idea/
 .vscode/
@@ -30,3 +33,12 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Simulation outputs: exports, point caches, renders, caches
+/simulation/export*/
+/simulation/render*/
+*.pc2
+__pycache__/
+
+# Python virtualenv
+.venv/
