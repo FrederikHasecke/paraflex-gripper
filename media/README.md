@@ -1,17 +1,79 @@
-# Project media
+# Media shot list
 
-Add photos, CAD renders, assembly illustrations, and animations to `images/`.
-Add short demonstration and assembly videos to `videos/`.
+Every image referenced by the root README already exists as a grey
+**placeholder** with the same filename. To fill one in, overwrite the file
+and keep the name and extension. No README edits are needed.
 
-Suggested first additions:
+To list the placeholders that still need replacing:
 
-- `images/paraflex-gripper.jpg`: main project photo.
-- `images/gripping-demo.gif`: short gripping animation.
-- `videos/gripping-demo.mp4`: full demo clip.
+```bash
+grep -l paraflex-placeholder media/images/*
+```
 
-These are planned filenames; no media assets have been added yet. Once present,
-uncomment the corresponding links in the root README. Use relative links so
-the documentation works in a clone and on GitHub.
+To list the text values still to fill in the README:
 
-Keep files reasonably sized and link to hosted versions of longer videos.
-For third-party media, retain its attribution and license alongside the file.
+```bash
+grep -n FILL README.md
+```
+
+## General guidelines
+
+- **Background:** plain and uncluttered (a white or grey desk, or a matte mat). Keep the same setup across the use-case clips so they look like one series.
+- **Lighting:** diffuse and bright, without hard shadows over the fins.
+- **Framing:** for the use-case clips, keep the gripper and object filling the frame. For the hero shot, show the whole arm.
+- **GIFs:** 6–10 s, 12–15 fps, ≤ 720 px wide, **≤ 8 MB** each (GitHub stops rendering large GIFs inline). Make them with [`tools/make-gif.sh`](../tools/make-gif.sh) from an MP4 clip.
+- **Photos:** JPEG, ~1600 px on the long edge, ≤ 1 MB.
+- **Renders and diagrams:** PNG, transparent or white background, ≤ 1 MB.
+- **Source videos:** keep raw clips out of Git (they are large). Put full videos on YouTube, or upload them through the GitHub web editor (see the comment in the README's Demo section). Keep only short, trimmed clips in `videos/` if you want them versioned.
+- **Third-party media:** keep its attribution and license beside the file.
+
+## Files to supply
+
+### Headline
+
+| File | Content | Format |
+|---|---|---|
+| `images/hero-demo.gif` | **The most important asset.** An SO-101 with ParaFlex picking a soft or fragile object (strawberry, egg) and placing it, with the fins visibly conforming. Seamless loop. | GIF, 720 px, 6–8 s |
+| `images/demo-reel.gif` | A 10–15 s montage of 4–6 different objects; it links to the full YouTube video. | GIF, 720 px |
+| `images/social-preview.png` | Not used in the README. Upload it under **GitHub → Settings → Social preview**. Hero photo plus project name. | PNG, **1280 × 640** |
+
+### Use cases (README grid, shown at 260 px)
+
+Shoot them all from the same angle, background and distance. A square or 4:3 crop works best in the grid.
+
+| File | Content | Suggested objects |
+|---|---|---|
+| `images/usecase-fragile.gif` | Pick and place without damage | Egg, strawberry, tomato, chips |
+| `images/usecase-irregular.gif` | Fins conforming to odd shapes | Apple, banana, toy figure, pine cone |
+| `images/usecase-cylindrical.gif` | Centred grasp on round objects | Mug, can, bottle, marker |
+| `images/usecase-flat.gif` | Picking a thin, flat object off the table; parallel jaws help here | Credit card, phone, book |
+| `images/usecase-deformable.gif` | Soft and deformable items | T-shirt corner, plastic bag, sponge |
+| `images/usecase-policy.gif` | Autonomous rollout of a trained policy; add "policy" or "4× speed" to the caption | Whatever the policy was trained on |
+
+Optional extras for later rows: a bimanual handover (XLeRobot or two arms), pouring, or opening a drawer.
+
+### Mechanism and design
+
+| File | Content | Format |
+|---|---|---|
+| `images/mechanism.gif` | Jaws opening and closing on an object, side-on, showing the parallel travel and the fin wrap. A real clip or a CAD animation. | GIF, 360–720 px |
+| `images/fin-closeup.jpg` | Macro of one fin bending around an object (a ball or an egg) | JPEG |
+| `images/render-dimensions.png` | Front and side views with the main dimensions: stroke, finger length, envelope | PNG |
+| `images/render-exploded.png` | Exploded view with labelled parts: body, gear, jaws, finger carriers, fins, servo, screws | PNG |
+| `images/render-section.png` | Section or cut-away of the drive train and fin ribs | PNG |
+
+### Build
+
+| File | Content | Format |
+|---|---|---|
+| `images/bom-flatlay.jpg` | Every printed part, the servo and the fasteners, laid out and labelled | JPEG |
+| `images/print-orientation.png` | Slicer screenshot of the plate(s) with the parts in print orientation | PNG |
+| `images/assembly-01.jpg` … `assembly-05.jpg` | One photo per assembly step. Add more by copying a row in the README table. | JPEG, 4:3 |
+| `images/mount-so101.jpg` | The gripper mounted on the SO-101 wrist, showing the screws | JPEG |
+
+### Videos (hosted, linked from the README)
+
+| What | Where it goes in the README |
+|---|---|
+| Full demo, 1–2 min, with object captions | `FILL_VIDEO_ID` in the Demo section |
+| Assembly video (optional) | "Assembly video" line in the Assembly section |
