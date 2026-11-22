@@ -10,10 +10,12 @@ still need to be measured on a real gripper.
 | `scene_so101_paraflex.xml` | The arm above with floor and lights. Open this one in the viewer |
 | `paraflex_gripper_test.xml` | ParaFlex on its own, on a vertical lift, with a 50 g box to pick up |
 | `scene_raspberry.xml` | The arm with two plates and a soft raspberry; written by `make_video.py` |
+| `tools/export_animation.py` | Exports the raspberry run as per-frame poses and fin vertex caches for Blender, see [Rendering in Blender](#rendering-in-blender) |
 | `so101_paraflex.urdf` | URDF of the same robot, for Isaac, PyBullet, ROS or ManiSkill |
 | `assets/paraflex/` | ParaFlex meshes in the assembly frame (mm), exported from the `.blend`; each has a `<file>.changes.md` notice |
 | `assets/paraflex/soft_fin_root.stl` | The rigid root of the fin (the part in the holder), cut by hand from `soft_fin.stl`; visual only, committed, not generated |
 | `assets/paraflex/camera_mount_pose.json` | Where the camera mount sits on the body, fitted by the exporter |
+| `assets/paraflex/servo_pose.json` | Where the gripper servo sits in the body, fitted by the exporter (see [Servo](#how-the-model-works)) |
 | `assets/paraflex/camera.json` | Optional: your wrist-camera lens pose and field of view (see [Wrist camera](#wrist-camera)) |
 | `assets/paraflex/camera_default.json` | The camera pose currently in use, written by the build; a template for `camera.json` |
 | `assets/so101/` | SO-101 meshes and the camera module, copied unchanged from upstream (Apache-2.0, `LICENSE`; sources in [`SOURCE.md`](assets/so101/SOURCE.md)) |
@@ -46,6 +48,14 @@ python -m mujoco.viewer --mjcf=simulation/scene_so101_paraflex.xml
   pose, it is upright like in the STLs: fingers forward, jaws left and right,
   camera mount on top. The build script derives the rotation from the
   upstream model; `check_models.py` prints the resulting directions.
+- **Servo.** The gripper servo is the upstream STS3215 mesh
+  (`assets/so101/sts3215_03a_v1.stl`), visible and colliding, with its 55 g
+  spread over its convex hull. Its pose comes from the Blender object
+  `sts3215_03a_v1`: import that STL at scale 1000, then only move and rotate
+  it. `export_meshes.py` fits it against the raw STL and writes
+  `servo_pose.json`. `build_models.py` and `check_models.py` check that the
+  output shaft lies on the pinion axis (now 0.10 mm off, horn face at
+  x = 17.06 mm) and that the servo touches neither jaw anywhere in the travel.
 - **Jaws.** There are two slide joints, `paraflex_left_jaw` and
   `paraflex_right_jaw`. Each joint value is that jaw's opening in metres:
   0 means the fin tips touch (with the fins relaxed) and 0.025 means fully
@@ -180,6 +190,40 @@ MUJOCO_GL=egl python simulation/tools/make_video.py
 tools/make-gif.sh media/videos/sim-raspberry.webm media/images/sim-raspberry.gif 480 12
 ```
 
+## Rendering in Blender
+
+`export_animation.py` replays the same pick and place as the clip and writes
+MuJoCo's motion and deformation, so Blender can render it with your own
+shaders, lights and meshes. No GPU or renderer is needed.
+
+```bash
+python simulation/tools/export_animation.py --out simulation/export/raspberry --fps 60
+blender -b BLEND/paraflex-gripper.blend --python simulation/tools/import_mujoco_animation.py -- \
+    simulation/export/raspberry --save /path/to/render.blend
+```
+
+The export takes about 2 s and 17 MB for 12 s at 60 fps. It is ignored by git.
+The importer builds a `MuJoCo` collection (re-running it rebuilds only that
+collection) with:
+
+- **Rigid parts** (arm, ParaFlex body, pinion, carriers, camera, plates, raspberry
+  core and drupelets): one Empty `mj_<geom>` per geom with a keyframe per frame,
+  and the mesh as its child. The Empty holds the pose of the *original STL
+  frame* (MuJoCo recentres meshes internally; the export undoes that), so the
+  STLs, or your own mesh of the same part, attach without an offset. Empties are
+  in metres. A mesh modelled in mm needs scale 0.001.
+- **Soft fins:** the deformed skin vertices as `.pc2` point caches, replayed by a
+  Mesh Cache modifier. The fins bend exactly as in the simulation. Shade them
+  freely; don't move or parent them.
+- **Raspberry:** the drupelet spheres move with the squish. To use a detailed
+  berry, parent it to `mj_raspberry_core` and hide the spheres, or sculpt it to
+  follow the drupelets with a Surface Deform or armature.
+- **Wrist camera:** `mj_wrist_cam`, with MuJoCo's field of view.
+
+Materials are placeholders; replace them. Checked against MuJoCo at five frames:
+mesh and fin vertices agree to under 0.001 mm and the camera matrix to 1e-7.
+The simulation steps at 1 kHz, so use 60 fps or more for motion blur.
+
 ## Wrist camera
 
 The camera pose is resolved in this order:
@@ -263,7 +307,8 @@ the result in the viewer.
   with 2 mm elements, which is too coarse for the 1 mm walls, one fin had
   4,100 degrees of freedom. It ran at 0.2× real time and went unstable at a
   2 ms and a 0.2 ms timestep.
-- The servo is only a 55 g box for mass. There is no servo visual mesh.
+- The servo's gear train is not modelled; its armature, damping and friction
+  are reflected onto the jaw (see *Actuator*).
 - Collision uses convex hulls of the full parts for the body and carrier,
   which are concave, so they are approximated coarsely. The fins use one
   hull per segment.

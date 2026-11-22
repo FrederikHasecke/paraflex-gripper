@@ -33,3 +33,6 @@ __pycache__/
 .env
 .env.*
 !.env.example
+
+# Blender animation exports (simulation/tools/export_animation.py)
+/simulation/export/
