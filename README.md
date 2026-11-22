@@ -285,44 +285,6 @@ how to build, check and tune them, and how to make this clip.
 
 ---
 
-## How it works
-
-<div align="center">
-<img src="media/images/render-section.png" alt="Section view of the ParaFlex drive train and fins" width="600">
-</div>
-
-- **Drive:** a single STS3215 drives both jaws symmetrically through the
-  gear train of the Norma Core pgripper, so they stay parallel and centred.
-  <!-- FILL: describe your changes to the pgripper mechanism (travel, guides, body) -->
-- **Fingers:** each jaw carries a Fin Ray finger, adapted from the XLeRobot
-  SO-101 soft fin. The fin is a triangle of two flexible outer beams joined by
-  cross-ribs. A point load bends the structure toward the object, so the
-  finger closes around it.
-  <!-- FILL: describe your changes to the fins (length, rib count/angle, mounting) -->
-- **Interface:** the fins mount on the jaws with TBD, so they can be swapped
-  without disassembling the gripper. <!-- FILL: e.g. dovetail, screws, snap-fit -->
-
----
-
-## Repository structure
-
-```
-├── STL/          Print-ready meshes
-├── BLEND/        Blender source scene
-├── docs/         Design notes and upstream attribution
-├── media/
-│   ├── images/   Photos, renders and GIFs used in this README
-│   └── videos/   Source video clips (see media/README.md)
-├── tools/        Helper scripts (video → GIF)
-├── CITATION.cff  Citation metadata
-├── LICENSE       Apache-2.0
-└── NOTICE        Upstream credits
-```
-
-<!-- FILL: add STEP/ once neutral CAD exports exist -->
-
----
-
 ## Roadmap
 
 - [x] Combine the pgripper parallel mechanism with the XLeRobot soft fins (first CAD)
@@ -335,12 +297,6 @@ how to build, check and tune them, and how to make this clip.
 - [x] Wrist camera mount (SO-101 32 × 32 mm UVC mount)
 - [x] URDF / MJCF model for simulation ([first draft](simulation/))
 - [ ] Publish a LeRobot dataset and policy recorded with ParaFlex
-- [ ] Slicer projects (.3mf) with saved settings
-
-## Known issues
-
-<!-- FILL: add problems found during building and testing, e.g. tolerances or screw access -->
-- No physical build has been verified yet; treat the files as experimental.
 
 ---
 
@@ -352,7 +308,7 @@ If you use ParaFlex in research, please cite it (GitHub also offers
 ```bibtex
 @misc{paraflex_gripper,
   title        = {ParaFlex Gripper: A Parallel, Compliant Gripper for the SO-101 Arm},
-  author       = {Hasecke, Frederik and contributors},
+  author       = {Hasecke, Frederik},
   year         = {2026},
   howpublished = {\url{https://github.com/FrederikHasecke/paraflex-gripper}},
   note         = {Open-source hardware}
@@ -368,7 +324,6 @@ ParaFlex stands on the shoulders of:
 - **[SO-100 / SO-101](https://github.com/TheRobotStudio/SO-ARM100)**, by The Robot Studio and Hugging Face: the target arm.
 - **[Norma Core Parallel Jaw Gripper](https://github.com/norma-core/norma-core/tree/0d17bb300d712eeb5437d41ddb95ce380b5384e6/hardware/pgripper)**: the parallel-jaw mechanism.
 - **[XLeRobot](https://github.com/Vector-Wangel/XLeRobot/tree/b017b5e6354bd9f61f4247a920c72622ca0aade0/hardware)**, by Vector-Wangel and contributors: the soft Fin Ray fingers.
-- **[Robonine SO-ARM100/101/102 Parallel Gripper](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper)** and **[SO-ARM102](https://github.com/roboninecom/SO-ARM102)**: reference parallel grippers for this platform.
 - **[LeRobot](https://github.com/huggingface/lerobot)**: the software stack.
 
 [docs/ATTRIBUTION.md](docs/ATTRIBUTION.md) lists the source files, exact
