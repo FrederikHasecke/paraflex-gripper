@@ -39,18 +39,18 @@
     <material name="paraflex_pla" rgba="0.93 0.93 0.91 1"/>
     <material name="paraflex_tpu" rgba="1 0.42 0.05 1"/>
     <material name="paraflex_dark" rgba="0.1 0.1 0.1 1"/>
-    <mesh name="waveshare_mounting_plate_so101_v2" file="so101/waveshare_mounting_plate_so101_v2.stl"/>
-    <mesh name="sts3215_03a_v1" file="so101/sts3215_03a_v1.stl"/>
-    <mesh name="motor_holder_so101_base_v1" file="so101/motor_holder_so101_base_v1.stl"/>
-    <mesh name="base_motor_holder_so101_v1" file="so101/base_motor_holder_so101_v1.stl"/>
-    <mesh name="upper_arm_so101_v1" file="so101/upper_arm_so101_v1.stl"/>
-    <mesh name="wrist_roll_pitch_so101_v2" file="so101/wrist_roll_pitch_so101_v2.stl"/>
-    <mesh name="under_arm_so101_v1" file="so101/under_arm_so101_v1.stl"/>
-    <mesh name="rotation_pitch_so101_v1" file="so101/rotation_pitch_so101_v1.stl"/>
-    <mesh name="motor_holder_so101_wrist_v1" file="so101/motor_holder_so101_wrist_v1.stl"/>
-    <mesh name="sts3215_03a_no_horn_v1" file="so101/sts3215_03a_no_horn_v1.stl"/>
-    <mesh name="base_so101_v2" file="so101/base_so101_v2.stl"/>
-    <mesh name="paraflex_soft_fin_root" file="paraflex/soft_fin_root.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="waveshare_mounting_plate_so101_v2" content_type="model/stl" file="so101/waveshare_mounting_plate_so101_v2.stl"/>
+    <mesh name="sts3215_03a_v1" content_type="model/stl" file="so101/sts3215_03a_v1.stl"/>
+    <mesh name="motor_holder_so101_base_v1" content_type="model/stl" file="so101/motor_holder_so101_base_v1.stl"/>
+    <mesh name="base_motor_holder_so101_v1" content_type="model/stl" file="so101/base_motor_holder_so101_v1.stl"/>
+    <mesh name="upper_arm_so101_v1" content_type="model/stl" file="so101/upper_arm_so101_v1.stl"/>
+    <mesh name="wrist_roll_pitch_so101_v2" content_type="model/stl" file="so101/wrist_roll_pitch_so101_v2.stl"/>
+    <mesh name="under_arm_so101_v1" content_type="model/stl" file="so101/under_arm_so101_v1.stl"/>
+    <mesh name="rotation_pitch_so101_v1" content_type="model/stl" file="so101/rotation_pitch_so101_v1.stl"/>
+    <mesh name="motor_holder_so101_wrist_v1" content_type="model/stl" file="so101/motor_holder_so101_wrist_v1.stl"/>
+    <mesh name="sts3215_03a_no_horn_v1" content_type="model/stl" file="so101/sts3215_03a_no_horn_v1.stl"/>
+    <mesh name="base_so101_v2" content_type="model/stl" file="so101/base_so101_v2.stl"/>
+    <mesh name="paraflex_soft_fin_root" content_type="model/stl" file="paraflex/soft_fin_root.stl" scale="0.001 0.001 0.001"/>
     <mesh name="paraflex_fin_front0" vertex="0 -0.000502212 -0.0117433 0 -0.000502212 0.0114366 0.00417336 -0.00121687 -0.0112854 0.00417336 -0.00121687 0.011 0.000167101 0.000473593 -0.0117249 0.000167101 0.000473593 0.0114191 0.00434046 -0.000241069 -0.0112671 0.00434046 -0.000241069 0.0109825"/>
     <mesh name="paraflex_fin_front1" vertex="0 -0.000502212 -0.0112854 0 -0.000502212 0.011 0.00448306 -0.00126991 -0.0107936 0.00448306 -0.00126991 0.010531 0.000167101 0.000473593 -0.0112671 0.000167101 0.000473593 0.0109825 0.00465016 -0.000294102 -0.0107753 0.00465016 -0.000294102 0.0105136"/>
     <mesh name="paraflex_fin_front2" vertex="0 -0.00050221 -0.0107936 0 -0.00050221 0.010531 0.00506005 -0.00136871 -0.0102385 0.00506005 -0.00136871 0.0100017 0.000167101 0.000473595 -0.0107753 0.000167101 0.000473595 0.0105136 0.00522715 -0.000392907 -0.0102201 0.00522715 -0.000392907 0.00998423"/>
@@ -67,11 +67,12 @@
     <mesh name="paraflex_fin_back5" vertex="0 0.00136881 -0.00756112 0 0.00136881 0.00744882 0.00130009 0.000487595 -0.00741849 0.00130009 0.000487595 0.00731282 0.00370845 -0.00122505 -0.00715427 0.00370845 -0.00122505 0.00706089 0.00607874 -0.002999 -0.00689423 0.00607874 -0.002999 0.00681294 0.00730164 -0.00395773 -0.00676007 0.00730164 -0.00395773 0.00668502 -0.00166669 -0.00109013 -0.00774396 -0.00166669 -0.00109013 0.00762317 -0.000402513 -0.00194662 -0.00760527 -0.000402513 -0.00194662 0.00749093 0.00195756 -0.00362477 -0.00734636 0.00195756 -0.00362477 0.00724405 0.00428053 -0.00536346 -0.00709151 0.00428053 -0.00536346 0.00700105 0.00546886 -0.0062955 -0.00696114 0.00546886 -0.0062955 0.00687674"/>
     <mesh name="paraflex_fin_back6" vertex="0 0.00110522 -0.00676007 0 0.00110522 0.00668502 0.00110915 0.00023566 -0.00663839 0.00110915 0.00023566 0.00656899 0.00340269 -0.00165406 -0.00638677 0.00340269 -0.00165406 0.00632907 0.00384277 -0.00203349 -0.00633849 0.00384277 -0.00203349 0.00628303 -0.00183278 -0.00123256 -0.00696114 -0.00183278 -0.00123256 0.00687674 -0.000761853 -0.00207163 -0.00684365 -0.000761853 -0.00207163 0.00676471 0.00150536 -0.00393975 -0.00659492 0.00150536 -0.00393975 0.00652754 0.00190302 -0.00428329 -0.0065513 0.00190302 -0.00428329 0.00648595"/>
     <mesh name="paraflex_fin_root" vertex="0.0347089 0.0348155 0.0224411 0.0347089 0.0348155 0.0475874 0.034748 0.0345343 0.0224454 0.034748 0.0345343 0.0475833 0.0348598 0.0342801 0.0224576 0.0348598 0.0342801 0.0475716 0.0350307 0.0340741 0.0224764 0.0350307 0.0340741 0.0475537 0.0352455 0.0339279 0.0225 0.0352455 0.0339279 0.0475313 0.0354916 0.0338483 0.022527 0.0354916 0.0338483 0.0475055 0.0464313 0.0535887 0.0237271 0.0464313 0.0535887 0.0463612 0.0436895 0.0543358 0.0234263 0.0436895 0.0543358 0.046648 0.041984 0.0547569 0.0232392 0.041984 0.0547569 0.0468264 0.041473 0.0548102 0.0231832 0.041473 0.0548102 0.0468798 0.0409567 0.0547903 0.0231265 0.0409567 0.0547903 0.0469338 0.0405169 0.0547153 0.0230783 0.0405169 0.0547153 0.0469798 0.0400177 0.05456 0.0230235 0.0400177 0.05456 0.0470321 0.039538 0.054333 0.0229709 0.039538 0.054333 0.0470822 0.0390719 0.0540247 0.0229197 0.0390719 0.0540247 0.047131 0.0386722 0.0536714 0.0228759 0.0386722 0.0536714 0.0471728 0.0383086 0.0532485 0.022836 0.0383086 0.0532485 0.0472108 0.0380024 0.0527731 0.0228024 0.0380024 0.0527731 0.0472429 0.037762 0.0522555 0.022776 0.037762 0.0522555 0.047268 0.0375938 0.0517077 0.0227576 0.0375938 0.0517077 0.0472856 0.03471 0.0348633 0.0224412 0.03471 0.0348633 0.0475873 0.043801 0.0324253 0.0234386 0.043801 0.0324253 0.0466363 0.0489046 0.0528548 0.0239985 0.0489046 0.0528548 0.0461024"/>
-    <mesh name="paraflex_body" file="paraflex/body.stl" scale="0.001 0.001 0.001"/>
-    <mesh name="paraflex_pinion" file="paraflex/pinion.stl" scale="0.001 0.001 0.001"/>
-    <mesh name="paraflex_finger_carrier" file="paraflex/finger_carrier.stl" scale="0.001 0.001 0.001"/>
-    <mesh name="paraflex_camera_mount" file="paraflex/camera_mount.stl" scale="0.001 0.001 0.001"/>
-    <mesh name="paraflex_camera_module" file="so101/wrist_camera_so101_v1.stl"/>
+    <mesh name="paraflex_body" content_type="model/stl" file="paraflex/body.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="paraflex_pinion" content_type="model/stl" file="paraflex/pinion.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="paraflex_finger_carrier" content_type="model/stl" file="paraflex/finger_carrier.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="paraflex_camera_mount" content_type="model/stl" file="paraflex/camera_mount.stl" scale="0.001 0.001 0.001"/>
+    <mesh name="paraflex_camera_module" content_type="model/stl" file="so101/wrist_camera_so101_v1.stl"/>
+    <mesh name="paraflex_servo" content_type="model/stl" file="so101/sts3215_03a_v1.stl"/>
   </asset>
 
   <worldbody>
@@ -115,25 +116,26 @@
               <geom class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" material="wrist_roll_pitch_so101_v2_material" mesh="wrist_roll_pitch_so101_v2"/>
               <geom class="collision" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" type="mesh" material="wrist_roll_pitch_so101_v2_material" mesh="wrist_roll_pitch_so101_v2"/>
               <body name="gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
-                <inertial pos="0.0141295 0.000740262 -0.0253354" quat="0.0343927 0.622091 0.0581521 0.780024" mass="0.142" diaginertia="0.000150141 0.000148528 5.0271e-05"/>
+                <inertial pos="0.0096906 0.000517627 -0.0266705" quat="-0.00302419 0.634774 0.0288513 0.772153" mass="0.142" diaginertia="0.000175609 0.000170383 4.61672e-05"/>
                 <joint name="wrist_roll" class="sts3215" range="-2.74385 2.84121"/>
                 <geom pos="-0.0351488 -0.00172269 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_pla" mesh="paraflex_body"/>
                 <geom name="paraflex_body_collision" pos="-0.0351488 -0.00172269 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="mesh" group="3" mass="0" material="paraflex_pla" mesh="paraflex_body"/>
                 <geom pos="-0.0351488 -0.00172269 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_pla" mesh="paraflex_pinion"/>
                 <geom name="paraflex_pinion_collision" pos="-0.0351488 -0.00172269 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="mesh" group="3" mass="0" material="paraflex_pla" mesh="paraflex_pinion"/>
-                <geom name="paraflex_servo_mass" size="0.0225 0.012 0.0175" pos="0 0 -0.023775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="box" contype="0" conaffinity="0" group="4" rgba="0.1 0.1 0.1 0.5" mass="0"/>
+                <geom pos="-0.0125799 -0.000623179 -0.0271319" quat="0 0.999704 0.0243374 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_dark" mesh="paraflex_servo"/>
+                <geom name="paraflex_servo_collision" pos="-0.0125799 -0.000623179 -0.0271319" quat="0 0.999704 0.0243374 0" type="mesh" group="3" mass="0" material="paraflex_dark" mesh="paraflex_servo"/>
                 <geom pos="-0.0351488 -0.00172269 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_pla" mesh="paraflex_camera_mount"/>
                 <geom name="paraflex_camera_mount_collision" pos="-0.0351488 -0.00172269 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="mesh" group="3" mass="0" material="paraflex_pla" mesh="paraflex_camera_mount"/>
-                <geom pos="0.072838 0.00355233 -0.0081016" quat="0.156891 0.706905 -0.673305 -0.149436" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_dark" mesh="paraflex_camera_module"/>
-                <geom name="paraflex_camera_module_collision" pos="0.072838 0.00355233 -0.0081016" quat="0.156891 0.706905 -0.673305 -0.149436" type="mesh" group="3" mass="0" material="paraflex_dark" mesh="paraflex_camera_module"/>
+                <geom pos="0.0729147 0.00354635 -0.0080584" quat="0.156891 0.706905 -0.673305 -0.149436" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_dark" mesh="paraflex_camera_module"/>
+                <geom name="paraflex_camera_module_collision" pos="0.0729147 0.00354635 -0.0080584" quat="0.156891 0.706905 -0.673305 -0.149436" type="mesh" group="3" mass="0" material="paraflex_dark" mesh="paraflex_camera_module"/>
                 <site name="gripperframe" pos="0 0 -0.118775" quat="0 -0.0243374 0.999704 0" group="3"/>
-                <camera name="wrist_cam" quat="0.706905 -0.156891 0.149436 -0.673305" resolution="640 480" pos="0.0617251 0.00301103 -0.0319323" fovy="70"/>
+                <camera name="wrist_cam" quat="0.706905 -0.156891 0.149436 -0.673305" resolution="640 480" pos="0.0618018 0.00300505 -0.0318891" fovy="70"/>
                 <body name="paraflex_left_jaw" pos="-0.0340335 -0.0246155 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091">
                   <joint name="paraflex_left_jaw" class="paraflex" type="slide" range="-0.0017 0.025" armature="208.227" damping="228.59" frictionloss="4.48428" axis="0 1 0" limited="true"/>
                   <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_pla" mesh="paraflex_finger_carrier"/>
                   <geom name="paraflex_left_carrier_collision" quat="1 0 0 0" type="mesh" contype="16" conaffinity="3" group="3" mass="0.012" material="paraflex_pla" mesh="paraflex_finger_carrier"/>
                   <geom name="paraflex_left_fin_root" quat="1 0 0 0" type="mesh" contype="4" conaffinity="11" condim="4" group="3" friction="1 0.02 0.001" solmix="100" solref="0.005" solimp="0.95 0.99" mass="0.00550438" material="paraflex_tpu" mesh="paraflex_fin_root"/>
-                  <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_tpu" mesh="paraflex_soft_fin_root"/>
+                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_tpu" mesh="paraflex_soft_fin_root"/>
                   <body name="paraflex_left_fin_front0" pos="0.0438846 0.0329132 0.035191">
                     <joint name="paraflex_left_fin_front_stretch" class="paraflex" type="slide" solreflimit="0.004" solimplimit="0.99 0.999" stiffness="5591.68" range="-0.004 0.004" armature="0.248519" damping="22.3667" axis="0.985653 -0.168787 0" limited="true"/>
                     <joint name="paraflex_left_fin_front0" class="paraflex" solreflimit="0.004" solimplimit="0.99 0.999" stiffness="0.00885348" range="-0.6 0.6" armature="3.93488e-07" damping="3.54139e-05" limited="true"/>
@@ -250,7 +252,7 @@
                   <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_pla" mesh="paraflex_finger_carrier"/>
                   <geom name="paraflex_right_carrier_collision" quat="1 0 0 0" type="mesh" contype="16" conaffinity="3" group="3" mass="0.012" material="paraflex_pla" mesh="paraflex_finger_carrier"/>
                   <geom name="paraflex_right_fin_root" quat="1 0 0 0" type="mesh" contype="8" conaffinity="7" condim="4" group="3" friction="1 0.02 0.001" solmix="100" solref="0.005" solimp="0.95 0.99" mass="0.00550438" material="paraflex_tpu" mesh="paraflex_fin_root"/>
-                  <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_tpu" mesh="paraflex_soft_fin_root"/>
+                  <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_tpu" mesh="paraflex_soft_fin_root"/>
                   <body name="paraflex_right_fin_front0" pos="0.0438846 0.0329132 0.035191">
                     <joint name="paraflex_right_fin_front_stretch" class="paraflex" type="slide" solreflimit="0.004" solimplimit="0.99 0.999" stiffness="5591.68" range="-0.004 0.004" armature="0.248519" damping="22.3667" axis="0.985653 -0.168787 0" limited="true"/>
                     <joint name="paraflex_right_fin_front0" class="paraflex" solreflimit="0.004" solimplimit="0.99 0.999" stiffness="0.00885348" range="-0.6 0.6" armature="3.93488e-07" damping="3.54139e-05" limited="true"/>
@@ -410,14 +412,14 @@
   </deformable>
 
   <equality>
-    <weld name="paraflex_left_fin_tip_weld" body1="paraflex_left_fin_back6" body2="paraflex_left_fin_tip" anchor="0.00384277 -0.00296105 0" relpose="-0.00112991 -0.00753896 0 1 0 0 0" solref="0.004" solimp="0.99 0.999"/>
+    <weld name="paraflex_left_fin_tip_weld" body1="paraflex_left_fin_back6" body2="paraflex_left_fin_tip" anchor="0.00384277 -0.00296105 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_left_fin_rib1_pin" body1="paraflex_left_fin_rib1a" body2="paraflex_left_fin_rib1b" anchor="0.00334267 0.00848376 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_left_fin_rib2_pin" body1="paraflex_left_fin_rib2a" body2="paraflex_left_fin_rib2b" anchor="0.00423369 0.00764232 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_left_fin_rib3_pin" body1="paraflex_left_fin_rib3a" body2="paraflex_left_fin_rib3b" anchor="0.00491066 0.00663029 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_left_fin_rib4_pin" body1="paraflex_left_fin_rib4a" body2="paraflex_left_fin_rib4b" anchor="0.00525924 0.00539942 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_left_fin_rib5_pin" body1="paraflex_left_fin_rib5a" body2="paraflex_left_fin_rib5b" anchor="0.00559304 0.00365965 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_left_fin_rib6_pin" body1="paraflex_left_fin_rib6a" body2="paraflex_left_fin_rib6b" anchor="0.00439079 0.00195923 0" solref="0.004" solimp="0.99 0.999"/>
-    <weld name="paraflex_right_fin_tip_weld" body1="paraflex_right_fin_back6" body2="paraflex_right_fin_tip" anchor="0.00384277 -0.00296105 0" relpose="-0.00112991 -0.00753896 0 1 0 0 0" solref="0.004" solimp="0.99 0.999"/>
+    <weld name="paraflex_right_fin_tip_weld" body1="paraflex_right_fin_back6" body2="paraflex_right_fin_tip" anchor="0.00384277 -0.00296105 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_right_fin_rib1_pin" body1="paraflex_right_fin_rib1a" body2="paraflex_right_fin_rib1b" anchor="0.00334267 0.00848376 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_right_fin_rib2_pin" body1="paraflex_right_fin_rib2a" body2="paraflex_right_fin_rib2b" anchor="0.00423369 0.00764232 0" solref="0.004" solimp="0.99 0.999"/>
     <connect name="paraflex_right_fin_rib3_pin" body1="paraflex_right_fin_rib3a" body2="paraflex_right_fin_rib3b" anchor="0.00491066 0.00663029 0" solref="0.004" solimp="0.99 0.999"/>

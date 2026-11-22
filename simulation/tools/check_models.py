@@ -7,6 +7,8 @@
    that both jaws stay symmetric.
 3. Gripper test rig: lowers onto a box, closes, lifts, and reports whether the
    box came along and the squeeze force, for a range of box masses.
+4. Servo: its shaft lies on the pinion axis, and it touches no moving part
+   anywhere in the jaw travel.
 """
 import argparse
 import sys
@@ -141,6 +143,29 @@ def check_grasp():
     return ok
 
 
+def check_servo():
+    """Servo shaft on the pinion axis; no contact with the jaws or fins."""
+    sys.path.insert(0, str(Path(__file__).parent))
+    import build_models  # noqa: PLC0415
+    off, ang = build_models.servo_alignment()
+    horn, _ = build_models.servo_shaft()
+    ok = off <= 0.5 and ang <= 1.0
+    print(f"servo: shaft {off:.2f} mm / {ang:.2f} deg from the pinion axis, horn face "
+          f"at x = {horn[0]:.2f} mm  {'ok' if ok else 'MISALIGNED'}")
+    m = mujoco.MjModel.from_xml_path(str(SIM / "scene_so101_paraflex.xml"))
+    d = mujoco.MjData(m)
+    servo, a = m.geom("paraflex_servo_collision").id, m.actuator("gripper")
+    for target in np.linspace(a.ctrlrange[1], a.ctrlrange[0], 5):
+        d.ctrl[a.id] = target
+        settle(m, d, 0.5)
+        hits = {m.body(m.geom_bodyid[c.geom1 + c.geom2 - servo]).name
+                for c in d.contact[:d.ncon] if servo in (c.geom1, c.geom2)}
+        if hits:
+            print(f"  servo touches {sorted(hits)} at ctrl={target:.2f} rad")
+            ok = False
+    return ok
+
+
 def check_urdf():
     m = mujoco.MjModel.from_xml_path(str(SIM / "so101_paraflex.urdf"))
     print(f"urdf: loads in MuJoCo (nbody={m.nbody}, njnt={m.njnt}); "
@@ -182,8 +207,11 @@ if __name__ == "__main__":
     args = ap.parse_args()
     check_arm()
     grasp_ok = check_grasp()
+    servo_ok = check_servo()
     check_urdf()
     if args.render:
         render(args.render)
     if not grasp_ok:
         sys.exit("FAILED: the 50 g grasp test dropped the box")
+    if not servo_ok:
+        sys.exit("FAILED: the servo is misplaced (see servo_pose.json / the .blend)")
