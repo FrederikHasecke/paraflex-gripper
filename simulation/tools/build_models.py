@@ -428,7 +428,7 @@ def fin_model(p=PARAMS):
 
 def add_paraflex_assets(spec: mujoco.MjSpec) -> None:
     lay, skin = fin_model()
-    fin_ray.add_fin_assets(spec, lay, skin[3])
+    fin_ray.add_fin_assets(spec, lay)
     for m in PARAFLEX_MESHES:
         if m == "soft_fin":   # MJCF: the fin is a skin on the Fin Ray linkage
             continue
