@@ -38,7 +38,7 @@ fitted with soft Fin Ray fingers that conform to the object.
 | [XLeRobot soft fins](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware) | Angular (one moving jaw) | **Compliant** (TPU Fin Ray) | — | — |
 | [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper) | **Parallel** | Rigid | 54 mm | ≥ 4 kg |
 | [Robonine parallel gripper](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) | **Parallel** | Rigid | 84 mm | 120 N |
-| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 45 mm| TBD <!-- FILL: measured grip force --> |
+| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 45 mm| [TBD](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) <!-- FILL: measured grip force --> |
 
 <sub>The upstream values come from each project's README. Blank cells mean the project does not publish the value.</sub>
 
@@ -146,7 +146,7 @@ Status is *confirmed* (measured or fixed by design) or *target* (not yet measure
 | Minimum graspable width | TBD mm |
 | Maximum graspable width | TBD mm |
 | Finger length / width | TBD / TBD mm |
-| Grip force at stall, 12 V | TBD N |
+| Grip force at stall, 12 V | [TBD](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) N |
 | Maximum payload (rigid cylinder, ⌀ TBD mm) | TBD g |
 | Open → close time, full stroke | TBD s |
 | Mass, without servo | TBD g |
@@ -161,7 +161,7 @@ Status is *confirmed* (measured or fixed by design) or *target* (not yet measure
 <summary><b>Test method</b> (for comparable numbers)</summary>
 
 <!-- FILL: describe how you measured each value so other people can reproduce it -->
-- **Grip force:** STS3215 at TBD V, torque limit TBD, measured with TBD (force gauge or load cell) between the fin centres.
+- **Grip force:** STS3215 at TBD V, torque limit TBD, measured with TBD (force gauge or load cell) between the fin centres. The first measurement used a kitchen scale and is not good enough; better numbers are welcome in [#2](https://github.com/FrederikHasecke/paraflex-gripper/issues/2).
 - **Payload:** object lifted and held for 10 s at TBD; the largest mass not to slip.
 - **Stroke:** calipers, fin tips, gripper fully open versus fully closed.
 - **Speed:** time from fully open to fully closed at the servo's default speed, averaged over 10 cycles.
