@@ -9,6 +9,7 @@
    box came along and the squeeze force, for a range of box masses.
 """
 import argparse
+import sys
 from pathlib import Path
 
 import mujoco
@@ -180,7 +181,9 @@ if __name__ == "__main__":
     ap.add_argument("--render", type=Path)
     args = ap.parse_args()
     check_arm()
-    check_grasp()
+    grasp_ok = check_grasp()
     check_urdf()
     if args.render:
         render(args.render)
+    if not grasp_ok:
+        sys.exit("FAILED: the 50 g grasp test dropped the box")

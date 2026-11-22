@@ -472,6 +472,23 @@ def build_arm_mjcf(so101_dir: Path) -> mujoco.MjSpec:
     add_paraflex_assets(spec)
     t, R = frames()["base"]
     add_paraflex(spec, grip, t, R)
+    # The arm's bodies use childclass "so101_new_calib". Its joint defaults
+    # (frictionloss 0.1, damping 1, armature 0.005) are applied to every joint
+    # add_paraflex() creates under it, and would also apply on reload of the
+    # XML. Reset values ParaFlex left at that class default to zero, and give
+    # the joints their own class, so the arm matches the standalone test rig.
+    arm_joint = spec.find_default("so101_new_calib").joint
+    paraflex_class = spec.add_default("paraflex", spec.default)
+    for j in spec.joints:
+        if not j.name.startswith("paraflex_"):
+            continue
+        if j.frictionloss == arm_joint.frictionloss:
+            j.frictionloss = 0.0
+        if j.damping[0] == arm_joint.damping[0]:
+            j.damping[0] = 0.0
+        if j.armature == arm_joint.armature:
+            j.armature = 0.0
+        j.classname = paraflex_class
     # gripper_link keeps an explicit <inertial>; replace the stock values with
     # those of the ParaFlex base geoms (body + pinion + servo box).
     mass, ipos, iquat, inertia = base_inertia(t, R)

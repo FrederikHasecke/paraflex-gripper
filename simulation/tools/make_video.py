@@ -22,10 +22,11 @@ import numpy as np
 SIM = Path(__file__).resolve().parents[1]
 ROOT = SIM.parent
 ARM = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
-OPEN = 2.30251                    # gripper ctrl, servo rad: 100 %
-# Gentle grasp: close to 30 %, not 0 %. The Fin Ray fins then squeeze the
-# raspberry with about 1.5 N; at 0 % it would be about 4.3 N, enough to crush one.
-CLOSED = 0.30 * OPEN
+# Gentle grasp: close to 30 % of the calibrated range, not 0 %. The Fin Ray
+# fins then squeeze the raspberry with about 1.5 N; at 0 % it would be about
+# 4.3 N, enough to crush one. The ctrl values are derived from the model's
+# gripper actuator range in plan(), so they follow a recalibration.
+GRASP_FRACTION = 0.30
 
 PICK = np.array([0.20, 0.10, 0.0])   # raspberry on the left plate
 PLACE = np.array([0.20, -0.10, 0.0])  # empty plate on the right
@@ -179,10 +180,12 @@ def plan(arm: Arm):
     place = at(PLACE + [0, 0, grasp_z + 0.003], seed)
     retreat = at(PLACE + [0, 0, grasp_z + 0.035], place)
     t = 0.0
-    for dt, q, g in ((0.0, home, OPEN), (1.6, above_pick, OPEN), (1.0, pick, OPEN),
-                     (1.2, pick, CLOSED), (1.4, lift, CLOSED), (1.6, above_place, CLOSED),
-                     (1.0, place, CLOSED), (1.0, place, OPEN), (1.0, retreat, OPEN),
-                     (1.4, home, OPEN), (0.6, home, OPEN)):
+    lo, hi = arm.m.actuator("gripper").ctrlrange
+    open_, closed = hi, lo + GRASP_FRACTION * (hi - lo)   # 100 % and the gentle grasp
+    for dt, q, g in ((0.0, home, open_), (1.6, above_pick, open_), (1.0, pick, open_),
+                     (1.2, pick, closed), (1.4, lift, closed), (1.6, above_place, closed),
+                     (1.0, place, closed), (1.0, place, open_), (1.0, retreat, open_),
+                     (1.4, home, open_), (0.6, home, open_)):
         t += dt
         keys.append((t, q, g))
     return keys
@@ -216,7 +219,7 @@ def main():
     grip = m.actuator("gripper").id
     d.qpos[arm.qadr] = keys[0][1]
     d.ctrl[act] = keys[0][1]
-    d.ctrl[grip] = OPEN
+    d.ctrl[grip] = keys[0][2]
     # Let the raspberry settle on its plate, re-centre it, settle again.
     fj = m.body("raspberry").jntadr[0]
     qa = m.jnt_qposadr[fj]
