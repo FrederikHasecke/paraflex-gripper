@@ -10,7 +10,7 @@ still need to be measured on a real gripper.
 | `scene_so101_paraflex.xml` | The arm above with floor and lights. Open this one in the viewer |
 | `paraflex_gripper_test.xml` | ParaFlex on its own, on a vertical lift, with a 50 g box to pick up |
 | `scene_raspberry.xml` | The arm with two plates and a soft raspberry; written by `make_video.py` |
-| `tools/export_animation.py` | Exports the raspberry run as per-frame poses and fin vertex caches for Blender, see [Rendering in Blender](#rendering-in-blender) |
+| `tools/export_animation.py` | Exports the raspberry run as per-frame poses and a fin rig (bone poses and skin weights) for Blender, see [Rendering in Blender](#rendering-in-blender) |
 | `so101_paraflex.urdf` | URDF of the same robot, for Isaac, PyBullet, ROS or ManiSkill |
 | `assets/paraflex/` | ParaFlex meshes in the assembly frame (mm), exported from the `.blend`; each has a `<file>.changes.md` notice |
 | `assets/paraflex/soft_fin_root.stl` | The rigid root of the fin (the part in the holder), cut by hand from `soft_fin.stl`; visual only, committed, not generated |
@@ -202,9 +202,10 @@ blender -b BLEND/paraflex-gripper.blend --python simulation/tools/import_mujoco_
     simulation/export/raspberry --save /path/to/render.blend
 ```
 
-The export takes about 2 s and 17 MB for 12 s at 60 fps. It is ignored by git.
-The importer builds a `MuJoCo` collection (re-running it rebuilds only that
-collection) with:
+The export takes about 2 s and 18 MB for 12 s at 60 fps. It is ignored by git.
+The saved `.blend` holds everything and does not read the export folder
+again. The importer builds a `MuJoCo` collection (re-running it rebuilds only
+that collection) with:
 
 - **Rigid parts** (arm, ParaFlex body, pinion, carriers, camera, plates, raspberry
   core and drupelets): one Empty `mj_<geom>` per geom with a keyframe per frame,
@@ -212,16 +213,30 @@ collection) with:
   frame* (MuJoCo recentres meshes internally; the export undoes that), so the
   STLs, or your own mesh of the same part, attach without an offset. Empties are
   in metres. A mesh modelled in mm needs scale 0.001.
-- **Soft fins:** the deformed skin vertices as `.pc2` point caches, replayed by a
-  Mesh Cache modifier. The fins bend exactly as in the simulation. Shade them
-  freely; don't move or parent them.
+- **Soft fins:** each fin is the whole, watertight `soft_fin.stl`, root
+  included, on an armature `mj_<fin>_rig`. Its bones are the 16 bodies the
+  MuJoCo skin is bound to (the jaw and the Fin Ray wall and tip segments),
+  keyed every frame. Its vertex groups hold the skin's weights, and the
+  vertices that MuJoCo draws with the separate root mesh are bound to the jaw.
+  An Armature modifier (linear blend, like MuJoCo's skin) bends the fin
+  exactly as in the simulation. Smooth shading is on, with edges sharper than
+  35° marked sharp. Add UVs, shaders, or modifiers after the Armature one
+  (for example a Subdivision Surface), but keep the vertices where they are.
+  To use your own fin mesh, place it where `soft_fin` is, parent it to the
+  rig, and copy the weights with a Data Transfer modifier (*Vertex Data →
+  Vertex Groups*), or bind it to the fin with Surface Deform. The `.pc2` files
+  in the export hold MuJoCo's own skin vertices, as a reference.
 - **Raspberry:** the drupelet spheres move with the squish. To use a detailed
   berry, parent it to `mj_raspberry_core` and hide the spheres, or sculpt it to
   follow the drupelets with a Surface Deform or armature.
 - **Wrist camera:** `mj_wrist_cam`, with MuJoCo's field of view.
 
-Materials are placeholders; replace them. Checked against MuJoCo at five frames:
-mesh and fin vertices agree to under 0.001 mm and the camera matrix to 1e-7.
+Materials are placeholders; replace them. A re-import reuses existing
+materials of the same name (`paraflex_tpu`, …), so your shaders survive it.
+Checked against MuJoCo at five frames: mesh vertices agree to under 0.001 mm
+and the camera matrix to 1e-7. The fins agree with MuJoCo's skin to under
+0.001 mm at six frames. In this clip the fins bend at most 4.6 mm at the
+grasp (frame 226), because the grasp is gentle.
 The simulation steps at 1 kHz, so use 60 fps or more for motion blur.
 
 ## Wrist camera
