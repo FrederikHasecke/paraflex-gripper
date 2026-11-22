@@ -199,13 +199,12 @@ def target(keys, t):
     return keys[-1][1], keys[-1][2]
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", type=Path, default=ROOT / "media/videos/sim-raspberry.webm")
-    ap.add_argument("--fps", type=int, default=30)
-    ap.add_argument("--size", type=int, nargs=2, default=(960, 720))
-    args = ap.parse_args()
+def setup_scene():
+    """Write scene_raspberry.xml, compile it and settle the raspberry on its plate.
 
+    Returns (model, data, arm, keys, arm actuator ids, gripper actuator id),
+    with the data at t = 0 in the first key pose. Shared with export_animation.py.
+    """
     scene = SIM / "scene_raspberry.xml"
     scene.write_text(SCENE)
     spec = mujoco.MjSpec.from_file(str(scene))
@@ -232,6 +231,17 @@ def main():
         mujoco.mj_step(m, d)
     d.time = 0.0
     mujoco.mj_forward(m, d)
+    return m, d, arm, keys, act, grip
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", type=Path, default=ROOT / "media/videos/sim-raspberry.webm")
+    ap.add_argument("--fps", type=int, default=30)
+    ap.add_argument("--size", type=int, nargs=2, default=(960, 720))
+    args = ap.parse_args()
+
+    m, d, arm, keys, act, grip = setup_scene()
 
     W, H = args.size
     iw, ih = W // 4, H // 4
