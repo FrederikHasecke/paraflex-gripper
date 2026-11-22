@@ -34,5 +34,8 @@ __pycache__/
 .env.*
 !.env.example
 
-# Blender animation exports (simulation/tools/export_animation.py)
-/simulation/export/
+# Simulation outputs: exports, point caches, renders, caches
+/simulation/export*/
+/simulation/render*/
+*.pc2
+__pycache__/
