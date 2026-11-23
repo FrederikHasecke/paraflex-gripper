@@ -21,25 +21,20 @@ adapters for other arms are all welcome.
 
 | Folder | Contents |
 |---|---|
-| `BLEND/` | Blender source scenes |
-| `STEP/` | Editable CAD exchange files |
+| `BLEND/` | Blender source scene |
 | `STL/` | Printable meshes; use names that match the source parts |
-| `docs/` | Design notes, CAD units, export settings, attribution |
-| `media/images/` | Photos, renders and GIFs; see the shot list in [media/README.md](media/README.md) |
-| `media/videos/` | Short trimmed clips only; host long videos externally |
+| `simulation/` | MuJoCo and URDF models and the tools that build them; see [simulation/README.md](simulation/README.md) |
+| `docs/` | Attribution and the upstream download manifest |
+| `media/` | Photos, renders, GIFs and short clips; see the shot list in [media/README.md](media/README.md) |
 | `references/` | Downloaded upstream files; ignored by Git |
-
-Make README GIFs from video with `tools/make-gif.sh` and keep them under 8 MB.
-Values still to be filled in the README are marked `FILL`.
 
 ## Upstream files and attribution
 
 - Record new sources and their exact revisions in `docs/ATTRIBUTION.md`, and
   update `docs/reference-sources.json` when you refresh the reference downloads.
-- Keep upstream copyright and attribution notices. Mark modified upstream
-  files as changed. Where a CAD or mesh format cannot carry a readable change
-  notice, add a companion `<filename>.changes.md` beside the file describing
-  its source, revision and modifications.
+- Keep upstream copyright and attribution notices. Beside each copied or
+  remixed mesh, add a `<filename>.changes.md` with its source, revision and
+  modifications.
 
 ## Before submitting
 

@@ -1,10 +1,6 @@
-# Blender source scenes
+# Blender source scene
 
-Keep editable Blender project files (`.blend`) here. Save mesh exports to `STL/`
-and CAD exchange files to `STEP/` where available.
-
-Document scene units, the Blender version, export settings, and each remixed
-part's source and modifications in a companion change note;
-see [CONTRIBUTING.md](../CONTRIBUTING.md).
-
-Blender backup files (`.blend1`, `.blend2`, etc.) are ignored by Git.
+`paraflex-gripper.blend` is the source of every ParaFlex mesh: the print
+files in `STL/` and, through `simulation/tools/export_meshes.py`, the
+simulation meshes. Record each remixed part's source and modifications in the
+`.changes.md` beside its STL; see [CONTRIBUTING.md](../CONTRIBUTING.md).
