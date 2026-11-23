@@ -24,7 +24,7 @@ grep -n FILL README.md
 - **GIFs:** 6–10 s, 12–15 fps, ≤ 720 px wide, **≤ 8 MB** each (GitHub stops rendering large GIFs inline). Make them with [`tools/make-gif.sh`](../tools/make-gif.sh) from an MP4 clip.
 - **Photos:** JPEG, ~1600 px on the long edge, ≤ 1 MB.
 - **Renders and diagrams:** PNG, transparent or white background, ≤ 1 MB.
-- **Source videos:** keep raw clips out of Git (they are large). Put full videos on YouTube, or upload them through the GitHub web editor (see the comment in the README's Demo section). Keep only short, trimmed clips in `videos/` if you want them versioned.
+- **Source videos:** keep raw clips out of Git. Put full videos on YouTube; keep only short, trimmed clips in `videos/`. For an inline player in the README, drag the MP4 (≤ 10 MB) into the GitHub web editor and paste the resulting `github.com/user-attachments/assets/…` URL on its own line; a relative link to `media/videos/` only downloads.
 - **Third-party media:** keep its attribution and license beside the file.
 
 ## Files to supply

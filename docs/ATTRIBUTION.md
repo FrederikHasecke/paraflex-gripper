@@ -48,10 +48,7 @@ authors and contributors.
 from the local references: exact commits, upstream subdirectories, destination
 paths relative to `references/`, file sizes, and Git blob hashes. The manifest
 covers the downloaded references, not the contents of a ParaFlex release.
-
-As parts are added, record each part's upstream file and revision and describe the changes
-in a companion change note. Preserve any applicable upstream notices with the
-distributed derivative files.
+Each derived file's source and changes are in the `.changes.md` beside it.
 
 The shared Apache-2.0 license text is included in [LICENSE](../LICENSE), and
 project credits are retained in [NOTICE](../NOTICE).

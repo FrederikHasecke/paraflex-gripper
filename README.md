@@ -1,8 +1,4 @@
-<!--
-  Maintainer note: every value or asset still to be supplied is marked with
-  a FILL comment. List them with:   grep -rn "FILL" README.md
-  The media files are listed with sizes and shot notes in media/README.md.
--->
+<!-- Values and assets still to supply are marked FILL; see media/README.md. -->
 
 <div align="center">
 
@@ -54,7 +50,7 @@ fitted with soft Fin Ray fingers that conform to the object.
 - They forgive a few millimetres of position error. That matters for imitation-learning policies, which are rarely precise.
 - They spread the load on soft items such as fruit, eggs, bags and cloth.
 
-**Trade-offs** (be honest with yourself before printing):
+**Trade-offs:**
 
 - Small or very thin items are less precise than with rigid fingertips.
 - Holding force on heavy, rigid objects is lower than with rigid parallel jaws, because the fins deflect.
@@ -71,17 +67,6 @@ fitted with soft Fin Ray fingers that conform to the object.
 
 **[Watch the full demo (YouTube)](https://www.youtube.com/watch?v=FILL_VIDEO_ID)** <!-- FILL: YouTube ID -->
 </div>
-
-<!--
-  OPTIONAL inline player: GitHub plays a video inline in a README only when it
-  was uploaded through the GitHub web editor (drag the .mp4 into the editor;
-  the limit is 10 MB on free accounts). That produces a bare URL like the
-  following line. Paste it on its own line, with a blank line above and below:
-
-  https://github.com/user-attachments/assets/FILL-ASSET-ID
-
-  A relative link to media/videos/*.mp4 shows only a download link, not a player.
--->
 
 ---
 
@@ -136,8 +121,8 @@ Every clip is teleoperated (leader → follower) unless it says *policy*.
 <img src="media/images/render-dimensions.png" alt="ParaFlex dimension drawing" width="600">
 </div>
 
-Status is *confirmed* (measured or fixed by design) or *target* (not yet measured).
-<!-- FILL: one row at a time; change "target" to "confirmed" once measured, and give the method under "Test method" -->
+TBD values are not measured yet.
+<!-- FILL: replace a TBD only with a measurement, and give the method under "Test method" -->
 
 | Parameter | Value |
 |---|---|
@@ -227,7 +212,7 @@ Status is *confirmed* (measured or fixed by design) or *target* (not yet measure
 | 4 | <img src="media/images/assembly-04.jpg" width="320" alt="Assembly step 4"> | Slide on the fin holder and the gear. |
 | 5 | <img src="media/images/assembly-05.jpg" width="320" alt="Assembly step 5"> | Attach the gear (see note above!). |
 | 6 | <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 6"> | Attach the fins. |
-| 67| <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 7"> | Route the cable. |
+| 7 | <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 7"> | Route the cable. |
 
 ---
 
