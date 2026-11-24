@@ -27,8 +27,6 @@ PARTS = {
     "Gripper_Gear": "pinion.stl",
     "SO-ARM101_camera_wrist_mount": "camera_mount.stl",
 }
-# Optional Blender camera placed at the wrist-camera lens (see
-# simulation/tools/add_blender_camera.py). Exported to camera.json.
 CAMERA_OBJECT = "paraflex_wrist_camera"
 # Rigid copies of upstream STLs placed in the scene. Their pose in the assembly
 # frame is fitted against the raw file and written to <json>, where

@@ -203,7 +203,7 @@ def setup_scene():
     """Write scene_raspberry.xml, compile it and settle the raspberry on its plate.
 
     Returns (model, data, arm, keys, arm actuator ids, gripper actuator id),
-    with the data at t = 0 in the first key pose. Shared with export_animation.py.
+    with the data at t = 0 in the first key pose.
     """
     scene = SIM / "scene_raspberry.xml"
     scene.write_text(SCENE)

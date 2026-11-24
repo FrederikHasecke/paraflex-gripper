@@ -10,7 +10,6 @@ still need to be measured on a real gripper.
 | `scene_so101_paraflex.xml` | The arm with floor and lights. Open this one in the viewer |
 | `paraflex_gripper_test.xml` | ParaFlex alone on a vertical lift, with a 50 g box to pick up |
 | `scene_raspberry.xml` | The arm with two plates and a soft raspberry |
-| `tools/lookdev_blender.py` | Shaders, print-bed slicing, room and props for the imported raspberry scene, see [Look-dev pass](#look-dev-pass) |
 | `so101_paraflex.urdf` | URDF of the same robot, for Isaac, PyBullet, ROS or ManiSkill |
 | `assets/paraflex/` | ParaFlex meshes in the assembly frame (mm), each with a `<file>.changes.md` notice, plus the fitted `servo_pose.json` and `camera_mount_pose.json` |
 | `assets/paraflex/camera.json` | Optional: your wrist-camera pose and field of view (see [Wrist camera](#wrist-camera)) |
@@ -133,77 +132,6 @@ MUJOCO_GL=egl python simulation/tools/make_video.py
 tools/make-gif.sh media/videos/sim-raspberry.webm media/images/sim-raspberry.gif 480 12
 ```
 
-## Rendering in Blender
-
-`export_animation.py` replays the clip and writes MuJoCo's motion and
-deformation for Blender, to render with your own shaders, lights and meshes.
-
-```bash
-python simulation/tools/export_animation.py --out simulation/export/raspberry --fps 60
-blender -b BLEND/paraflex-gripper.blend --python simulation/tools/import_mujoco_animation.py -- \
-    simulation/export/raspberry --save /path/to/render.blend
-```
-
-The export (ignored by Git) is not read again once the `.blend` is saved. The
-importer builds a `MuJoCo` collection; re-running it rebuilds only that
-collection and reuses existing materials of the same name (`paraflex_tpu`, …),
-so your shaders survive.
-
-- **Rigid parts:** one Empty `mj_<geom>` per geom, keyed every frame, with the
-  mesh as its child. The Empty holds the pose of the original STL frame, so
-  the STLs, or your own mesh of the part, attach without an offset. Empties
-  are in metres: a mesh modelled in mm needs scale 0.001.
-- **Soft fins:** the whole `soft_fin.stl` on an armature `mj_<fin>_rig`
-  whose bones are the bodies the MuJoCo skin is bound to, with the skin's
-  weights as vertex groups. The Armature modifier bends the fin as in the
-  simulation. Add modifiers after it, but keep the vertices where they are.
-  For your own fin mesh, parent it to the rig and copy the weights with a
-  Data Transfer modifier (*Vertex Data → Vertex Groups*), or bind it with
-  Surface Deform. The `.pc2` files hold MuJoCo's skin vertices as a
-  reference.
-- **Raspberry:** parent a detailed berry to `mj_raspberry_core` and hide the
-  spheres, or deform it to follow the drupelets.
-- **Wrist camera:** `mj_wrist_cam`, with MuJoCo's field of view.
-
-Meshes and fins match MuJoCo to under 0.001 mm, the camera matrix to 1e-7.
-The simulation steps
-at 1 kHz, so use 60 fps or more for motion blur.
-
-### Look-dev pass
-
-`tools/lookdev_blender.py` dresses an imported scene for realistic renders:
-
-```bash
-blender -b render.blend --python simulation/tools/lookdev_blender.py -- \
-    --assets ~/Downloads/polyhaven --slicefield /path/to/slicefield --save render_lookdev.blend
-```
-
-- **Raspberry** (`tools/lookdev/raspberry.py`): translucent, velvety drupelet shader
-  (random-walk subsurface, light coat, sheen, per-drupelet colour, darker crevices
-  and style scar). Each drupelet carries its dried style and fine trichomes as hair
-  curves parented to it, so they follow the squish.
-- **Printed parts** (`tools/lookdev/printbed.py`, white PLA, orange TPU fins): a
-  `Print Bed` scene holds a copy of every printed part in print orientation,
-  shelf-packed onto 250 × 210 mm beds. SO-101 parts take their orientation from the
-  upstream plate `references/SO-ARM100/STL/SO101/Follower/Ender_Follower_SO101.stl`
-  (matched by surface area, registered with ICP); ParaFlex parts lie on their largest
-  flat face. The [FDM SliceField](https://github.com/FrederikHasecke/slicefield)
-  add-on (a local checkout, `--slicefield`) slices them there at 0.2 mm. The copies
-  share their mesh with the animated parts, so the arm shows the same layer lines.
-  The fins read the rest pose, so their layer lines stay put while they bend.
-  Filament colours and finish live in the `FDM <filament>` node groups. Slicing takes
-  about 8 min; `--skip-slicing` reruns everything else on a file that has it.
-- **Room** (`tools/lookdev/set_dressing.py`): interior HDRI, a 1.40 × 0.75 m oak
-  desk whose top is MuJoCo's z = 0 plane (the MuJoCo plane is hidden in renders),
-  glazed plates on the plate bodies, walls, floor, desk clutter and a clamp-on desk
-  lamp with a warm spot light. `overview_cam` frames the whole set; the scene camera
-  is not changed.
-
-The assets are Poly Haven CC0 downloads listed in `set_dressing.ASSETS` (the desk uses
-the 4k oak maps in `oak_veneer_01/textures_4k/`). Images stay external; pack them
-(*File → External Data → Pack Resources*) before moving the `.blend` to another
-machine.
-
 ## Wrist camera
 
 The camera pose comes from `assets/paraflex/camera.json` if it exists: the
@@ -214,25 +142,10 @@ as in `so101_new_calib_camera.xml`, with the lens front 26.3 mm along the
 module's optical axis. `build_models.py` prints the pose it used and writes
 it to `camera_default.json`.
 
-**In Blender** (recommended, because you can see the result):
-
-1. Open `BLEND/paraflex-gripper.blend` and run
-   [`tools/add_blender_camera.py`](tools/add_blender_camera.py) in the
-   *Scripting* workspace. It adds `paraflex_wrist_camera` at the current
-   pose; its camera view (Numpad 0) shows what `wrist_cam` renders.
-2. Put the camera's origin on the lens front (*Shift+S → Cursor to Selected*
-   on the lens face, then *Selection to Cursor* on the camera).
-3. Take a real wrist-camera frame at a known opening, pose the jaws the same,
-   and add the frame as a *Background Image* at 50 % opacity. Rotate the
-   camera, roll included, and set *Focal Length* until the fins and carriers
-   line up. From a calibration's `fy` in pixels,
-   `fovy = 2 × atan(height / 2 / fy)`.
-4. Save, then run `export_meshes.py` (writes `camera.json`) and
-   `build_models.py`.
-
-**Without Blender:** copy `camera_default.json` to `camera.json`, edit it,
+To set your own pose, copy `camera_default.json` to `camera.json`, edit it,
 rerun `build_models.py`, and check `wrist_cam_*.png` from
-`check_models.py --render`.
+`check_models.py --render`. From a calibration's `fy` in pixels,
+`fovy = 2 × atan(height / 2 / fy)`.
 
 ## What you need to do
 
