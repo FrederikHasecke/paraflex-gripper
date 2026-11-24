@@ -10,6 +10,7 @@ still need to be measured on a real gripper.
 | `scene_so101_paraflex.xml` | The arm with floor and lights. Open this one in the viewer |
 | `paraflex_gripper_test.xml` | ParaFlex alone on a vertical lift, with a 50 g box to pick up |
 | `scene_raspberry.xml` | The arm with two plates and a soft raspberry |
+| `tools/lookdev_blender.py` | Shaders, print-bed slicing, room and props for the imported raspberry scene, see [Look-dev pass](#look-dev-pass) |
 | `so101_paraflex.urdf` | URDF of the same robot, for Isaac, PyBullet, ROS or ManiSkill |
 | `assets/paraflex/` | ParaFlex meshes in the assembly frame (mm), each with a `<file>.changes.md` notice, plus the fitted `servo_pose.json` and `camera_mount_pose.json` |
 | `assets/paraflex/camera.json` | Optional: your wrist-camera pose and field of view (see [Wrist camera](#wrist-camera)) |
@@ -167,6 +168,41 @@ so your shaders survive.
 Meshes and fins match MuJoCo to under 0.001 mm, the camera matrix to 1e-7.
 The simulation steps
 at 1 kHz, so use 60 fps or more for motion blur.
+
+### Look-dev pass
+
+`tools/lookdev_blender.py` dresses an imported scene for realistic renders:
+
+```bash
+blender -b render.blend --python simulation/tools/lookdev_blender.py -- \
+    --assets ~/Downloads/polyhaven --slicefield /path/to/slicefield --save render_lookdev.blend
+```
+
+- **Raspberry** (`tools/lookdev/raspberry.py`): translucent, velvety drupelet shader
+  (random-walk subsurface, light coat, sheen, per-drupelet colour, darker crevices
+  and style scar). Each drupelet carries its dried style and fine trichomes as hair
+  curves parented to it, so they follow the squish.
+- **Printed parts** (`tools/lookdev/printbed.py`, white PLA, orange TPU fins): a
+  `Print Bed` scene holds a copy of every printed part in print orientation,
+  shelf-packed onto 250 × 210 mm beds. SO-101 parts take their orientation from the
+  upstream plate `references/SO-ARM100/STL/SO101/Follower/Ender_Follower_SO101.stl`
+  (matched by surface area, registered with ICP); ParaFlex parts lie on their largest
+  flat face. The [FDM SliceField](https://github.com/FrederikHasecke/slicefield)
+  add-on (a local checkout, `--slicefield`) slices them there at 0.2 mm. The copies
+  share their mesh with the animated parts, so the arm shows the same layer lines.
+  The fins read the rest pose, so their layer lines stay put while they bend.
+  Filament colours and finish live in the `FDM <filament>` node groups. Slicing takes
+  about 8 min; `--skip-slicing` reruns everything else on a file that has it.
+- **Room** (`tools/lookdev/set_dressing.py`): interior HDRI, a 1.40 × 0.75 m oak
+  desk whose top is MuJoCo's z = 0 plane (the MuJoCo plane is hidden in renders),
+  glazed plates on the plate bodies, walls, floor, desk clutter and a clamp-on desk
+  lamp with a warm spot light. `overview_cam` frames the whole set; the scene camera
+  is not changed.
+
+The assets are Poly Haven CC0 downloads listed in `set_dressing.ASSETS` (the desk uses
+the 4k oak maps in `oak_veneer_01/textures_4k/`). Images stay external; pack them
+(*File → External Data → Pack Resources*) before moving the `.blend` to another
+machine.
 
 ## Wrist camera
 
