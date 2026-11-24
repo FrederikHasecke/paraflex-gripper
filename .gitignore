@@ -37,6 +37,7 @@ __pycache__/
 # Simulation outputs: exports, point caches, renders, caches
 /simulation/export*/
 /simulation/render*/
+/simulation/tools/local/
 *.pc2
 __pycache__/
 

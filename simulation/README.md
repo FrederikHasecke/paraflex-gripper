@@ -132,42 +132,6 @@ MUJOCO_GL=egl python simulation/tools/make_video.py
 tools/make-gif.sh media/videos/sim-raspberry.webm media/images/sim-raspberry.gif 480 12
 ```
 
-## Rendering in Blender
-
-`export_animation.py` replays the clip and writes MuJoCo's motion and
-deformation for Blender, to render with your own shaders, lights and meshes.
-
-```bash
-python simulation/tools/export_animation.py --out simulation/export/raspberry --fps 60
-blender -b BLEND/paraflex-gripper.blend --python simulation/tools/import_mujoco_animation.py -- \
-    simulation/export/raspberry --save /path/to/render.blend
-```
-
-The export (ignored by Git) is not read again once the `.blend` is saved. The
-importer builds a `MuJoCo` collection; re-running it rebuilds only that
-collection and reuses existing materials of the same name (`paraflex_tpu`, …),
-so your shaders survive.
-
-- **Rigid parts:** one Empty `mj_<geom>` per geom, keyed every frame, with the
-  mesh as its child. The Empty holds the pose of the original STL frame, so
-  the STLs, or your own mesh of the part, attach without an offset. Empties
-  are in metres: a mesh modelled in mm needs scale 0.001.
-- **Soft fins:** the whole `soft_fin.stl` on an armature `mj_<fin>_rig`
-  whose bones are the bodies the MuJoCo skin is bound to, with the skin's
-  weights as vertex groups. The Armature modifier bends the fin as in the
-  simulation. Add modifiers after it, but keep the vertices where they are.
-  For your own fin mesh, parent it to the rig and copy the weights with a
-  Data Transfer modifier (*Vertex Data → Vertex Groups*), or bind it with
-  Surface Deform. The `.pc2` files hold MuJoCo's skin vertices as a
-  reference.
-- **Raspberry:** parent a detailed berry to `mj_raspberry_core` and hide the
-  spheres, or deform it to follow the drupelets.
-- **Wrist camera:** `mj_wrist_cam`, with MuJoCo's field of view.
-
-Meshes and fins match MuJoCo to under 0.001 mm, the camera matrix to 1e-7.
-The simulation steps
-at 1 kHz, so use 60 fps or more for motion blur.
-
 ## Wrist camera
 
 The camera pose comes from `assets/paraflex/camera.json` if it exists: the
@@ -178,25 +142,10 @@ as in `so101_new_calib_camera.xml`, with the lens front 26.3 mm along the
 module's optical axis. `build_models.py` prints the pose it used and writes
 it to `camera_default.json`.
 
-**In Blender** (recommended, because you can see the result):
-
-1. Open `BLEND/paraflex-gripper.blend` and run
-   [`tools/add_blender_camera.py`](tools/add_blender_camera.py) in the
-   *Scripting* workspace. It adds `paraflex_wrist_camera` at the current
-   pose; its camera view (Numpad 0) shows what `wrist_cam` renders.
-2. Put the camera's origin on the lens front (*Shift+S → Cursor to Selected*
-   on the lens face, then *Selection to Cursor* on the camera).
-3. Take a real wrist-camera frame at a known opening, pose the jaws the same,
-   and add the frame as a *Background Image* at 50 % opacity. Rotate the
-   camera, roll included, and set *Focal Length* until the fins and carriers
-   line up. From a calibration's `fy` in pixels,
-   `fovy = 2 × atan(height / 2 / fy)`.
-4. Save, then run `export_meshes.py` (writes `camera.json`) and
-   `build_models.py`.
-
-**Without Blender:** copy `camera_default.json` to `camera.json`, edit it,
+To set your own pose, copy `camera_default.json` to `camera.json`, edit it,
 rerun `build_models.py`, and check `wrist_cam_*.png` from
-`check_models.py --render`.
+`check_models.py --render`. From a calibration's `fy` in pixels,
+`fovy = 2 × atan(height / 2 / fy)`.
 
 ## What you need to do
 

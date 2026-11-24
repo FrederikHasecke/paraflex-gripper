@@ -34,7 +34,7 @@ fitted with soft Fin Ray fingers that conform to the object.
 | [XLeRobot soft fins](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware) | Angular (one moving jaw) | **Compliant** (TPU Fin Ray) | — | — |
 | [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper) | **Parallel** | Rigid | 54 mm | ≥ 4 kg |
 | [Robonine parallel gripper](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) | **Parallel** | Rigid | 84 mm | 120 N |
-| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 50 mm| [~800g](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) <!-- FILL: measured grip force --> |
+| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 50 mm | [~800g](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) <!-- FILL: measured grip force --> |
 
 <sub>The upstream values come from each project's README. Blank cells mean the project does not publish the value.</sub>
 
@@ -127,7 +127,7 @@ TBD values are not measured yet.
 | Parameter | Value |
 |---|---|
 | Jaw motion | Parallel, symmetric |
-| Full stroke (fins open, tip to tip) | 45 mm |
+| Full stroke (fins open, tip to tip) | 50 mm |
 | Minimum graspable width | TBD mm |
 | Maximum graspable width | TBD mm |
 | Finger length / width | TBD / TBD mm |
