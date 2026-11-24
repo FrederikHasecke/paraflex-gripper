@@ -127,7 +127,8 @@ TBD values are not measured yet.
 | Parameter | Value |
 |---|---|
 | Jaw motion | Parallel, symmetric |
-| Full stroke (fins open, tip to tip) | 50 mm |
+| Full stroke, fin tips (fully open, tip to tip) | 50 mm |
+| Full stroke, base (same as [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper)) | 54 mm |
 | Minimum graspable width | TBD mm |
 | Maximum graspable width | TBD mm |
 | Finger length / width | TBD / TBD mm |
