@@ -134,7 +134,7 @@ TBD values are not measured yet.
 | Finger length / width | TBD / TBD mm |
 | Grip force at stall, 12 V | [TBD](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) N |
 | Maximum payload (rigid cylinder, ⌀ TBD mm) | TBD g |
-| Open → close time, full stroke | TBD s |
+| Open → close time, full stroke | 1:29 s |
 | Mass, without servo | TBD g |
 | Mass, with servo | TBD g |
 | Envelope (W × D × H) | TBD × TBD × TBD mm |
