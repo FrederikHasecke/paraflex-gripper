@@ -7,7 +7,7 @@
 **A parallel-jaw gripper with compliant Fin Ray fingers for the SO-101 arm.**
 3D-printed, driven by the stock STS3215 gripper servo, works with LeRobot.
 
-<img src="media/images/hero-demo.gif" alt="ParaFlex Gripper on an SO-101 arm picking a raspberry off a plate" width="720">
+<img src="media/images/hero-demo.gif" alt="ParaFlex Gripper on an SO-101 arm picking up a sponge, the fins wrapping around it" width="720">
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Status: alpha](https://img.shields.io/badge/Status-alpha%20%2F%20WIP-orange.svg)](#roadmap)
@@ -60,7 +60,7 @@ fitted with soft Fin Ray fingers that conform to the object.
 ## Demo
 
 <div align="center">
-<a href="https://www.youtube.com/watch?v=FILL_VIDEO_ID"><img src="media/images/demo-reel.gif" alt="ParaFlex demo reel: a raspberry, a glass, dry pasta, a sponge and a lipstick handled by an SO-101" width="720"></a>
+<a href="https://www.youtube.com/watch?v=FILL_VIDEO_ID"><img src="media/images/demo-reel.gif" alt="ParaFlex demo reel: leader and follower arms, a trading card lifted off a cup, a match taken from a matchbox and a sponge" width="720"></a>
 
 **[Watch the full demo (YouTube)](https://www.youtube.com/watch?v=FILL_VIDEO_ID)** <!-- FILL: YouTube ID -->
 </div>
@@ -94,12 +94,12 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
       <b>Cylindrical</b><br><sub>Espresso cup, glass, AAA battery · <a href="media/videos/usecase-cylindrical.webm">WebM</a></sub>
     </td>
     <td align="center">
-      <img src="media/images/usecase-flat.gif" alt="Picking an SD card and a printed manual off the table" width="260"><br>
-      <b>Flat and thin</b><br><sub>SD card, printed manual · <a href="media/videos/usecase-flat.webm">WebM</a></sub>
+      <img src="media/images/usecase-flat.gif" alt="Picking an SD card, a trading card and a printed manual off the table" width="260"><br>
+      <b>Flat and thin</b><br><sub>SD card, trading card, printed manual · <a href="media/videos/usecase-flat.webm">WebM</a></sub>
     </td>
     <td align="center">
-      <img src="media/images/usecase-deformable.gif" alt="Folding cloth, using a sponge and emptying a dice bag" width="260"><br>
-      <b>Deformable</b><br><sub>Cloth, sponge, dice bag · <a href="media/videos/usecase-deformable.webm">WebM</a></sub>
+      <img src="media/images/usecase-deformable.gif" alt="Folding cloth, emptying a dice bag and lifting a bag by its drawstring" width="260"><br>
+      <b>Deformable</b><br><sub>Cloth, emptying a dice bag, bag by its drawstring · <a href="media/videos/usecase-deformable.webm">WebM</a></sub>
     </td>
   </tr>
   <tr>
