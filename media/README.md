@@ -56,6 +56,7 @@ Optional extras for later rows: a bimanual handover (XLeRobot or two arms), pour
 
 | File | Content | Format |
 |---|---|---|
+| `images/wrist-orientation.gif` | SO-101 leader and ParaFlex follower side by side during teleoperation, rolling the wrist into the upright pose (camera on top). Shows how the handling differs from the stock SO-101. | GIF, 720 px, 6–8 s |
 | `images/mechanism.gif` | Jaws opening and closing on an object, side-on, showing the parallel travel and the fin wrap. A real clip or a CAD animation. | GIF, 360–720 px |
 | `images/fin-closeup.jpg` | Macro of one fin bending around an object (a ball or an egg) | JPEG |
 | `images/render-dimensions.png` | Front and side views with the main dimensions: stroke, finger length, envelope | PNG |
