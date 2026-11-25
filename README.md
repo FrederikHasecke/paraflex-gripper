@@ -221,7 +221,7 @@ TBD values are not measured yet.
 
 ParaFlex reuses the SO-101 gripper servo, so the standard `so101_follower`
 robot type should drive it without code changes. <!-- FILL: confirm once tested on hardware -->
-**Recalibrate**, because the gripper's range differs from the stock gripper in range and orientation!
+**Recalibrate**, because the gripper's range differs from the stock gripper in range and [orientation](#wrist-orientation)!
 
 ```bash
 lerobot-calibrate \
@@ -242,10 +242,25 @@ lerobot-teleoperate \
   --teleop.id=my_leader
 ```
 
+### Wrist orientation
+
+The stop in the ParaFlex body limits the wrist roll so that the upright
+pose has the **camera on top** and the jaws closing **left and right**. The
+stock SO-101 has the camera on the side and the jaws closing top and bottom.
+On the leader this means a more natural hand position, and two arms are
+easy to hold side by side for bimanual work. If you are used to the stock
+SO-101, expect the handling to feel different at first.
+
+<div align="center">
+<!-- FILL: media/images/wrist-orientation.gif: leader and ParaFlex follower side by side, wrist rolling into the upright pose -->
+<img src="media/images/wrist-orientation.gif" alt="SO-101 leader and ParaFlex follower side by side in the upright wrist pose, camera on top" width="720">
+</div>
+
 > [!NOTE]
-> **Datasets and policies:** the gripper's geometry and the meaning of its
-> action differ from the stock gripper, so policies trained on stock-gripper
-> datasets will not transfer directly. Record new demonstrations, or fine-tune.
+> **Datasets and policies:** the gripper's geometry, its upright wrist pose
+> and the meaning of its action differ from the stock gripper, so policies
+> trained on stock-gripper datasets will not transfer directly. Record new
+> demonstrations, or fine-tune.
 
 ### Datasets and models
 
