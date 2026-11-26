@@ -45,10 +45,11 @@ Shoot them all from the same angle, background and distance. A square or 4:3 cro
 | `images/usecase-precision.gif` | Picking very small items with the fin tips | Screw, grain of rice, match |
 | `images/usecase-fragile.gif` | Pick and place without damage | Egg, strawberry, tomato, chips |
 | `images/usecase-irregular.gif` | Fins conforming to odd shapes | Apple, banana, toy figure, pine cone |
-| `images/usecase-cylindrical.gif` | Centred grasp on round objects | Mug, can, bottle, marker |
+| `images/usecase-cylindrical.gif` | Centred grasp on round objects | AAA battery, lipstick; a larger cylinder to show the fins wrapping around it |
+| `images/usecase-slippery.gif` | Smooth glass and ceramic lifted by the rim, one fin inside and one outside | Espresso cup, glass |
 | `images/usecase-flat.gif` | Picking a thin, flat object off the table; parallel jaws help here | Credit card, phone, book |
 | `images/usecase-deformable.gif` | Soft and deformable items | T-shirt corner, plastic bag, sponge |
-| `images/usecase-stacking.gif` | Placing precisely: stacking, standing objects upright | Dice, lipstick |
+| `images/usecase-stacking.gif` | Placing precisely: stacking | Dice |
 | `images/usecase-policy.gif` | Autonomous rollout of a trained policy; add "policy" or "4× speed" to the caption | Whatever the policy was trained on |
 
 Optional extras for later rows: a bimanual handover (XLeRobot or two arms), pouring, or opening a drawer.

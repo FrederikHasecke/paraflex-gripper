@@ -89,28 +89,31 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
   </tr>
   <tr>
     <td align="center">
-      <img src="media/images/usecase-cylindrical.gif" alt="Picking an espresso cup, a glass and an AAA battery" width="260"><br>
-      <b>Cylindrical</b><br><sub>Espresso cup, glass, AAA battery · <a href="media/videos/usecase-cylindrical.webm">WebM</a></sub>
+      <img src="media/images/usecase-cylindrical.gif" alt="Picking an AAA battery, and picking up a lying lipstick and standing it upright" width="260"><br>
+      <b>Cylindrical</b><br><sub>AAA battery, lipstick stood upright · <a href="media/videos/usecase-cylindrical.webm">WebM</a></sub>
+    </td>
+    <td align="center">
+      <img src="media/images/usecase-slippery.gif" alt="Lifting an espresso cup and a glass by the rim, one fin inside and one outside" width="260"><br>
+      <b>Slippery glass and ceramic</b><br><sub>Espresso cup and glass, gripped at the rim · <a href="media/videos/usecase-slippery.webm">WebM</a></sub>
     </td>
     <td align="center">
       <img src="media/images/usecase-flat.gif" alt="Picking an SD card, a trading card and a printed manual off the table" width="260"><br>
       <b>Flat and thin</b><br><sub>SD card, trading card, printed manual · <a href="media/videos/usecase-flat.webm">WebM</a></sub>
     </td>
+  </tr>
+  <tr>
     <td align="center">
       <img src="media/images/usecase-deformable.gif" alt="Folding cloth, emptying a dice bag and lifting a bag by its drawstring" width="260"><br>
       <b>Deformable</b><br><sub>Cloth, emptying a dice bag, bag by its drawstring · <a href="media/videos/usecase-deformable.webm">WebM</a></sub>
     </td>
-  </tr>
-  <tr>
     <td align="center">
-      <img src="media/images/usecase-stacking.gif" alt="Stacking dice and standing a lipstick upright" width="260"><br>
-      <b>Stacking and placing</b><br><sub>Dice tower, lipstick stood upright · <a href="media/videos/usecase-stacking.webm">WebM</a></sub>
+      <img src="media/images/usecase-stacking.gif" alt="Stacking dice into a tower" width="260"><br>
+      <b>Stacking and placing</b><br><sub>Dice tower · <a href="media/videos/usecase-stacking.webm">WebM</a></sub>
     </td>
     <td align="center">
       <img src="media/images/usecase-policy.gif" alt="Autonomous policy rollout" width="260"><br>
       <b>Learned policy</b><br><sub>ACT / SmolVLA rollout <!-- FILL --></sub>
     </td>
-    <td></td>
   </tr>
 </table>
 
