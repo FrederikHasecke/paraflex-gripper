@@ -7,7 +7,7 @@
 **A parallel-jaw gripper with compliant Fin Ray fingers for the SO-101 arm.**
 3D-printed, driven by the stock STS3215 gripper servo, works with LeRobot.
 
-<img src="media/images/hero-demo.gif" alt="ParaFlex on an SO-101: leader and follower arms, the parallel jaws closing, the fins squeezing a box, and a trading card, a match and a sponge being picked up" width="600">
+<img src="media/images/hero-demo.gif" alt="ParaFlex on an SO-101: leader and follower arms, the parallel jaws closing, and a servo box, a trading card, a match and a sponge being picked up" width="600">
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Status: alpha](https://img.shields.io/badge/Status-alpha%20%2F%20WIP-orange.svg)](#roadmap)
@@ -89,8 +89,8 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
   </tr>
   <tr>
     <td align="center">
-      <img src="media/images/usecase-cylindrical.gif" alt="Picking an AAA battery, and picking up a lying lipstick and standing it upright" width="260"><br>
-      <b>Cylindrical</b><br><sub>AAA battery, lipstick stood upright · <a href="media/videos/usecase-cylindrical.webm">WebM</a></sub>
+      <img src="media/images/usecase-cylindrical.gif" alt="Picking an AAA battery and lifting a standing lipstick" width="260"><br>
+      <b>Cylindrical</b><br><sub>AAA battery, lipstick · <a href="media/videos/usecase-cylindrical.webm">WebM</a></sub>
     </td>
     <td align="center">
       <img src="media/images/usecase-slippery.gif" alt="Lifting an espresso cup and a glass by the rim, one fin inside and one outside" width="260"><br>
@@ -107,8 +107,8 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
       <b>Deformable</b><br><sub>Cloth, emptying a dice bag, bag by its drawstring · <a href="media/videos/usecase-deformable.webm">WebM</a></sub>
     </td>
     <td align="center">
-      <img src="media/images/usecase-stacking.gif" alt="Stacking dice into a tower" width="260"><br>
-      <b>Stacking and placing</b><br><sub>Dice tower · <a href="media/videos/usecase-stacking.webm">WebM</a></sub>
+      <img src="media/images/usecase-stacking.gif" alt="Stacking dice and standing a lipstick upright" width="260"><br>
+      <b>Stacking and placing</b><br><sub>Dice tower, lipstick stood upright · <a href="media/videos/usecase-stacking.webm">WebM</a></sub>
     </td>
     <td align="center">
       <img src="media/images/usecase-policy.gif" alt="Autonomous policy rollout" width="260"><br>
@@ -119,10 +119,10 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
 
 ### How the fingers conform
 
-| Open → close | Fin deflection close-up |
+| Closing on a box | Fin deflection close-up |
 |:-:|:-:|
-| <img src="media/images/mechanism.gif" alt="Close-up of the two jaws closing in parallel" width="360"> | <img src="media/images/fin-closeup.jpg" alt="Fin Ray finger wrapping around an object" width="360"> |
-| Both jaws travel in parallel, driven by one servo (1.5×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
+| <img src="media/images/mechanism.gif" alt="The jaws closing in parallel on a servo box while the fins bend around it" width="360"> | <img src="media/images/fin-closeup.jpg" alt="Fin Ray finger wrapping around an object" width="360"> |
+| Both jaws travel in parallel, driven by one servo; the fins bend around the servo box as it is squeezed (2×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
 
 ---
 
