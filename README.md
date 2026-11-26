@@ -7,8 +7,7 @@
 **A parallel-jaw gripper with compliant Fin Ray fingers for the SO-101 arm.**
 3D-printed, driven by the stock STS3215 gripper servo, works with LeRobot.
 
-<!-- FILL: media/images/hero-demo.gif: 6–8 s loop of the gripper on an SO-101 picking a soft or fragile object -->
-<img src="media/images/hero-demo.gif" alt="ParaFlex Gripper on an SO-101 arm picking up a soft object" width="720">
+<img src="media/images/hero-demo.gif" alt="ParaFlex on an SO-101: leader and follower arms, the parallel jaws closing, and a servo box, a trading card, a match and a sponge being picked up" width="600">
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Status: alpha](https://img.shields.io/badge/Status-alpha%20%2F%20WIP-orange.svg)](#roadmap)
@@ -60,10 +59,7 @@ fitted with soft Fin Ray fingers that conform to the object.
 
 ## Demo
 
-<!-- FILL: media/images/demo-reel.gif: 10–15 s montage of the use cases below.
-     The full video is linked underneath. -->
 <div align="center">
-<a href="https://www.youtube.com/watch?v=FILL_VIDEO_ID"><img src="media/images/demo-reel.gif" alt="ParaFlex demo reel: several objects picked by an SO-101" width="720"></a>
 
 **[Watch the full demo (YouTube)](https://www.youtube.com/watch?v=FILL_VIDEO_ID)** <!-- FILL: YouTube ID -->
 </div>
@@ -73,31 +69,46 @@ fitted with soft Fin Ray fingers that conform to the object.
 ## Use cases
 
 Every clip is teleoperated (leader → follower) unless it says *policy*.
+Clips are cut to the successful attempt and sped up as marked in each clip.
 <!-- FILL: change a caption to "policy" when the clip shows an autonomous rollout -->
 
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="media/images/usecase-fragile.gif" alt="Picking a fragile object" width="260"><br>
-      <b>Fragile</b><br><sub>Egg, strawberry, tomato <!-- FILL --></sub>
+      <img src="media/images/usecase-precision.gif" alt="Picking an M3 screw, a single grain of rice and a match" width="260"><br>
+      <b>Precision</b><br><sub>M3 screw, grain of rice, match · <a href="media/videos/usecase-precision.webm">WebM</a></sub>
     </td>
     <td align="center" width="33%">
-      <img src="media/images/usecase-irregular.gif" alt="Picking an irregular object" width="260"><br>
-      <b>Irregular shapes</b><br><sub>Fruit, toys, tools <!-- FILL --></sub>
+      <img src="media/images/usecase-fragile.gif" alt="Picking a raspberry, a dry pasta nest and a painted figure" width="260"><br>
+      <b>Fragile</b><br><sub>Raspberry, dry pasta nest, painted figure · <a href="media/videos/usecase-fragile.webm">WebM</a></sub>
     </td>
     <td align="center" width="33%">
-      <img src="media/images/usecase-cylindrical.gif" alt="Picking a cylindrical object" width="260"><br>
-      <b>Cylindrical</b><br><sub>Cup, can, bottle <!-- FILL --></sub>
+      <img src="media/images/usecase-irregular.gif" alt="Picking pliers and a D20 die" width="260"><br>
+      <b>Irregular shapes and tools</b><br><sub>Pliers, D20 die · <a href="media/videos/usecase-irregular.webm">WebM</a></sub>
     </td>
   </tr>
   <tr>
     <td align="center">
-      <img src="media/images/usecase-flat.gif" alt="Picking a flat object from a table" width="260"><br>
-      <b>Flat and thin</b><br><sub>Card, phone, book <!-- FILL --></sub>
+      <img src="media/images/usecase-cylindrical.gif" alt="Picking an AAA battery and lifting a standing lipstick" width="260"><br>
+      <b>Cylindrical</b><br><sub>AAA battery, lipstick · <a href="media/videos/usecase-cylindrical.webm">WebM</a></sub>
     </td>
     <td align="center">
-      <img src="media/images/usecase-deformable.gif" alt="Handling a deformable object" width="260"><br>
-      <b>Deformable</b><br><sub>Cloth, bag, sponge <!-- FILL --></sub>
+      <img src="media/images/usecase-slippery.gif" alt="Lifting an espresso cup and a glass by the rim, one fin inside and one outside" width="260"><br>
+      <b>Slippery glass and ceramic</b><br><sub>Espresso cup and glass, gripped at the rim · <a href="media/videos/usecase-slippery.webm">WebM</a></sub>
+    </td>
+    <td align="center">
+      <img src="media/images/usecase-flat.gif" alt="Picking an SD card, a trading card and a printed manual off the table" width="260"><br>
+      <b>Flat and thin</b><br><sub>SD card, trading card, printed manual · <a href="media/videos/usecase-flat.webm">WebM</a></sub>
+    </td>
+  </tr>
+  <tr>
+    <td align="center">
+      <img src="media/images/usecase-deformable.gif" alt="Folding cloth, emptying a dice bag and lifting a bag by its drawstring" width="260"><br>
+      <b>Deformable</b><br><sub>Cloth, emptying a dice bag, bag by its drawstring · <a href="media/videos/usecase-deformable.webm">WebM</a></sub>
+    </td>
+    <td align="center">
+      <img src="media/images/usecase-stacking.gif" alt="Stacking dice and standing a lipstick upright" width="260"><br>
+      <b>Stacking and placing</b><br><sub>Dice tower, lipstick stood upright · <a href="media/videos/usecase-stacking.webm">WebM</a></sub>
     </td>
     <td align="center">
       <img src="media/images/usecase-policy.gif" alt="Autonomous policy rollout" width="260"><br>
@@ -108,10 +119,10 @@ Every clip is teleoperated (leader → follower) unless it says *policy*.
 
 ### How the fingers conform
 
-| Open → closing on an object | Fin deflection close-up |
+| Closing on a box | Fin deflection close-up |
 |:-:|:-:|
-| <img src="media/images/mechanism.gif" alt="Jaws closing in parallel" width="360"> | <img src="media/images/fin-closeup.jpg" alt="Fin Ray finger wrapping around an object" width="360"> |
-| Both jaws travel in parallel, driven by one servo. | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
+| <img src="media/images/mechanism.gif" alt="The jaws closing in parallel on a servo box while the fins bend around it" width="360"> | <img src="media/images/fin-closeup.jpg" alt="Fin Ray finger wrapping around an object" width="360"> |
+| Both jaws travel in parallel, driven by one servo; the fins bend around the servo box as it is squeezed (2×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
 
 ---
 
@@ -252,8 +263,8 @@ easy to hold side by side for bimanual work. If you are used to the stock
 SO-101, expect the handling to feel different at first.
 
 <div align="center">
-<!-- FILL: media/images/wrist-orientation.gif: leader and ParaFlex follower side by side, wrist rolling into the upright pose -->
 <img src="media/images/wrist-orientation.gif" alt="SO-101 leader and ParaFlex follower side by side in the upright wrist pose, camera on top" width="720">
+<br><sub>Leader and follower side by side, 2× speed. <a href="media/videos/wrist-orientation.webm">WebM</a></sub>
 </div>
 
 > [!NOTE]

@@ -33,8 +33,7 @@ grep -n FILL README.md
 
 | File | Content | Format |
 |---|---|---|
-| `images/hero-demo.gif` | **The most important asset.** An SO-101 with ParaFlex picking a soft or fragile object (strawberry, egg) and placing it, with the fins visibly conforming. Seamless loop. | GIF, 720 px, 6–8 s |
-| `images/demo-reel.gif` | A 10–15 s montage of 4–6 different objects; it links to the full YouTube video. | GIF, 720 px |
+| `images/hero-demo.gif` | **The most important asset.** A short montage: the arm teleoperated, the jaws closing, and a few pickups. Use takes that are not in the use-case grid. | GIF, 600 px, 12–15 s |
 | `images/social-preview.png` | Not used in the README. Upload it under **GitHub → Settings → Social preview**. Hero photo plus project name. | PNG, **1280 × 640** |
 
 ### Use cases (README grid, shown at 260 px)
@@ -43,11 +42,14 @@ Shoot them all from the same angle, background and distance. A square or 4:3 cro
 
 | File | Content | Suggested objects |
 |---|---|---|
+| `images/usecase-precision.gif` | Picking very small items with the fin tips | Screw, grain of rice, match |
 | `images/usecase-fragile.gif` | Pick and place without damage | Egg, strawberry, tomato, chips |
 | `images/usecase-irregular.gif` | Fins conforming to odd shapes | Apple, banana, toy figure, pine cone |
-| `images/usecase-cylindrical.gif` | Centred grasp on round objects | Mug, can, bottle, marker |
+| `images/usecase-cylindrical.gif` | Centred grasp on round objects | AAA battery, lipstick (lifted standing); a larger cylinder to show the fins wrapping around it |
+| `images/usecase-slippery.gif` | Smooth glass and ceramic lifted by the rim, one fin inside and one outside | Espresso cup, glass |
 | `images/usecase-flat.gif` | Picking a thin, flat object off the table; parallel jaws help here | Credit card, phone, book |
 | `images/usecase-deformable.gif` | Soft and deformable items | T-shirt corner, plastic bag, sponge |
+| `images/usecase-stacking.gif` | Placing precisely: stacking, standing objects upright | Dice, lipstick (a different take from the cylindrical clip) |
 | `images/usecase-policy.gif` | Autonomous rollout of a trained policy; add "policy" or "4× speed" to the caption | Whatever the policy was trained on |
 
 Optional extras for later rows: a bimanual handover (XLeRobot or two arms), pouring, or opening a drawer.
@@ -57,7 +59,7 @@ Optional extras for later rows: a bimanual handover (XLeRobot or two arms), pour
 | File | Content | Format |
 |---|---|---|
 | `images/wrist-orientation.gif` | SO-101 leader and ParaFlex follower side by side during teleoperation, rolling the wrist into the upright pose (camera on top). Shows how the handling differs from the stock SO-101. | GIF, 720 px, 6–8 s |
-| `images/mechanism.gif` | Jaws opening and closing on an object, side-on, showing the parallel travel and the fin wrap. A real clip or a CAD animation. | GIF, 360–720 px |
+| `images/mechanism.gif` | Jaws closing on an object (a servo box), showing the parallel travel and the fins bending around it. | GIF, 360–720 px |
 | `images/fin-closeup.jpg` | Macro of one fin bending around an object (a ball or an egg) | JPEG |
 | `images/render-dimensions.png` | Front and side views with the main dimensions: stroke, finger length, envelope | PNG |
 | `images/render-exploded.png` | Exploded view with labelled parts: body, gear, jaws, finger carriers, fins, servo, screws | PNG |
