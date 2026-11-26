@@ -7,7 +7,7 @@
 **A parallel-jaw gripper with compliant Fin Ray fingers for the SO-101 arm.**
 3D-printed, driven by the stock STS3215 gripper servo, works with LeRobot.
 
-<img src="media/images/hero-demo.gif" alt="ParaFlex Gripper on an SO-101 arm picking up a sponge, the fins wrapping around it" width="720">
+<img src="media/images/hero-demo.gif" alt="ParaFlex on an SO-101: leader and follower arms, the parallel jaws closing, the fins squeezing a box, and a trading card, a match and a sponge being picked up" width="600">
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Status: alpha](https://img.shields.io/badge/Status-alpha%20%2F%20WIP-orange.svg)](#roadmap)
@@ -60,7 +60,6 @@ fitted with soft Fin Ray fingers that conform to the object.
 ## Demo
 
 <div align="center">
-<a href="https://www.youtube.com/watch?v=FILL_VIDEO_ID"><img src="media/images/demo-reel.gif" alt="ParaFlex demo reel: leader and follower arms, a trading card lifted off a cup, a match taken from a matchbox and a sponge" width="720"></a>
 
 **[Watch the full demo (YouTube)](https://www.youtube.com/watch?v=FILL_VIDEO_ID)** <!-- FILL: YouTube ID -->
 </div>
@@ -117,10 +116,10 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
 
 ### How the fingers conform
 
-| Open → closing on an object | Fin deflection close-up |
+| Open → close | Fin deflection close-up |
 |:-:|:-:|
-| <img src="media/images/mechanism.gif" alt="Jaws closing in parallel" width="360"> | <img src="media/images/fin-closeup.jpg" alt="Fin Ray finger wrapping around an object" width="360"> |
-| Both jaws travel in parallel, driven by one servo (squeezing a servo box, 2×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
+| <img src="media/images/mechanism.gif" alt="Close-up of the two jaws closing in parallel" width="360"> | <img src="media/images/fin-closeup.jpg" alt="Fin Ray finger wrapping around an object" width="360"> |
+| Both jaws travel in parallel, driven by one servo (1.5×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
 
 ---
 

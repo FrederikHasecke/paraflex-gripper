@@ -33,8 +33,7 @@ grep -n FILL README.md
 
 | File | Content | Format |
 |---|---|---|
-| `images/hero-demo.gif` | **The most important asset.** An SO-101 with ParaFlex picking a soft or fragile object (strawberry, egg) and placing it, with the fins visibly conforming. Seamless loop. | GIF, 720 px, 6–8 s |
-| `images/demo-reel.gif` | A 10–15 s montage of 4–6 different objects; it links to the full YouTube video. | GIF, 720 px |
+| `images/hero-demo.gif` | **The most important asset.** A short montage: the arm teleoperated, the jaws closing, the fins conforming, and a few pickups. Use takes that are not in the use-case grid. | GIF, 600 px, 12–15 s |
 | `images/social-preview.png` | Not used in the README. Upload it under **GitHub → Settings → Social preview**. Hero photo plus project name. | PNG, **1280 × 640** |
 
 ### Use cases (README grid, shown at 260 px)
@@ -59,7 +58,7 @@ Optional extras for later rows: a bimanual handover (XLeRobot or two arms), pour
 | File | Content | Format |
 |---|---|---|
 | `images/wrist-orientation.gif` | SO-101 leader and ParaFlex follower side by side during teleoperation, rolling the wrist into the upright pose (camera on top). Shows how the handling differs from the stock SO-101. | GIF, 720 px, 6–8 s |
-| `images/mechanism.gif` | Jaws opening and closing on an object, side-on, showing the parallel travel and the fin wrap. A real clip or a CAD animation. | GIF, 360–720 px |
+| `images/mechanism.gif` | Close-up of the jaws opening and closing, showing the parallel travel. A real clip or a CAD animation. | GIF, 360–720 px |
 | `images/fin-closeup.jpg` | Macro of one fin bending around an object (a ball or an egg) | JPEG |
 | `images/render-dimensions.png` | Front and side views with the main dimensions: stroke, finger length, envelope | PNG |
 | `images/render-exploded.png` | Exploded view with labelled parts: body, gear, jaws, finger carriers, fins, servo, screws | PNG |
