@@ -205,8 +205,8 @@ TBD values are not measured yet.
 |---|---|:-:|---|:-:|:-:|:-:|
 | Body | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | >=55° |
 | Fin holder | PLA / PETG | 2 | 0.2 mm | 2 | 20 % | No |
-| Drive gear | PLA / PETG | 1 | TBD | TBD | TBD | TBD |
-| Camera mount (optional) | PLA / PETG | 1 | TBD | TBD | TBD | TBD |
+| Drive gear | PLA / PETG | 1 | TBD | TBD | TBD | No |
+| Camera mount (optional) | PLA / PETG | 1 | TBD | TBD | TBD | Yes |
 | Soft fin | **TPU 95A** | 2 | 0.2 mm | 2 | 100 % | No |
 
 **Tips for the TPU fins**
@@ -214,7 +214,7 @@ TBD values are not measured yet.
 - Print slowly and turn retraction down or off. Direct-drive extruders work best.
 - Ribs need to bend without delaminating. If they crack, raise the nozzle temperature.
 
-<img src="media/images/print-orientation.png" alt="Slicer screenshot showing the print orientation of every part" width="640">
+<img src="media/images/print-orientation.png" alt="Rendered print orientation on three plates: body and camera mount with supports, fin holders and gear without, the two TPU fins" width="640">
 
 ### Assembly
 
