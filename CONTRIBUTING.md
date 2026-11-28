@@ -25,7 +25,7 @@ adapters for other arms are all welcome.
 | `STL/` | Printable meshes; use names that match the source parts |
 | `simulation/` | MuJoCo and URDF models and the tools that build them; see [simulation/README.md](simulation/README.md) |
 | `docs/` | Attribution and the upstream download manifest |
-| `media/` | Photos, renders, GIFs and short clips; see the shot list in [media/README.md](media/README.md) |
+| `media/` | Photos, renders, GIFs and short clips |
 | `references/` | Downloaded upstream files; ignored by Git |
 
 ## Upstream files and attribution

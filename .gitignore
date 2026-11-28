@@ -43,3 +43,6 @@ __pycache__/
 
 # Python virtualenv
 .venv/
+
+# Local media checklist (not published)
+/media/README.md
