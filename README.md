@@ -124,6 +124,12 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
 | <img src="media/images/mechanism.gif" alt="The jaws closing in parallel on a servo box while the fins bend around it" width="360"> | <img src="media/images/fin-closeup.jpg" alt="Fin Ray finger wrapping around an object" width="360"> |
 | Both jaws travel in parallel, driven by one servo; the fins bend around the servo box as it is squeezed (2×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
 
+<div align="center">
+<img src="media/images/render-section.png" alt="Section through the pinion meshing with the racks of both fin holders, and a section through a Fin Ray fin" width="640">
+</div>
+
+The servo turns one pinion that meshes with a rack on each fin holder, one above and one below it, so both jaws move the same distance in opposite directions.
+
 ---
 
 ## Specifications
