@@ -214,7 +214,7 @@ TBD values are not measured yet.
 - Print slowly and turn retraction down or off. Direct-drive extruders work best.
 - Ribs need to bend without delaminating. If they crack, raise the nozzle temperature.
 
-<img src="media/images/print-orientation.png" alt="Slicer screenshot showing the print orientation of every part" width="640">
+<img src="media/images/print-orientation.png" alt="Rendered print orientation: body, fin holders, gear and camera mount on a PLA plate, the two TPU fins on a second plate" width="640">
 
 ### Assembly
 
