@@ -75,8 +75,8 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
 <table>
   <tr>
     <td align="center" width="33%">
-      <img src="media/images/usecase-precision.gif" alt="Picking an M3 screw, a single grain of rice and a match" width="260"><br>
-      <b>Precision</b><br><sub>M3 screw, grain of rice, match · <a href="media/videos/usecase-precision.webm">WebM</a></sub>
+      <img src="media/images/usecase-precision.gif" alt="Picking a small M2 servo screw, a single grain of rice and a match" width="260"><br>
+      <b>Precision</b><br><sub>M2 servo screw, grain of rice, match · <a href="media/videos/usecase-precision.webm">WebM</a></sub>
     </td>
     <td align="center" width="33%">
       <img src="media/images/usecase-fragile.gif" alt="Picking a raspberry, a dry pasta nest and a painted figure" width="260"><br>
