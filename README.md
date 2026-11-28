@@ -142,13 +142,13 @@ TBD values are not measured yet.
 | Full stroke, base (same as [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper)) | 54 mm |
 | Minimum graspable width | TBD mm |
 | Maximum graspable width | TBD mm |
-| Finger length / width | TBD / TBD mm |
+| Finger length (free, beyond the holder) / width | 55 / 23.5 mm |
 | Grip force at stall, 12 V | [TBD](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) N |
 | Maximum payload (rigid cylinder, ⌀ TBD mm) | TBD g |
 | Open → close time, full stroke | 1:29 s |
 | Mass, without servo | TBD g |
 | Mass, with servo | TBD g |
-| Envelope (W × D × H) | TBD × TBD × TBD mm |
+| Envelope (W × D × H), fully open, without camera mount | 111 × 129 × 70 mm |
 | Fin material | TPU 95A |
 | Body material | PLA / PETG |
 | Actuator | Feetech STS3215 |
@@ -161,6 +161,7 @@ TBD values are not measured yet.
 - **Grip force:** STS3215 at TBD V, torque limit TBD, measured with TBD (force gauge or load cell) between the fin centres. The first measurement used a kitchen scale and is not good enough; better numbers are welcome in [#2](https://github.com/FrederikHasecke/paraflex-gripper/issues/2).
 - **Payload:** object lifted and held for 10 s at TBD; the largest mass not to slip.
 - **Stroke:** calipers, fin tips, gripper fully open versus fully closed.
+- **Dimensions:** calipers on the printed gripper, fully open, without the camera mount. The length varies by about 0.6 mm (128.3–128.9 mm) with how hard the caliper squeezes the fin.
 - **Speed:** time from fully open to fully closed at the servo's default speed, averaged over 10 cycles.
 
 </details>
