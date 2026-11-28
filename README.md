@@ -1,4 +1,4 @@
-<!-- Values and assets still to supply are marked FILL; see media/README.md. -->
+<!-- Values still to supply are marked FILL. -->
 
 <div align="center">
 
