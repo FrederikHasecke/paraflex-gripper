@@ -191,6 +191,7 @@ TBD values are not measured yet.
 | 2 | Printed soft fin | [`STL/soft_fin.stl`](STL/soft_fin.stl), TPU 95A | TBD |
 | 4 | Screws M3 × 30 mm | For mounting the fins |  |
 | 4 | Nuts M3 | For mounting the fins | |
+| 13 | Servo screws | Come with the STS3215 servos: 4 body to wrist horn, 4 servo to body, 4 gear to horn, 1 horn centre screw | (included) |
 | 1 | Camera mount | Optional, [`STL/SO-ARM101_camera_wrist_mount.stl`](STL/SO-ARM101_camera_wrist_mount.stl) (unmodified SO-101 part, 32 × 32 mm UVC module), PLA/PETG | TBD |
 | 2 | Screws M3 × 8 mm | Optional, For Camera Mount | |
 | 2 | Nuts M3 | Optional, For Camera Mount | |
@@ -225,13 +226,14 @@ TBD values are not measured yet.
 
 | Step | | |
 |:-:|---|---|
-| 1 | <img src="media/images/assembly-01.jpg" width="320" alt="Assembly step 1"> | Mount Body on the SO-101 wrist. |
-| 2 | <img src="media/images/assembly-02.jpg" width="320" alt="Assembly step 2"> | Optional but recommended: Add M3 nuts for camera mount. |
-| 3 | <img src="media/images/assembly-03.jpg" width="320" alt="Assembly step 3"> | Attach the servo. |
-| 4 | <img src="media/images/assembly-04.jpg" width="320" alt="Assembly step 4"> | Slide on the fin holder and the gear. |
-| 5 | <img src="media/images/assembly-05.jpg" width="320" alt="Assembly step 5"> | Attach the gear (see note above!). |
-| 6 | <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 6"> | Attach the fins. |
-| 7 | <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 7"> | Route the cable. |
+| 1 | <img src="media/images/assembly-01.jpg" width="320" alt="Assembly step 1"> | Mount the body on the SO-101 wrist. |
+| 2 | <img src="media/images/assembly-02.jpg" width="320" alt="Assembly step 2"> | Screw the body to the wrist servo horn with 4 screws. Optional but recommended: add the two M3 nuts for the camera mount. |
+| 3 | <img src="media/images/assembly-03.jpg" width="320" alt="Assembly step 3"> | Push the servo into the body without its horns, then fit the front horn with its centre screw. The rear horn is not used. |
+| 4 | <img src="media/images/assembly-04.jpg" width="320" alt="Assembly step 4"> | Fix the servo in the body with 4 small screws at its bottom. |
+| 5 | <img src="media/images/assembly-05.jpg" width="320" alt="Assembly step 5"> | Mesh the gear between both fin holders, slide the three parts onto the body from the side and centre them. |
+| 6 | <img src="media/images/assembly-06.jpg" width="320" alt="Assembly step 6"> | Screw the gear onto the servo horn with 4 screws (see note above!). |
+| 7 | <img src="media/images/assembly-07.jpg" width="320" alt="Assembly step 7"> | Attach the fins with the M3 × 30 screws and nuts. |
+| 8 | <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 8"> | Route the cable. |
 
 ---
 
