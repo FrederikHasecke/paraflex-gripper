@@ -110,7 +110,7 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
 
 | Closing on a box | Fin deflection close-up |
 |:-:|:-:|
-| <img src="media/images/mechanism.gif" alt="The jaws closing in parallel on a servo box while the fins bend around it" width="360"> | <img src="media/images/fin-closeup.jpg" alt="Fin Ray finger wrapping around an object" width="360"> |
+| <img src="media/images/mechanism.gif" alt="The jaws closing in parallel on a servo box while the fins bend around it" width="360"> | <img src="media/images/fin-ray.gif" alt="Close-up of both Fin Ray fins closing on a round black object, wrapping around it and opening again" width="360"> |
 | Both jaws travel in parallel, driven by one servo; the fins bend around the servo box as it is squeezed (2×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
 
 <div align="center">
@@ -169,20 +169,22 @@ TBD values are not measured yet.
 
 ### Bill of materials
 
-| Qty | Part | Notes | Est. cost |
-|:-:|---|---|--:|
-| 1 | Feetech STS3215 servo | Stock SO-101 gripper servo; reuse yours | (reused) |
-| 1 | Printed gripper body | [`STL/paraflex-body.stl`](STL/paraflex-body.stl), PLA/PETG | TBD |
-| 1 | Printed drive gear | [`STL/Gripper_Gear.stl`](STL/Gripper_Gear.stl) (unmodified pgripper part), PLA/PETG | TBD |
-| 2 | Printed fin holder | [`STL/paraflex-fin_holder.stl`](STL/paraflex-fin_holder.stl), PLA/PETG | TBD |
-| 2 | Printed soft fin | [`STL/soft_fin.stl`](STL/soft_fin.stl), TPU 95A | TBD |
-| 4 | Screws M3 × 30 mm | For mounting the fins |  |
-| 4 | Nuts M3 | For mounting the fins | |
-| 13 | Servo screws | Come with the STS3215 servos: 4 body to wrist horn, 4 servo to body, 4 gear to horn, 1 horn centre screw | (included) |
-| 1 | Camera mount | Optional, [`STL/SO-ARM101_camera_wrist_mount.stl`](STL/SO-ARM101_camera_wrist_mount.stl) (unmodified SO-101 part, 32 × 32 mm UVC module), PLA/PETG | TBD |
-| 2 | Screws M3 × 8 mm | Optional, For Camera Mount | |
-| 2 | Nuts M3 | Optional, For Camera Mount | |
-| | **Total (excluding servo)** | | **TBD** |
+| Qty | Part | Notes |
+|:-:|---|---|
+| 1 | Feetech STS3215 servo | Stock SO-101 gripper servo; reuse yours |
+| 1 | Printed gripper body | [`STL/paraflex-body.stl`](STL/paraflex-body.stl), PLA/PETG |
+| 1 | Printed drive gear | [`STL/Gripper_Gear.stl`](STL/Gripper_Gear.stl) (unmodified pgripper part), PLA/PETG |
+| 2 | Printed fin holder | [`STL/paraflex-fin_holder.stl`](STL/paraflex-fin_holder.stl), PLA/PETG |
+| 2 | Printed soft fin | [`STL/soft_fin.stl`](STL/soft_fin.stl), TPU 95A |
+| 4 | Screws M3 × 30 mm | For mounting the fins |
+| 4 | Nuts M3 | For mounting the fins |
+| 13 | Servo screws | Come with the STS3215 servos: 4 body to wrist horn, 4 servo to body, 4 gear to horn, 1 horn centre screw |
+| 1 | Camera mount | Optional, [`STL/SO-ARM101_camera_wrist_mount.stl`](STL/SO-ARM101_camera_wrist_mount.stl) (unmodified SO-101 part, 32 × 32 mm UVC module), PLA/PETG |
+| 2 | Screws M3 × 8 mm | Optional, For Camera Mount |
+| 2 | Nuts M3 | Optional, For Camera Mount |
+
+The printed parts and M3 hardware cost a few dollars, under $20 in total
+(rough estimate; it depends on the filament price and how the parts are sliced).
 
 
 <img src="media/images/bom-flatlay.jpg" alt="All ParaFlex parts and hardware laid out" width="640">
@@ -193,9 +195,12 @@ TBD values are not measured yet.
 |---|---|:-:|---|:-:|:-:|:-:|
 | Body | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | >=55° |
 | Fin holder | PLA / PETG | 2 | 0.2 mm | 2 | 20 % | No |
-| Drive gear | PLA / PETG | 1 | TBD | TBD | TBD | No |
-| Camera mount (optional) | PLA / PETG | 1 | TBD | TBD | TBD | Yes |
+| Drive gear | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | No |
+| Camera mount (optional) | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | >=55° |
 | Soft fin | **TPU 95A** | 2 | 0.2 mm | 2 | 100 % | No |
+
+The drive gear was printed on the fin-holder plate and the camera mount on the
+body plate (see the print orientation below), so each uses that plate's settings.
 
 **Tips for the TPU fins**
 
@@ -206,11 +211,6 @@ TBD values are not measured yet.
 
 ### Assembly
 
-> [!IMPORTANT]
-> Before mounting the fingers, move the gripper servo to a known position (for
-> example with the Feetech software or `lerobot-setup-motors`), so the jaws
-> mesh symmetrically. Else your grippers will be off-center.
-
 | Step | | |
 |:-:|---|---|
 | 1 | <img src="media/images/assembly-01.jpg" width="320" alt="Assembly step 1"> | Mount the body on the SO-101 wrist. |
@@ -218,7 +218,7 @@ TBD values are not measured yet.
 | 3 | <img src="media/images/assembly-03.jpg" width="320" alt="Assembly step 3"> | Push the servo into the body without its horns, then fit the front horn with its centre screw. The rear horn is not used. |
 | 4 | <img src="media/images/assembly-04.jpg" width="320" alt="Assembly step 4"> | Fix the servo in the body with 4 small screws at its bottom. |
 | 5 | <img src="media/images/assembly-05.jpg" width="320" alt="Assembly step 5"> | Mesh the gear between both fin holders, slide the three parts onto the body from the side and centre them. |
-| 6 | <img src="media/images/assembly-06.jpg" width="320" alt="Assembly step 6"> | Screw the gear onto the servo horn with 4 screws (see note above!). |
+| 6 | <img src="media/images/assembly-06.jpg" width="320" alt="Assembly step 6"> | Screw the gear onto the servo horn with 4 screws. |
 | 7 | <img src="media/images/assembly-07.jpg" width="320" alt="Assembly step 7"> | Attach the fins with the M3 × 30 screws and nuts. |
 | 8 | <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 8"> | Route the cable. |
 
@@ -227,7 +227,7 @@ TBD values are not measured yet.
 ## Software setup (LeRobot)
 
 ParaFlex reuses the SO-101 gripper servo, so the standard `so101_follower`
-robot type should drive it without code changes. <!-- FILL: confirm once tested on hardware -->
+robot type drives it without code changes.
 **Recalibrate**, because the gripper's range differs from the stock gripper in range and [orientation](#wrist-orientation)!
 
 ```bash
@@ -273,10 +273,12 @@ SO-101, expect the handling to feel different at first.
 
 | Hugging Face Hub | Task | Episodes |
 |---|---|:-:|
-| [aslowoldman/so101_paraflex_chip_in_cup_clean](https://huggingface.co/datasets/aslowoldman/so101_paraflex_chip_in_cup_clean) | Pick up a potato chip and drop it into a cup | 57 |
-| TBD <!-- FILL: trained policy checkpoint --> | TBD | — |
+| [aslowoldman/so101_paraflex_chip_in_cup_clean](https://huggingface.co/datasets/aslowoldman/so101_paraflex_chip_in_cup_clean) (dataset) | Pick up a potato chip and drop it into a cup | 57 |
+| [aslowoldman/act_so101_paraflex_chip_in_cup](https://huggingface.co/aslowoldman/act_so101_paraflex_chip_in_cup) (ACT policy) | Same, trained on the dataset above | — |
 
-An ACT policy trained on this dataset runs the [learned-policy clip](#use-cases).
+The ACT policy runs the [learned-policy clip](#use-cases). It is a baseline
+for one arm in one room and will not transfer to another setup as is; use it
+to reproduce the clip or as a starting point for your own training.
 
 Recorded a dataset with ParaFlex? Tag it `paraflex` on the Hub and open a PR to list it here.
 
@@ -300,13 +302,13 @@ how to build, check and tune them, and how to make this clip.
 - [x] Combine the pgripper parallel mechanism with the XLeRobot soft fins (first CAD)
 - [x] Add the soft-fin STL and a matching fin holder
 - [x] First print and fit check on an SO-101
-- [ ] Measure the specifications (stroke, force, payload, mass)
-- [ ] Assembly guide with photos
+- [x] Measure stroke, envelope and open → close time
+- [ ] Measure grip force properly ([#2](https://github.com/FrederikHasecke/paraflex-gripper/issues/2)), payload and mass
+- [x] Assembly guide with renders
 - [ ] Rebuilt files as STEP files for remixing in other CAD tools
 - [x] Wrist camera mount (SO-101 32 × 32 mm UVC mount)
 - [x] URDF / MJCF model for simulation ([first draft](simulation/))
-- [x] Publish a LeRobot dataset recorded with ParaFlex
-- [ ] Publish a policy trained on it
+- [x] Publish a LeRobot dataset recorded with ParaFlex and an ACT policy trained on it
 
 ---
 
