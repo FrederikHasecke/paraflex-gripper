@@ -100,8 +100,8 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
       <b>Stacking and placing</b><br><sub>Dice tower, lipstick stood upright · <a href="media/videos/usecase-stacking.webm">WebM</a></sub>
     </td>
     <td align="center">
-      <img src="media/images/usecase-policy.gif" alt="Two autonomous ACT policy rollouts: the arm picks a die off the table and drops it into a cup" width="260"><br>
-      <b>Learned policy</b><br><sub>ACT, two rollouts: die into a cup · <a href="media/videos/usecase-policy.webm">WebM</a></sub>
+      <img src="media/images/usecase-policy.gif" alt="Three consecutive autonomous ACT policy rollouts: the arm picks a potato chip off the table and drops it into a cup, and the operator puts the chip back between rollouts" width="260"><br>
+      <b>Learned policy</b><br><sub>ACT, three consecutive rollouts: potato chip into a cup, reset by hand · <a href="media/videos/usecase-policy.webm">WebM</a></sub>
     </td>
   </tr>
 </table>
@@ -273,8 +273,10 @@ SO-101, expect the handling to feel different at first.
 
 | Hugging Face Hub | Task | Episodes |
 |---|---|:-:|
-| TBD <!-- FILL: e.g. hf.co/datasets/<user>/paraflex_pick_fruit --> | TBD | TBD |
+| [aslowoldman/so101_paraflex_chip_in_cup_clean](https://huggingface.co/datasets/aslowoldman/so101_paraflex_chip_in_cup_clean) | Pick up a potato chip and drop it into a cup | 57 |
 | TBD <!-- FILL: trained policy checkpoint --> | TBD | — |
+
+An ACT policy trained on this dataset runs the [learned-policy clip](#use-cases).
 
 Recorded a dataset with ParaFlex? Tag it `paraflex` on the Hub and open a PR to list it here.
 
@@ -303,7 +305,8 @@ how to build, check and tune them, and how to make this clip.
 - [ ] Rebuilt files as STEP files for remixing in other CAD tools
 - [x] Wrist camera mount (SO-101 32 × 32 mm UVC mount)
 - [x] URDF / MJCF model for simulation ([first draft](simulation/))
-- [ ] Publish a LeRobot dataset and policy recorded with ParaFlex
+- [x] Publish a LeRobot dataset recorded with ParaFlex
+- [ ] Publish a policy trained on it
 
 ---
 
