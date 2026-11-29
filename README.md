@@ -70,7 +70,6 @@ fitted with soft Fin Ray fingers that conform to the object.
 
 Every clip is teleoperated (leader → follower) unless it says *policy*.
 Clips are cut to the successful attempt and sped up as marked in each clip.
-<!-- FILL: change a caption to "policy" when the clip shows an autonomous rollout -->
 
 <table>
   <tr>
@@ -111,8 +110,8 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
       <b>Stacking and placing</b><br><sub>Dice tower, lipstick stood upright · <a href="media/videos/usecase-stacking.webm">WebM</a></sub>
     </td>
     <td align="center">
-      <img src="media/images/usecase-policy.gif" alt="Autonomous policy rollout" width="260"><br>
-      <b>Learned policy</b><br><sub>ACT / SmolVLA rollout <!-- FILL --></sub>
+      <img src="media/images/usecase-policy.gif" alt="Two autonomous ACT policy rollouts: the arm picks a die off the table and drops it into a cup" width="260"><br>
+      <b>Learned policy</b><br><sub>ACT, two rollouts: die into a cup · <a href="media/videos/usecase-policy.webm">WebM</a></sub>
     </td>
   </tr>
 </table>
