@@ -202,6 +202,17 @@ The printed parts and M3 hardware cost a few dollars, under $20 in total
 The drive gear was printed on the fin-holder plate and the camera mount on the
 body plate (see the print orientation below), so each uses that plate's settings.
 
+**Fit of the fin holders**
+
+The fin holders slide onto the rail of the body with little clearance, and a
+little play is better than a holder that will not slide on. Shrink them slightly
+in XY to widen the slot: the prototype was printed on an Ender 3 Pro with Cura's
+*Horizontal Expansion* at −0.1 mm. Other slicers have the same setting, for
+example PrusaSlicer's *XY Size Compensation*. Cura's *Hole Horizontal Expansion*
+does not help here, because the slot is open and not a hole. Not sure? Print one
+fin holder first and slide it onto the body; if it does not fit, reprint with
+the offset.
+
 **Tips for the TPU fins**
 
 - Print slowly and turn retraction down or off. Direct-drive extruders work best.
