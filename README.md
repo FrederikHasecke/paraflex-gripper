@@ -15,7 +15,7 @@
 [![LeRobot](https://img.shields.io/badge/Software-LeRobot-yellow.svg)](https://github.com/huggingface/lerobot)
 [![Print: PLA + TPU](https://img.shields.io/badge/Print-PLA%20%2B%20TPU%2095A-green.svg)](#printing)
 
-**[Demo](#demo)** · **[Use cases](#use-cases)** · **[Specs](#specifications)** · **[Build it](#build-it)** · **[LeRobot setup](#software-setup-lerobot)** · **[Cite](#citation)**
+**[Use cases](#use-cases)** · **[Specs](#specifications)** · **[Build it](#build-it)** · **[LeRobot setup](#software-setup-lerobot)** · **[Cite](#citation)**
 
 </div>
 
@@ -33,9 +33,9 @@ fitted with soft Fin Ray fingers that conform to the object.
 | [XLeRobot soft fins](https://github.com/Vector-Wangel/XLeRobot/tree/main/hardware) | Angular (one moving jaw) | **Compliant** (TPU Fin Ray) | — | — |
 | [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper) | **Parallel** | Rigid | 54 mm | ≥ 4 kg |
 | [Robonine parallel gripper](https://github.com/roboninecom/SO-ARM100-101-102-Parallel-Gripper) | **Parallel** | Rigid | 84 mm | 120 N |
-| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 50 mm | [~800g](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) <!-- FILL: measured grip force --> |
+| **ParaFlex (this repo)** | **Parallel** | **Compliant** (TPU Fin Ray) | 50 mm | [5.9–8.8 N](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) (kitchen scale) <!-- FILL: measured grip force --> |
 
-<sub>The upstream values come from each project's README. Blank cells mean the project does not publish the value.</sub>
+<sub>The upstream values come from each project's README. A dash means the project does not publish the value.</sub>
 
 **Parallel jaws:**
 
@@ -47,22 +47,12 @@ fitted with soft Fin Ray fingers that conform to the object.
 
 - The fins wrap around round, irregular and fragile objects, which gives a larger contact patch at lower pressure.
 - They forgive a few millimetres of position error. That matters for imitation-learning policies, which are rarely precise.
-- They spread the load on soft items such as fruit, eggs, bags and cloth.
+- They spread the load on soft items such as a raspberry, a sponge, cloth or a dice bag.
 
 **Trade-offs:**
 
-- Small or very thin items are less precise than with rigid fingertips.
 - Holding force on heavy, rigid objects is lower than with rigid parallel jaws, because the fins deflect.
 - TPU fins wear and are a consumable. Expect to reprint them after extensive use.
-
----
-
-## Demo
-
-<div align="center">
-
-**[Watch the full demo (YouTube)](https://www.youtube.com/watch?v=FILL_VIDEO_ID)** <!-- FILL: YouTube ID -->
-</div>
 
 ---
 
@@ -142,22 +132,20 @@ TBD values are not measured yet.
 
 | Parameter | Value |
 |---|---|
-| Jaw motion | Parallel, symmetric |
+| Jaw motion | Parallel, symmetric; the fin tips meet when closed |
 | Full stroke, fin tips (fully open, tip to tip) | 50 mm |
 | Full stroke, base (same as [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper)) | 54 mm |
-| Minimum graspable width | TBD mm |
-| Maximum graspable width | TBD mm |
 | Finger length (free, beyond the holder) / width | 55 / 23.5 mm |
-| Grip force at stall, 12 V | [TBD](https://github.com/FrederikHasecke/paraflex-gripper/issues/2) N |
+| Grip force | 5.9–8.8 N (600–900 g on a kitchen scale, rough; voltage and torque limit not recorded; see [#2](https://github.com/FrederikHasecke/paraflex-gripper/issues/2)) |
 | Maximum payload (rigid cylinder, ⌀ TBD mm) | TBD g |
-| Open → close time, full stroke | 1:29 s |
+| Open → close time, full stroke | 1.29 s |
 | Mass, without servo | TBD g |
 | Mass, with servo | TBD g |
 | Envelope (W × D × H), fully open, without camera mount | 111 × 129 × 70 mm |
 | Fin material | TPU 95A |
 | Body material | PLA / PETG |
 | Actuator | Feetech STS3215 |
-| Wrist camera mount | [compatible with the SO-101 wrist camera mount](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module) | 
+| Wrist camera mount | [compatible with the SO-101 wrist camera mount](https://github.com/TheRobotStudio/SO-ARM100/tree/main/Optional/SO101_Wrist_Cam_Hex-Nut_Mount_32x32_UVC_Module) |
 
 <details>
 <summary><b>Test method</b> (for comparable numbers)</summary>
@@ -185,7 +173,7 @@ TBD values are not measured yet.
 |:-:|---|---|--:|
 | 1 | Feetech STS3215 servo | Stock SO-101 gripper servo; reuse yours | (reused) |
 | 1 | Printed gripper body | [`STL/paraflex-body.stl`](STL/paraflex-body.stl), PLA/PETG | TBD |
-| 1 | Printed drive gear | [`STL/Gripper_Gear.stl`](STL/Gripper_Gear.stl) (unmodified pgripper part), PLA/PETG <!-- FILL: confirm the gear quantity --> | TBD |
+| 1 | Printed drive gear | [`STL/Gripper_Gear.stl`](STL/Gripper_Gear.stl) (unmodified pgripper part), PLA/PETG | TBD |
 | 2 | Printed fin holder | [`STL/paraflex-fin_holder.stl`](STL/paraflex-fin_holder.stl), PLA/PETG | TBD |
 | 2 | Printed soft fin | [`STL/soft_fin.stl`](STL/soft_fin.stl), TPU 95A | TBD |
 | 4 | Screws M3 × 30 mm | For mounting the fins |  |
