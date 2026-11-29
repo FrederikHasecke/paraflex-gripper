@@ -199,6 +199,9 @@ The printed parts and M3 hardware cost a few dollars, under $20 in total
 | Camera mount (optional) | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | >=55° |
 | Soft fin | **TPU 95A** | 2 | 0.2 mm | 2 | 100 % | No |
 
+The drive gear was printed on the fin-holder plate and the camera mount on the
+body plate (see the print orientation below), so each uses that plate's settings.
+
 **Tips for the TPU fins**
 
 - Print slowly and turn retraction down or off. Direct-drive extruders work best.
