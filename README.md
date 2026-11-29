@@ -7,7 +7,7 @@
 **A parallel-jaw gripper with compliant Fin Ray fingers for the SO-101 arm.**
 3D-printed, driven by the stock STS3215 gripper servo, works with LeRobot.
 
-<img src="media/images/hero-demo.gif" alt="ParaFlex on an SO-101: leader and follower arms, the parallel jaws closing, and a servo box, a trading card, a match and a sponge being picked up" width="600">
+<img src="media/images/hero-demo.gif" alt="ParaFlex on an SO-101: leader and follower arms, the parallel jaws closing, and a raspberry, a grain of rice, a sponge and an espresso cup being picked up" width="600">
 
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](LICENSE)
 [![Status: alpha](https://img.shields.io/badge/Status-alpha%20%2F%20WIP-orange.svg)](#roadmap)
