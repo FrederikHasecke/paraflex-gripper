@@ -137,7 +137,7 @@ TBD values are not measured yet.
 | Full stroke, fin tips (fully open, tip to tip) | 50 mm |
 | Full stroke, base (same as [Norma Core pgripper](https://github.com/norma-core/norma-core/tree/main/hardware/pgripper)) | 54 mm |
 | Finger length (free, beyond the holder) / width | 55 / 23.5 mm |
-| Grip force at stall, 12 V | 5.9–8.8 N (600–900 g on a kitchen scale, rough; see [#2](https://github.com/FrederikHasecke/paraflex-gripper/issues/2)) |
+| Grip force | 5.9–8.8 N (600–900 g on a kitchen scale, rough; voltage and torque limit not recorded; see [#2](https://github.com/FrederikHasecke/paraflex-gripper/issues/2)) |
 | Maximum payload (rigid cylinder, ⌀ TBD mm) | TBD g |
 | Open → close time, full stroke | 1.29 s |
 | Mass, without servo | TBD g |
