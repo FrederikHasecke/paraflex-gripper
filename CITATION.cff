@@ -2,6 +2,8 @@ cff-version: 1.2.0
 message: "If you use ParaFlex Gripper in your work, please cite it as below and credit the upstream projects listed in the README."
 title: "ParaFlex Gripper: A Parallel, Compliant Gripper for the SO-101 Arm"
 type: software
+version: "0.1"
+date-released: "2026-12-01"
 authors:
   - family-names: Hasecke
     given-names: Frederik
