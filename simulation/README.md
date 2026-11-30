@@ -115,15 +115,13 @@ python -m mujoco.viewer --mjcf=simulation/scene_so101_paraflex.xml
 
 [`media/videos/sim-raspberry.webm`](../media/videos/sim-raspberry.webm) (12 s,
 960 × 720, shown in the root README as a GIF) picks a raspberry from one plate
-and places it on the other, with the wrist-camera view inset. The clip and
-`scene_raspberry.xml` were made with the earlier `fin_E_mpa` of 10 MPa; the
-forces below are from that model.
+and places it on the other, with the wrist-camera view inset.
 
 - **Raspberry.** A rigid core with 46 drupelet spheres (about 26 × 26 × 28 mm,
   5 g), each on three sprung slide joints, so the berry squishes where it is
   touched and springs back.
 - **Gentle grasp.** The gripper closes to 30 %, not 0 %: each fin squeezes
-  with about 1.5 N (4.3 N at 0 %) and bends about 3 mm at the tip.
+  with about 1.2 N (3.4 N at 0 %) and bends about 3.5 mm at the tip.
 - **Motion.** A small IK on the `gripperframe` site, with smooth position
   targets like a teleoperated or scripted LeRobot run. The fingers point
   straight down at the plates and tilt 40° while lifted, because with them
