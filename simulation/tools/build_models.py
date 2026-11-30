@@ -101,9 +101,14 @@ PARAMS = dict(
     fin_holder_x_mm=44.0,
     fin_rib_stride=2,
     # Effective Young's modulus of the printed TPU 95A walls [MPa]. ESTIMATE,
-    # calibrated so that the holders reach ~1-2 % on a 30 mm object at
-    # grip_force_n, as on the real gripper. Datasheet TPU 95A: ~25-60 MPa.
-    fin_E_mpa=10.0,
+    # fitted to a video of the real gripper closing at 0 % on a fixed 38 mm
+    # cylinder (2026-11-25): at the stall the holders were 3.0 +- 0.1 mm per
+    # jaw from "fin tips touching", read from the fin screws (scale from their
+    # CAD spacing), with the cylinder axis about 61 mm along the finger axis.
+    # The sim reaches 3.0 mm at 7 MPa. The fit spans ~4.5-10 MPa over the
+    # cylinder position (60.8 +- 1 mm) and the grip force (5.9-8.8 N), so it
+    # is only as good as grip_force_n. Datasheet TPU 95A: ~25-60 MPa.
+    fin_E_mpa=7.0,
     fin_damping_time=0.004,   # s, joint damping = stiffness x this
     fin_dt_ref=0.002,         # s, largest timestep the fin hinges must handle
     fin_solref=[0.005, 1.0],
@@ -450,7 +455,7 @@ def fin_model(p=PARAMS):
 
 def add_paraflex_assets(spec: mujoco.MjSpec) -> None:
     lay, skin = fin_model()
-    fin_ray.add_fin_assets(spec, lay)
+    fin_ray.add_fin_assets(spec, lay, skin[3])
     for m in PARAFLEX_MESHES:
         if m == "soft_fin":   # MJCF: the fin is a skin on the Fin Ray linkage
             continue

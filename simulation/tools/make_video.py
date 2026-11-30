@@ -23,8 +23,8 @@ SIM = Path(__file__).resolve().parents[1]
 ROOT = SIM.parent
 ARM = ["shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll"]
 # Gentle grasp: close to 30 % of the calibrated range, not 0 %. The Fin Ray
-# fins then squeeze the raspberry with about 1.5 N; at 0 % it would be about
-# 4.3 N, enough to crush one. The ctrl values are derived from the model's
+# fins then squeeze the raspberry with about 1.2 N; at 0 % it would be about
+# 3.4 N, enough to crush one. The ctrl values are derived from the model's
 # gripper actuator range in plan(), so they follow a recalibration.
 GRASP_FRACTION = 0.30
 

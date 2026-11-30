@@ -297,7 +297,7 @@ Recorded a dataset with ParaFlex? Tag it `paraflex` on the Hub and open a PR to 
 
 <div align="center">
 <img src="media/images/sim-raspberry.gif" alt="MuJoCo simulation: SO-101 with ParaFlex picking up a soft raspberry and placing it on another plate, wrist-camera view inset" width="480">
-<br><sub>MuJoCo: the Fin Ray fins bend around a soft raspberry in a gentle 30 % grasp (about 1.5 N per fin), with the wrist-camera view inset. <a href="media/videos/sim-raspberry.webm">WebM</a></sub>
+<br><sub>MuJoCo: the Fin Ray fins bend around a soft raspberry in a gentle 30 % grasp (about 1.2 N per fin), with the wrist-camera view inset. <a href="media/videos/sim-raspberry.webm">WebM</a></sub>
 </div>
 
 [`simulation/`](simulation/) has first-draft MJCF and URDF models of the
