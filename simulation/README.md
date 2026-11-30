@@ -67,10 +67,14 @@ python -m mujoco.viewer --mjcf=simulation/scene_so101_paraflex.xml
     stands for.
 
   Pressing the face bends the tip toward the object, as on the real fin. The
-  only stiffness parameter, `fin_E_mpa`, is 10 MPa, so the holders give the
-  same reading as the real gripper: 1.7 % around a 30 mm box. That is below
-  the datasheet value for TPU 95A (about 25–60 MPa); the pin mount and print
-  anisotropy end up in this number. The fins collide with each other and
+  only stiffness parameter, `fin_E_mpa`, is 7 MPa (an estimate). It is fitted
+  to a video of the real gripper closing at 0 % on a fixed 38 mm cylinder:
+  at the stall the holders were 3.0 ± 0.1 mm per jaw from "fin tips
+  touching", read from the fin screws, and the sim reaches 3.0 mm at 7 MPa.
+  The fit spans about 4.5–10 MPa over the uncertain cylinder position and the
+  rough grip force (5.9–8.8 N). That is below the datasheet value for
+  TPU 95A (about 25–60 MPa); the pin mount and print anisotropy end up in
+  this number. The fins collide with each other and
   with objects using `contype`/`conaffinity` bit 1 or 2, not with their own
   parts or the carriers (`FIN_BITS`, `CARRIER_BITS` in `fin_ray.py`).
 
@@ -86,10 +90,9 @@ python -m mujoco.viewer --mjcf=simulation/scene_so101_paraflex.xml
   armature, damping and friction are reflected onto the jaw through it.
 - **Grip force.** Closing the real gripper on a kitchen scale reads
   600–900 g (5.9–8.8 N). The actuator torque is capped at 0.172 N·m, which
-  gives `grip_force_n` = 7.4 N between the fins; the servo friction lets the
-  squeeze settle between 5.2 and 9.6 N per fin, like the spread of the scale
-  readings. At friction 1.0 the sim lifts a 1.5 kg box (it slips about 2 cm)
-  and drops 2 kg.
+  gives `grip_force_n` = 7.4 N between the fins. On the 30 mm test box the
+  squeeze settles at 6.3–6.6 N, and at friction 1.0 the sim lifts 1 kg and
+  drops 1.5 kg (`check_models.py`).
 - **Contact.** The fin friction of 1.0 is an estimate: XLeRobot uses 1.0 on
   its rigid jaws in MuJoCo and 2.0 in ManiSkill. A `solimp` close to 1, won
   over the other geom by `solmix`, keeps the 1 g fin segments from sinking
@@ -112,7 +115,9 @@ python -m mujoco.viewer --mjcf=simulation/scene_so101_paraflex.xml
 
 [`media/videos/sim-raspberry.webm`](../media/videos/sim-raspberry.webm) (12 s,
 960 × 720, shown in the root README as a GIF) picks a raspberry from one plate
-and places it on the other, with the wrist-camera view inset.
+and places it on the other, with the wrist-camera view inset. The clip and
+`scene_raspberry.xml` were made with the earlier `fin_E_mpa` of 10 MPa; the
+forces below are from that model.
 
 - **Raspberry.** A rigid core with 46 drupelet spheres (about 26 × 26 × 28 mm,
   5 g), each on three sprung slide joints, so the berry squishes where it is
