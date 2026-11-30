@@ -231,7 +231,7 @@ the offset.
 | 5 | <img src="media/images/assembly-05.jpg" width="320" alt="Assembly step 5"> | Mesh the gear between both fin holders, slide the three parts onto the body from the side and centre them. |
 | 6 | <img src="media/images/assembly-06.jpg" width="320" alt="Assembly step 6"> | Screw the gear onto the servo horn with 4 screws. |
 | 7 | <img src="media/images/assembly-07.jpg" width="320" alt="Assembly step 7"> | Attach the fins with the M3 × 30 screws and nuts. |
-| 8 | <img src="media/images/assembly-08.jpg" width="320" alt="Assembly step 8"> | Route the cable. |
+| 8 | <img src="media/images/assembly-08.jpg" width="320" alt="Assembly step 8"> | Plug the cable into the rear servo socket next to the small protrusion at the back of the body. Bend it sharply right behind the plug, push it on its edge into the gap in the protrusion and lead it up to the wrist. |
 
 ---
 
