@@ -55,7 +55,7 @@
         <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_pla" mesh="paraflex_finger_carrier"/>
         <geom name="paraflex_left_carrier_collision" quat="1 0 0 0" type="mesh" contype="16" conaffinity="3" group="3" mass="0.012" material="paraflex_pla" mesh="paraflex_finger_carrier"/>
         <geom name="paraflex_left_fin_root" quat="1 0 0 0" type="mesh" contype="4" conaffinity="11" condim="4" group="3" friction="1 0.02 0.001" solmix="100" solref="0.005" solimp="0.95 0.99" mass="0.00550438" material="paraflex_tpu" mesh="paraflex_fin_root"/>
-        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_tpu" mesh="paraflex_soft_fin_root"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_tpu" mesh="paraflex_soft_fin_root"/>
         <body name="paraflex_left_fin_front0" pos="0.0438846 0.0329132 0.035191">
           <joint name="paraflex_left_fin_front_stretch" type="slide" solreflimit="0.004" solimplimit="0.99 0.999" stiffness="3914.18" range="-0.004 0.004" armature="0.173963" damping="15.6567" axis="0.985653 -0.168787 0" limited="true"/>
           <joint name="paraflex_left_fin_front0" solreflimit="0.004" solimplimit="0.99 0.999" stiffness="0.00619744" range="-0.6 0.6" armature="2.75442e-07" damping="2.47898e-05" limited="true"/>
@@ -172,7 +172,7 @@
         <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_pla" mesh="paraflex_finger_carrier"/>
         <geom name="paraflex_right_carrier_collision" quat="1 0 0 0" type="mesh" contype="16" conaffinity="3" group="3" mass="0.012" material="paraflex_pla" mesh="paraflex_finger_carrier"/>
         <geom name="paraflex_right_fin_root" quat="1 0 0 0" type="mesh" contype="8" conaffinity="7" condim="4" group="3" friction="1 0.02 0.001" solmix="100" solref="0.005" solimp="0.95 0.99" mass="0.00550438" material="paraflex_tpu" mesh="paraflex_fin_root"/>
-        <geom quat="1 0 0 0" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_tpu" mesh="paraflex_soft_fin_root"/>
+        <geom type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_tpu" mesh="paraflex_soft_fin_root"/>
         <body name="paraflex_right_fin_front0" pos="0.0438846 0.0329132 0.035191">
           <joint name="paraflex_right_fin_front_stretch" type="slide" solreflimit="0.004" solimplimit="0.99 0.999" stiffness="3914.18" range="-0.004 0.004" armature="0.173963" damping="15.6567" axis="0.985653 -0.168787 0" limited="true"/>
           <joint name="paraflex_right_fin_front0" solreflimit="0.004" solimplimit="0.99 0.999" stiffness="0.00619744" range="-0.6 0.6" armature="2.75442e-07" damping="2.47898e-05" limited="true"/>

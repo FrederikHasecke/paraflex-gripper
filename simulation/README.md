@@ -18,10 +18,9 @@ still need to be measured on a real gripper.
 `export_meshes.py` writes `assets/paraflex/` from the `.blend`.
 `build_models.py` writes the MJCF and URDF files, `assets/so101/` and
 `camera_default.json`; `make_video.py` writes `scene_raspberry.xml`. Change
-the tools or the `.blend`, not the output. The exception is
-`assets/paraflex/soft_fin_root.stl`, the rigid fin root, cut by hand from
-`soft_fin.stl`: if you change `fin_holder_x_mm`, cut it again so it still
-meets the fin skin.
+the tools or the `.blend`, not the output. `assets/paraflex/soft_fin_root.stl`
+(the rigid fin root) is also written by `build_models.py`: it is the part of
+`soft_fin.stl` the fin skin leaves out, open where the skin continues it.
 
 ```bash
 blender -b BLEND/paraflex-gripper.blend --python simulation/tools/export_meshes.py
