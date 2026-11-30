@@ -111,7 +111,7 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
 | Closing on a box | Fin deflection close-up |
 |:-:|:-:|
 | <img src="media/images/mechanism.gif" alt="The jaws closing in parallel on a servo box while the fins bend around it" width="360"> | <img src="media/images/fin-ray.gif" alt="Close-up of both Fin Ray fins closing on a round black object, wrapping around it and opening again" width="360"> |
-| Both jaws travel in parallel, driven by one servo; the fins bend around the servo box as it is squeezed (2×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
+| Both jaws travel in parallel, driven by one servo; the fins bend around the servo box as it is squeezed (2×). <a href="media/videos/mechanism.webm">WebM</a> | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). <a href="media/videos/fin-ray.webm">WebM</a> |
 
 <div align="center">
 <img src="media/images/render-section.png" alt="Section through the pinion meshing with the racks of both fin holders, and a section through a Fin Ray fin" width="640">
