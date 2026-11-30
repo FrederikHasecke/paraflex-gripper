@@ -111,7 +111,7 @@ Clips are cut to the successful attempt and sped up as marked in each clip.
 | Closing on a box | Fin deflection close-up |
 |:-:|:-:|
 | <img src="media/images/mechanism.gif" alt="The jaws closing in parallel on a servo box while the fins bend around it" width="360"> | <img src="media/images/fin-ray.gif" alt="Close-up of both Fin Ray fins closing on a round black object, wrapping around it and opening again" width="360"> |
-| Both jaws travel in parallel, driven by one servo; the fins bend around the servo box as it is squeezed (2×). | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). |
+| Both jaws travel in parallel, driven by one servo; the fins bend around the servo box as it is squeezed (2×). <a href="media/videos/mechanism.webm">WebM</a> | When pushed at a point, the fin bends *toward* the load instead of away from it (the Fin Ray effect). <a href="media/videos/fin-ray.webm">WebM</a> |
 
 <div align="center">
 <img src="media/images/render-section.png" alt="Section through the pinion meshing with the racks of both fin holders, and a section through a Fin Ray fin" width="640">
@@ -231,7 +231,7 @@ the offset.
 | 5 | <img src="media/images/assembly-05.jpg" width="320" alt="Assembly step 5"> | Mesh the gear between both fin holders, slide the three parts onto the body from the side and centre them. |
 | 6 | <img src="media/images/assembly-06.jpg" width="320" alt="Assembly step 6"> | Screw the gear onto the servo horn with 4 screws. |
 | 7 | <img src="media/images/assembly-07.jpg" width="320" alt="Assembly step 7"> | Attach the fins with the M3 × 30 screws and nuts. |
-| 8 | <img src="media/images/mount-so101.jpg" width="320" alt="Assembly step 8"> | Route the cable. |
+| 8 | <img src="media/images/assembly-08.jpg" width="320" alt="Assembly step 8"> | Route the cable. |
 
 ---
 
