@@ -7,6 +7,9 @@
 | [`paraflex-fin_holder.stl`](paraflex-fin_holder.stl) | Fin holder (×2) | Remix of Norma Core `Gripper_Jaw.stl` with the XLeRobot fin mount |
 | [`soft_fin.stl`](soft_fin.stl) | Soft fin (×2, TPU) | Remix of XLeRobot `SO101_soft_fin.stl` |
 | [`SO-ARM101_camera_wrist_mount.stl`](SO-ARM101_camera_wrist_mount.stl) | Optional camera mount | Unmodified SO-101 part |
+| [`soft_fin-magnet_3x2.stl`](soft_fin-magnet_3x2.stl) | Optional soft fin with a magnet slot (TPU), for the Hall-sensor ear. Takes a 3 × 2 mm N52 disc standing on edge, faces across the back wall. Pause the print above 12.40 mm, insert the disc with the marked face toward the fin's back, resume. Not yet printed or tested. | Remix of XLeRobot `SO101_soft_fin.stl` |
+| [`soft_fin-magnet_3x2_open.stl`](soft_fin-magnet_3x2_open.stl) | Optional soft fin with an open magnet pocket (TPU), for printers that cannot pause. Same 3 × 2 mm N52 disc and position as `soft_fin-magnet_3x2.stl`. Push the disc, marked face out, through the 3.1 × 2.35 mm slot on the fin's back until it snaps behind the lips above and below it; a drop of CA gel is optional. The lips are steps in print height, sized for 0.2 mm layers. Not yet printed or tested. | Remix of XLeRobot `SO101_soft_fin.stl` |
+| [`paraflex-sensor_ear.stl`](paraflex-sensor_ear.stl) | Optional Hall-sensor ear (×1 per sensing fin, PLA). Holds an Adafruit TMAG5273 breakout (#6490) over the fin's back wall without screws: tuck the board's root-side edge onto the two ramps, then press the tip side until both hooks click. Release by pushing the hooks outward. Clamps to the fin holder's nut-trap side with the two fin screws (M3 × 40 instead of M3 × 30). Print with the nut recesses on the bed, no supports. Not yet printed or tested. | New ParaFlex part |
 
 Each upstream-derived file has a companion `<file>.changes.md` with its
 source, pinned revision, license and modifications. Keep these notices when
