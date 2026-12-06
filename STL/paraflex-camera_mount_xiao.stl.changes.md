@@ -15,8 +15,9 @@ Gripper contributors.
 - Added a snap-in pocket for a Seeed XIAO RP2040 (21 × 17.8 mm) on the
   front face of the middle arm, below the camera: a raised platform under
   the middle of the board, fixed stops and two corner ledges at the USB end,
-  fixed stops and a cantilever hook at the far end. The 14 edge pads stay
-  uncovered for soldering. The USB-C socket faces the side of the mount.
+  fixed stops and a snap hook at the far end. The hook is a tapered post
+  through a slot in the arm, rooted on a boss behind the arm, so it bends
+  along the print layers. The 14 edge pads stay uncovered for soldering. The USB-C socket faces the side of the mount.
 - The rest of the mesh and its coordinate frame are unchanged.
 
 ## Tools
