@@ -6,8 +6,8 @@ simulation meshes. Record each remixed part's source and modifications in the
 `.changes.md` beside its STL; see [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 `paraflex-touch-sensor.blend` holds the optional touch-sensor parts (the
-Hall-sensor ear, the two magnet fins and the camera mount with the XIAO
-pocket) in the same assembly frame, with the gripper linked from
+Hall-sensor ear and its screw variant, the two magnet fins and the camera
+mount with the XIAO pocket) in the same assembly frame, with the gripper linked from
 `paraflex-gripper.blend` for context. Their build scripts are text blocks in
 the file. Export the parts to `STL/` in their print frames with:
 
