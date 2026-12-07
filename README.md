@@ -193,11 +193,11 @@ The printed parts and M3 hardware cost a few dollars, under $20 in total
 
 | Part | Material | Qty | Layer | Walls | Infill | Supports |
 |---|---|:-:|---|:-:|:-:|:-:|
-| Body | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | >=55° |
-| Fin holder | PLA / PETG | 2 | 0.2 mm | 2 | 20 % | No |
-| Drive gear | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | No |
-| Camera mount (optional) | PLA / PETG | 1 | 0.2 mm | 2 | 20 % | >=55° |
-| Soft fin | **TPU 95A** | 2 | 0.2 mm | 2 | 100 % | No |
+| Body | PLA / PETG | 1 | 0.2 mm | 2 | 20 % gyroid | >=55° |
+| Fin holder | PLA / PETG | 2 | 0.2 mm | 2 | 20 % gyroid | No |
+| Drive gear | PLA / PETG | 1 | 0.2 mm | 2 | 20 % gyroid | No |
+| Camera mount (optional) | PLA / PETG | 1 | 0.2 mm | 2 | 20 % gyroid | >=55° |
+| Soft fin | **TPU 95A** | 2 | 0.2 mm | 2 | 20 % gyroid | No |
 
 The drive gear was printed on the fin-holder plate and the camera mount on the
 body plate (see the print orientation below), so each uses that plate's settings.
