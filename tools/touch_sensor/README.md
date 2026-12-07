@@ -18,9 +18,8 @@ checked on a board.
   magnet fin per sensing fin, and `paraflex-camera_mount_xiao.stl`.
 - Adafruit TMAG5273 breakout (#6490) per ear, Seeed XIAO RP2040, STEMMA QT
   cable per ear.
-- One or more test objects, **not magnetic** (wood, plastic, a printed PLA
-  cylinder; no steel screwdriver shafts or pliers), rigid, about 10–20 mm wide.
-  A soft one (foam) as a second object is optional.
+- One obstacle of known width, **not magnetic** (wood, plastic, a printed PLA
+  cylinder; no steel screwdriver shafts or pliers), rigid, about 15–25 mm wide.
 - A pen to mark the contact points on the fin's gripping face.
 - Python 3 with `numpy` and `pyserial`; `matplotlib` for `--plot`.
 
@@ -55,7 +54,9 @@ python tools/touch_sensor/calibrate.py check --servo-port /dev/ttyACM0
 ```
 
 It lists the sensors by bus (`D4D5`, `D6D7`), the field, its noise and the
-servo state. Expect a few mT on the sensor over its fin's magnet. Below 1 mT
+servo state. Expect roughly 10 mT on the sensor over its fin's magnet
+(ESTIMATE: on-axis field of a 3 × 2 mm N52 disc about 5 mm from the Hall
+element, not measured). Below 1 mT
 the magnet is missing or far off; near the range end the sensor saturates.
 It also warns if the gripper's torque settings differ from what LeRobot sets
 (`Max_Torque_Limit` 500, `Protection_Current` 250, `Overload_Torque` 25): then
@@ -65,46 +66,73 @@ the stall during calibration would not match normal use. Connect once with
 ## The sequence
 
 ```bash
-python tools/touch_sensor/calibrate.py record --out fin_touch_run1 --plot
+python tools/touch_sensor/calibrate.py record --object-mm 18 --out fin_touch_run1 --plot
 ```
 
 Before you start:
 
-1. Put the arm in the pose you grip in, with the jaws clear of the table and
-   any steel. The script holds every joint at its present position.
-2. Mark the contact points on the gripping face of each sensing fin, measured
-   from the tip: by default `tip` 10 mm, `mid` 25 mm and `root` 40 mm
-   (`--locations tip:10,mid:25,root:40`). The fin reaches about 55 mm past
-   the fin holder, so `root` stays clear of the holder and the ear. Add or
-   move points with `--locations`.
+1. Put the arm in a pose with the jaws clear of the table and any steel. The
+   script holds every joint at its present position and opens the gripper.
+2. Mark the points on the gripping face of each fin, measured from the tip:
+   by default `tip` 5, `upper` 15, `mid` 30 and `root` 45 mm
+   (`--points tip:5,upper:15,mid:30,root:45`, tip first, root last). The fin
+   reaches about 55 mm past the fin holder (Blender scene), so `root` sits
+   about 10 mm in front of the holder.
+3. Have one obstacle ready: rigid, not magnetic, about 15–25 mm wide. Pass its
+   width with `--object-mm`: the gripper then slows down before it reaches it.
+   Without it the gripper slows down only once the servo feels the contact.
 
-The script then asks for each step and waits for Enter (`s` skips one, `q`
-stops and keeps what was recorded):
+Each stage waits for Enter (`s` skips a placement, `q` stops and keeps what
+was recorded). Left and right are as seen from behind the gripper, camera on
+top.
 
-1. **Free sweeps** (×`--repeats`, default 3). Nothing between the fins. The
-   gripper opens to 100 %, closes in 1 % steps to 0 %, holds there 2 s and opens
-   again in 1 % steps. This gives the field without contact at every jaw
-   position: it changes as the jaws move because the other fin's magnet and
-   the servo move relative to the sensor. At the end the fins press into each
-   other; those steps are left out of the baseline.
-2. **Arm poses** (20 s, `--pose-s 0` skips it). Joints 1–5 go limp: hold the
-   arm and turn the wrist through the poses you work in. The Earth's field
-   and steel nearby shift the reading as the sensor turns; the contact
-   threshold must stay above that. The gripper stays open and holds.
-3. **Squeezes** (each object × each point × `--repeats`). Hold the object
-   upright between the fins with its middle on the mark, lightly: both jaws
-   close by the same amount, so they centre it. The gripper runs the same
-   sweep as in 1: from no contact, through first touch, to full stall at 0 %
-   and back. The repeats are the outer loop, so drift over the session spreads
-   over all points.
+1. **Which fin is which.** Press Enter, then press the left fin with a finger
+   and let go. The sensor that moves is the left fin's. With one ear and no
+   change, the sensing fin is the right one.
+2. **Baseline, arm moving** (`--baseline-s`, 45 s). Joints 1–5 go limp and the
+   gripper opens and closes on its own between 100 % and 15 %
+   (`--baseline-min-pct`; the fin tips meet near 6 %). Hold the arm away from
+   the fins and move it around a lot: turn the wrist, swing it, stop hard.
+   Nothing may touch the fins. This records, at 100 Hz:
+   - the field with no contact at every jaw position (the other fin's magnet
+     moves with the jaws),
+   - how much the arm pose moves the reading (the Earth's field, steel
+     nearby; the part slower than 0.5 s),
+   - how much the fins' own inertia and the sensor noise move it (the rest),
+   - which way round each fin's magnet is (below).
+3. **Squeezes.** For each placement, hold the obstacle lightly where asked:
+   the jaws close by the same amount, so they centre it.
+   - Straight: the obstacle's middle on the same mark on both fins, for
+     `tip`, `upper`, `mid` and `root`.
+   - Diagonal: across the gap, on the left fin at `root` and the right fin at
+     `tip`, then the other way round.
 
-At the defaults one sweep takes about 55 s (101 steps × 0.25 s each way,
-2 s hold), so 3 free sweeps and 9 squeezes take about 11 minutes. `--dwell`
-and `--step-pct` trade time for resolution.
+   The gripper closes from 100 % in 2 % steps, then in 0.5 % steps
+   (`--step-pct`) with 0.3 s each (`--dwell`) from shortly before contact,
+   until the jaw stops moving (stall). It then goes to 0 %, holds there 3 s
+   (`--hold-s`), and opens in 0.5 % steps from the stall point until the jaw
+   follows again, then in 2 % steps.
 
-Every step is written to `<out>/steps.csv` (command, servo position, load,
-current, temperature, and the field mean and spread per sensor) with the run's
-settings in `meta.json`, after each sweep, so an aborted run keeps its data.
+You do not need to tell the script when contact starts or ends: it reads that
+from the servo afterwards. The Enter presses only tell it which placement
+comes next.
+
+The run writes `<out>/meta.json`, `baseline_hall.csv` (every sample),
+`baseline_servo.csv` (gripper and joint positions at about 50 Hz) and
+`steps.csv` (one row per step: command, servo position, load, current,
+temperature, and each sensor's field mean and spread). `steps.csv` is saved
+after each squeeze, so an aborted run keeps its data.
+
+### Magnet orientation
+
+The fins only need their magnets the same way round, and even that is not
+required. With the gripper open, each fin's own magnet dominates its
+sensor's Z axis. The script calls a positive Bz the default (+1) and a
+negative one reversed (−1). It prints the result after the baseline and
+stores it in `fin_touch.json` as each fin's `polarity`. Every reading is
+multiplied by it, so a reversed magnet needs no rework and both fins give
+the same numbers. Which physical pole faces the sensor at +1 is FILL: not
+yet checked on a board.
 
 ## The fit
 
@@ -114,55 +142,66 @@ settings in `meta.json`, after each sweep, so an aborted run keeps its data.
 python tools/touch_sensor/calibrate.py fit fin_touch_run1 --plot
 ```
 
-For each sensor it writes `fin_touch_<bus>.json` (and a PNG with `--plot`):
+It writes one `fin_touch.json` for the gripper, with a section per fin (and
+`fin_touch.png` with `--plot`):
 
-- **Contact from the servo.** The servo's position tells when the jaw stops
-  following the command. This is the reference for "in contact" and for the
-  squeeze: jaw travel past first touch, per jaw, at 11.60 mm per servo
-  radian (jaw travel / servo travel from [`simulation/README.md`](../../simulation/README.md)).
-- **Baseline** `B0(pos)`: the free-sweep field per jaw position.
-  `dB = B − B0(pos)` is what bending the fin adds.
+- **Contact from the servo.** The jaw stops following the command at
+  contact. This is the reference for "in contact" and for the squeeze: jaw
+  travel past first touch, per jaw, at 11.60 mm per servo radian (jaw travel
+  / servo travel from [`simulation/README.md`](../../simulation/README.md)).
+- **Baseline** `B0(pos)`: the field with no contact per jaw position, from
+  stage 2. `dB = B − B0(pos)` is what bending the fin adds.
 - **Contact threshold**: `--margin` (1.5) × the 99th percentile of `|dB|`
-  over the free sweeps and the arm poses.
-- **Per point**: the direction of `dB` (unit vector) and two monotone tables,
-  `|dB|` → servo load above free motion and `|dB|` → squeeze. A live reading
-  takes the point whose direction is closest and reads its tables.
+  while the arm moved in stage 2.
+- **Per point**, from the straight squeezes: the direction of `dB` (unit
+  vector) and two monotone tables, `|dB|` → servo load above free motion and
+  `|dB|` → squeeze. A live reading takes the point whose direction is closest
+  and reads its tables.
 - **Newtons, only if you measured them**: `--stall-force-n` with the grip
   force you measured at 0 % (for example on a kitchen scale) scales the load
   linearly. Without it the force stays in servo load units (0.1 % of the
   servo's maximum torque), which is a torque reading through the rack and
   pinion, not a force measurement.
 
-The report shows how well this works on your fins:
+The diagonal squeezes are not fitted; they test the fit. Both fins carry the
+same force there (one servo, the obstacle between them) but are touched at
+different points, so they show whether the location guess and the load
+tables hold when location and force do not move together.
+
+The report, per fin:
 
 | Line | Read it as |
 |---|---|
-| `rows above threshold before servo contact` | should be 0; otherwise noise, a magnetic object or drift |
-| `detected ±n steps vs servo` | the Hall sensor sees the touch n steps after (+) or before (−) the servo |
-| `fit_on_closing` | errors on the data it was fitted to |
-| `fit_on_opening (hysteresis)` | the same tables applied while the gripper opens: how far the release path differs from the squeeze |
-| `held-out repeat` | fitted without one repeat, tested on it: the number to trust |
+| `magnet polarity` | +1 default, −1 reversed and handled |
+| `arm motion, p99 \|dB\|` | how far the reading moves without contact: pose + inertia/noise, and the threshold set from it |
+| `rows above threshold before servo contact` | should be 0; otherwise a magnetic obstacle or drift |
+| `sensor +n steps later, squeeze …` | how far the jaw went past first touch before the sensor crossed the threshold |
+| `straight (fitted)` | errors on the data it was fitted to |
+| `straight, opening (hysteresis)` | the same tables while the gripper opens: how far the release path differs |
+| `diagonal (not fitted)` | the test: load error and location hits on squeezes it has not seen |
+| `left/right directions agree` | with two ears: 1.0 = both fins read alike after the polarity |
 
-If the three points' directions are nearly the same, the location guess is
-not reliable and the load tables of the points will disagree; use the
-`load_pooled` value instead.
+If the points' directions are nearly the same, the location guess is not
+reliable and the load tables of the points will disagree; use `load_pooled`
+instead.
 
 ## Using a calibration
 
 ```python
-from model import FinTouch            # tools/touch_sensor on the path
+from model import load_calibration    # tools/touch_sensor on the path
 
-touch = FinTouch("fin_touch_run1/fin_touch_D4D5.json")
-r = touch.update(b_mT, gripper_pos_ticks)  # field of that sensor, Present_Position
+fins, cal = load_calibration("fin_touch_run1/fin_touch.json")
+r = fins["left"].update(b_raw_mT, gripper_pos_ticks)  # that fin's sensor as streamed, Present_Position
 # r["contact"], r["location"], r["load"], r["squeeze_mm"], r["force_n"] (with --stall-force-n)
 ```
 
-`calibrate.py live <cal.json>` prints the same live, reading the gripper
-position from the servo.
+Each fin's section names its sensor's bus (`D4D5` or `D6D7`) and applies its
+polarity itself. `calibrate.py live fin_touch.json` prints both fins live,
+reading the gripper position from the servo.
 
-The baseline is tied to the arm pose range of the calibration and to the
-sensor's offset at the time; re-run the sequence after re-mounting an ear,
-changing a fin or if `live` shows contact with nothing touching.
+The baseline is tied to the sensor's offset at the time; re-run the sequence
+after re-mounting an ear, changing a fin or if `live` shows contact with
+nothing touching.
 
 ## Tests
 
