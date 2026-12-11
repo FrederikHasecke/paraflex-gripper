@@ -7,6 +7,9 @@
 | [`paraflex-fin_holder.stl`](paraflex-fin_holder.stl) | Fin holder (×2) | Remix of Norma Core `Gripper_Jaw.stl` with the XLeRobot fin mount |
 | [`soft_fin.stl`](soft_fin.stl) | Soft fin (×2, TPU) | Remix of XLeRobot `SO101_soft_fin.stl` |
 | [`SO-ARM101_camera_wrist_mount.stl`](SO-ARM101_camera_wrist_mount.stl) | Optional camera mount | Unmodified SO-101 part |
+| [`paraflex-camera_mount_xiao.stl`](paraflex-camera_mount_xiao.stl) | Optional camera mount with a snap-in pocket for a Seeed XIAO RP2040 (Hall-sensor option), in place of `SO-ARM101_camera_wrist_mount.stl`. Solder the wires to the XIAO's edge pads first; the pads stay uncovered. Slide the USB end under the two corner ledges, then press the far end down until the hook clicks. Print it on its side as stored (USB side down, supports from 55°): the snap hook bends along the layers and prints without support; the two far stops (only under their 0.9 mm board-contact strip) and parts of the upstream mount still need some. Not yet printed or tested. | Remix of SO-101 `SO-ARM101_camera_wrist_mount.stl` |
+| [`soft_fin-rnew.stl`](soft_fin-rnew.stl) | Optional soft fin (TPU) for the Hall-sensor ear, with a pocket for a stack of four 3 × 2 mm N52 discs along the fin near the root. Stack the discs, push them in through the channel at the root corner until they stop, and glue them so the stack acts as one piece. Print it lying on its −z side face (the lowest z in the file), so the pocket's teardrop roof points up. Not yet printed or tested. | Remix of XLeRobot `SO101_soft_fin.stl` |
+| [`paraflex-sensor_ear.stl`](paraflex-sensor_ear.stl) | Optional Hall-sensor ear (PLA), holds an Adafruit TMAG5273 breakout (#6490) tilted 30° over the root of `soft_fin-rnew.stl`. Mounting and print orientation: FILL. Not yet printed or tested. | New ParaFlex part |
 
 Each upstream-derived file has a companion `<file>.changes.md` with its
 source, pinned revision, license and modifications. Keep these notices when
