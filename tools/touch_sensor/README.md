@@ -31,7 +31,8 @@ checked on a board.
 - One obstacle of known width, **not magnetic** (wood, plastic, a printed PLA
   cylinder; no steel screwdriver shafts or pliers), rigid, about 15–25 mm wide.
 - A pen to mark the contact points on the fin's gripping face.
-- Python 3 with `numpy` and `pyserial`; `matplotlib` for `--plot`.
+- Python 3 and [uv](https://docs.astral.sh/uv/). `calibrate.py` declares its
+  packages (`numpy`, `pyserial`, `matplotlib`) inline, so `uv run` installs them.
 
 ## Wiring and firmware
 
@@ -39,16 +40,16 @@ Solder the STEMMA QT cable to the XIAO's edge pads: red to 3V3, black to GND,
 blue (SDA) to D4, yellow (SCL) to D5. A second ear goes to the same 3V3/GND and
 to D6 (SDA) and D7 (SCL), so both boards keep their default address.
 
+<img src="https://files.seeedstudio.com/wiki/XIAO-RP2040/img/XIAO_RP2040_front_pinout.png" alt="Seeed XIAO RP2040 front pinout" width="600">
+
+XIAO RP2040 pinout, front side (image: Seeed Studio wiki).
+
 Flash MicroPython for the XIAO RP2040 (micropython.org, board
 `SEEED_XIAO_RP2040`: hold BOOT, plug in, copy the `.uf2`), then copy the
-firmware:
+firmware with [uv](https://docs.astral.sh/uv/):
 
 ```bash
-pip install mpremote numpy pyserial matplotlib
-```
-
-```bash
-mpremote cp tools/touch_sensor/firmware/main.py :main.py
+uvx mpremote cp tools/touch_sensor/firmware/main.py :main.py
 ```
 
 It streams `D,<ms>,<Bx>,<By>,<Bz>,<temp>,...` at 100 Hz, one group per sensor.
@@ -60,7 +61,7 @@ LeRobot calibration file are options (`--hall-port`, `--servo-port`,
 `--calibration`, see `--help`).
 
 ```bash
-python tools/touch_sensor/calibrate.py check --servo-port /dev/ttyACM0
+uv run tools/touch_sensor/calibrate.py check --servo-port /dev/ttyACM0
 ```
 
 It lists the sensors by bus (`D4D5`, `D6D7`), the field, its noise and the
@@ -77,7 +78,7 @@ the stall during calibration would not match normal use. Connect once with
 ## The sequence
 
 ```bash
-python tools/touch_sensor/calibrate.py record --object-mm 18 --out fin_touch_run1 --plot
+uv run tools/touch_sensor/calibrate.py record --object-mm 18 --out fin_touch_run1 --plot
 ```
 
 Before you start:
@@ -152,7 +153,7 @@ yet checked on a board.
 `record` fits at the end; to fit again, for example with other options:
 
 ```bash
-python tools/touch_sensor/calibrate.py fit fin_touch_run1 --plot
+uv run tools/touch_sensor/calibrate.py fit fin_touch_run1 --plot
 ```
 
 It writes one `fin_touch.json` for the gripper, with a section per fin (and
@@ -219,5 +220,5 @@ nothing touching.
 ## Tests
 
 ```bash
-cd tools/touch_sensor && python -m pytest -q
+cd tools/touch_sensor && uv run --with pytest --with numpy --with pyserial pytest -q
 ```

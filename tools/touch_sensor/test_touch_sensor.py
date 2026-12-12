@@ -1,7 +1,7 @@
 """Offline tests: servo packets and the record -> fit -> estimate chain on a made-up plant.
 
 The plant's numbers (field, stiffness, noise) are invented to exercise the code,
-not a model of the real fin.  Run: python -m pytest tools/touch_sensor
+not a model of the real fin.  Run: uv run --with pytest --with numpy --with pyserial pytest tools/touch_sensor
 """
 
 import argparse

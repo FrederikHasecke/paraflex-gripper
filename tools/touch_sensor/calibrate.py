@@ -1,4 +1,7 @@
-#!/usr/bin/env python3
+#!/usr/bin/env -S uv run --script
+# /// script
+# dependencies = ["numpy", "pyserial", "matplotlib"]
+# ///
 """Calibrate the ParaFlex Hall-sensor fins on the real gripper.
 
     check   show the sensors and the gripper servo
@@ -387,7 +390,7 @@ def plot(run, cal, path):
         matplotlib.use("Agg")
         import matplotlib.pyplot as plt
     except ImportError:
-        print("(pip install matplotlib for --plot)")
+        print("(matplotlib missing: start with uv run for --plot)")
         return
     with open(os.path.join(run, "meta.json")) as f:
         meta = json.load(f)

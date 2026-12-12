@@ -24,11 +24,11 @@ the tools or the `.blend`, not the output. `assets/paraflex/soft_fin_root.stl`
 
 ```bash
 blender -b BLEND/paraflex-gripper.blend --python simulation/tools/export_meshes.py
-python simulation/tools/build_models.py      # needs: pip install mujoco numpy
-python simulation/tools/check_models.py      # travel, symmetry, grasp, servo
-MUJOCO_GL=egl python simulation/tools/check_models.py --render /tmp/paraflex   # + images, incl. wrist camera
-MUJOCO_GL=egl python simulation/tools/make_video.py   # raspberry clip (needs ffmpeg)
-python -m mujoco.viewer --mjcf=simulation/scene_so101_paraflex.xml
+uv run --with mujoco --with numpy python simulation/tools/build_models.py
+uv run --with mujoco --with numpy python simulation/tools/check_models.py      # travel, symmetry, grasp, servo
+MUJOCO_GL=egl uv run --with mujoco --with numpy python simulation/tools/check_models.py --render /tmp/paraflex   # + images, incl. wrist camera
+MUJOCO_GL=egl uv run --with mujoco --with numpy python simulation/tools/make_video.py   # raspberry clip (needs ffmpeg)
+uv run --with mujoco --with numpy python -m mujoco.viewer --mjcf=simulation/scene_so101_paraflex.xml
 ```
 
 `build_models.py` reads the SO-101 description from
@@ -130,7 +130,7 @@ Rerun it after any model change, then regenerate the GIF (`--size 480 360`
 for a quick test):
 
 ```bash
-MUJOCO_GL=egl python simulation/tools/make_video.py
+MUJOCO_GL=egl uv run --with mujoco --with numpy python simulation/tools/make_video.py
 tools/make-gif.sh media/videos/sim-raspberry.webm media/images/sim-raspberry.gif 480 12
 ```
 
@@ -158,7 +158,7 @@ In order of importance:
    `fin_friction[0] = m_slip × 9.81 / (2 × 7.4)`; slipping at 600 g means
    μ = 0.4. Use the materials you plan to pick up.
 2. **After recalibrating, update the range:**
-   `python simulation/tools/build_models.py --calibration ~/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_arm.json`,
+   `uv run --with mujoco --with numpy python simulation/tools/build_models.py --calibration ~/.cache/huggingface/lerobot/calibration/robots/so_follower/my_follower_arm.json`,
    then copy the new ticks into `gripper_range_ticks` so the build stays
    reproducible without your local cache.
 3. **Weigh the parts** (`mass_*`): body, one finger carrier, one fin and the
