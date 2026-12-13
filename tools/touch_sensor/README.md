@@ -44,8 +44,9 @@ to D6 (SDA) and D7 (SCL), so both boards keep their default address.
 
 XIAO RP2040 pinout, front side (image: Seeed Studio wiki).
 
-Flash MicroPython for the XIAO RP2040 (micropython.org, board
-`SEEED_XIAO_RP2040`: hold BOOT, plug in, copy the `.uf2`), then copy the
+Flash MicroPython for the XIAO RP2040
+([micropython.org/download/SEEED_XIAO_RP2040](https://micropython.org/download/SEEED_XIAO_RP2040/):
+hold BOOT, plug in, copy the `.uf2`), then copy the
 firmware with [uv](https://docs.astral.sh/uv/):
 
 ```bash
