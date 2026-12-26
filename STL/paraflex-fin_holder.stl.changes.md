@@ -16,7 +16,8 @@ Gripper contributors.
 - Adapted the jaw to carry a soft fin instead of a rigid fingertip.
 - Bevelled multiple edges.
 - Extended the gear guard to the last tooth.
+- Added a round cut-out in the rack arm, about 9 mm wide, for access to the screws.
 
 ## Tools
 
-Edited in Blender 5.2. Units: millimetres.
+Edited in Blender 5.2 and 5.3. Units: millimetres.
