@@ -13,9 +13,9 @@ Gripper contributors.
 ## Modifications
 
 - Increased width to match the bigger jaws.
-- Adjusted all parts for upside-down printing orientation.
+- Adjusted all parts for upside-down printing orientation; the face on the print bed is fully flat.
 - Added default camera mount connection.
 
 ## Tools
 
-Edited in Blender 5.2. Units: millimetres.
+Edited in Blender 5.2 and 5.3. Units: millimetres.

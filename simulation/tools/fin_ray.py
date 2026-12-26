@@ -523,10 +523,11 @@ def add_fin(spec: mujoco.MjSpec, jaw: mujoco.MjsBody, side: str, prefix: str,
         g.friction = fp.friction
         # MuJoCo's soft contacts give way in proportion to 1 / effective mass;
         # the fin parts weigh ~1 g, so their contacts need a high impedance
-        # (solimp near 1) to stay within ~0.5 mm. solmix makes the fin's
-        # solref/solimp win over the other geom's in the contact.
+        # (solimp near 1) to stay within ~0.5 mm. The priority makes the
+        # fin's solref/solimp (and friction and condim) win over the other
+        # geom's in the contact; MuJoCo 4.1 removed the per-geom solmix.
         g.solref, g.solimp = fp.solref, fp.solimp
-        g.solmix = 100.0
+        g.priority = 1
         g.condim = 4
         return g
 

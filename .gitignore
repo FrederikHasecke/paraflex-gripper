@@ -23,6 +23,7 @@ Thumbs.db
 
 # Local tooling and temporary output
 .serena/
+.claude/
 __pycache__/
 *.py[cod]
 .venv/
