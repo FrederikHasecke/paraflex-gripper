@@ -24,7 +24,7 @@ the tools or the `.blend`, not the output. `assets/paraflex/soft_fin_root.stl`
 
 ```bash
 blender -b BLEND/paraflex-gripper.blend --python simulation/tools/export_meshes.py
-python simulation/tools/build_models.py      # needs: pip install mujoco numpy
+python simulation/tools/build_models.py      # needs: pip install mujoco numpy pillow
 python simulation/tools/check_models.py      # travel, symmetry, grasp, servo
 MUJOCO_GL=egl python simulation/tools/check_models.py --render /tmp/paraflex   # + images, incl. wrist camera
 MUJOCO_GL=egl python simulation/tools/make_video.py   # raspberry clip (needs ffmpeg)
@@ -90,14 +90,16 @@ python -m mujoco.viewer --mjcf=simulation/scene_so101_paraflex.xml
 - **Grip force.** Closing the real gripper on a kitchen scale reads
   600–900 g (5.9–8.8 N). The actuator torque is capped at 0.172 N·m, which
   gives `grip_force_n` = 7.4 N between the fins. On the 30 mm test box the
-  squeeze settles at 6.3–6.6 N, and at friction 1.0 the sim lifts 1 kg and
+  squeeze settles at 6.4–6.6 N, and at friction 1.0 the sim lifts 1 kg and
   drops 1.5 kg (`check_models.py`).
 - **Contact.** The fin friction of 1.0 is an estimate: XLeRobot uses 1.0 on
-  its rigid jaws in MuJoCo and 2.0 in ManiSkill. A `solimp` close to 1, won
-  over the other geom by `solmix`, keeps the 1 g fin segments from sinking
-  into objects. Move gently: the grasp test lifts at 0.1 m/s. With a 7 N grip
-  a jerk drops the object, in the sim and on the real gripper, and a step
-  change to the lift target can fold a fin into a jammed shape.
+  its rigid jaws in MuJoCo and 2.0 in ManiSkill. A `solimp` close to 1 keeps
+  the 1 g fin segments from sinking into objects. The fin geoms have
+  `priority` 1, so their contact parameters win over the object's, including
+  friction: set `fin_friction`, not the object's. Move gently: the grasp test
+  lifts at 0.1 m/s. With a 7 N grip a jerk drops the object, in the sim and on
+  the real gripper, and a step change to the lift target can fold a fin into
+  a jammed shape.
 - **Wrist camera.** The camera mount from the `.blend` holds the upstream
   32 × 32 mm UVC module. The MuJoCo camera `wrist_cam` sits at the front of
   the lens, looking 25° below the finger axis, centred between the jaws, with
