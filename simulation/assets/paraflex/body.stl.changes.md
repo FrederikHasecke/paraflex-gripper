@@ -21,4 +21,5 @@ from the `paraflex_body` object in `BLEND/paraflex-gripper.blend`:
 
 - Placed in the ParaFlex assembly frame (millimetres, jaws fully open).
 - Merged duplicate vertices, triangulated, and recalculated the normals so
-  the mesh is closed and outward-facing for physics engines.
+  the mesh is outward-facing for physics engines. It is closed except for a
+  zero-area slit (three collinear open edges), also present in the print STL.

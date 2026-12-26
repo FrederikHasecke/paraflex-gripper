@@ -116,7 +116,7 @@
               <geom class="visual" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" material="wrist_roll_pitch_so101_v2_material" mesh="wrist_roll_pitch_so101_v2"/>
               <geom class="collision" pos="0 -0.028 0.0181" quat="0.5 -0.5 -0.5 -0.5" type="mesh" material="wrist_roll_pitch_so101_v2_material" mesh="wrist_roll_pitch_so101_v2"/>
               <body name="gripper" pos="0 -0.0611 0.0181" quat="0.0172091 -0.0172091 0.706897 0.706897">
-                <inertial pos="0.0096906 0.000517627 -0.0266705" quat="-0.00302419 0.634774 0.0288513 0.772153" mass="0.142" diaginertia="0.000175609 0.000170383 4.61672e-05"/>
+                <inertial pos="0.00964991 0.000499307 -0.0266165" quat="0.000613282 0.635174 0.03206 0.771703" mass="0.142" diaginertia="0.000175595 0.000170518 4.61053e-05"/>
                 <joint name="wrist_roll" class="sts3215" range="-2.74385 2.84121"/>
                 <geom pos="-0.0351488 -0.00172269 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="mesh" contype="0" conaffinity="0" group="2" density="0" material="paraflex_pla" mesh="paraflex_body"/>
                 <geom name="paraflex_body_collision" pos="-0.0351488 -0.00172269 -0.028775" quat="0.706897 -0.0172091 0.706897 0.0172091" type="mesh" group="3" mass="0" material="paraflex_pla" mesh="paraflex_body"/>
